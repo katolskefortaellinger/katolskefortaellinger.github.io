@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Gry</h2>
+        <p>
+        Hun åbnede langsomt øjnene. De var så tunge, det var en overvindelse. Helst ville hun bare lukke dem igen og sove videre og drømme … drømme gode drømme, ikke de uhyggelige, de skræmmende, som … Nå, så var hun altså vågen, hovedet var det i hvert fald, men kroppen sov endnu i lænestolen, hvor hun besværligt havde fået sig slæbt hen, da smerterne i brystet ikke havde ladet hende få fred i sengen i nat.
+        <br> &nbsp; Trægt lod hun blikket gå rundt i det halvmørke rum, men vidste på forhånd, hvad hun ville se. Lidt møbler i mørkt træ, det alt for store fjernsyn, et par hylder med nips og souvenirs samt triumfvæggen med fotos, alle i ensartet mørk ramme. Intet nyt. Kun vraggods fra et liv skyllet op på den yderste klippe … Og her, på plejehjemmet, i fængslet, stod tiden stille – indtil den pludselig var forbi, men det var altid for de andre … Elleve døde var det blevet til, siden hun kom, men ikke hende, ikke hende …
+        <br> &nbsp; Hun virrede med hovedet og rystede hænderne for at fordrive den lille generende angst, der oftere og oftere kom snigende, men kom samtidig til at vælte et lille plastikbæger på bordet ved siden af, så nogle hvide piller sprang over bordpladen. Morgenpillerne …
+        <br> &nbsp; Fordømte piller! Hun hidsede sig op. Hun åd dem morgen, middag og aften og lige lidt hjalp det. Affekten vækkede den endnu sovende krop, og den vågnede med tyngde og stikken i brystet … Fordømte krop. Det var dens skyld! At hun var blevet gammel, at håret var visnet til tynde tjavser, at hun havde fået diabetes, at hun måtte gå med ble, at … at …
+        </p>
+        `,
+        `
+        <p>
+        Og som altid, når skrøbelighederne blev for påtrængende, og bitterheden over udskillelsen fra det pulserende liv blev for stor, lod hun blikket dvæle på de mange fotos fra dengang livet havde værdi, da hun var ung og havde øst af lysten og nydelsen med fulde hænder, men der var også nogle, senere, fra den lange kamp mod forfaldet. Der havde jo været lyspunkter, nogle lange endda, men så begyndte erobringerne at blive små og illusoriske, mændene kom ikke mere, men det gjorde det langvarige misbrug af enhver slags, der først endte brat på det alt for stille plejehjem, hvor hun sad som en forladt og meningsløs ruin …
+        <br> &nbsp; Jo, de var der alle sammen. Alle dem, der havde elsket hende. Far og mor først, næsten blegnet bort, og hun selv på fars arm med et forbavset blik på betragteren, men resten var elskerne, de mange, mange …
+        <br> &nbsp; Hun havde taget, hvad de kunne give af lyst og fryd, udpint dem for at stille sit urolige hjerte, men til sidst havde hun altid suget dem tomme for så at lade dem falde uden bedrøvelse og uden smerte – og så søgt videre, hele tiden videre …
+        <br> &nbsp; Men så kom Martin … 
+        <br> &nbsp; Hun så længe på billedet af en ikke mere helt ung mand, der stod ved en birk i et bjerglandskab i halv profil med hovedet en smule bøjet, som lyttede han … 
+        <br> &nbsp; Hun havde måttet kæmpe. Han var så indadvendt og så anderledes end alle de andre …
+        <br> &nbsp; Endnu huskede hun nøje den aften, hun traf ham … Det lille lokale med mørke træpaneler og den sære duft af fernis og violer – og ham, der stod på en lille scene foran måske kun nogle og tyve mennesker,
+        </p>
+        `,
+        `
+        <p>
+        men de sad som tryllebundne i en fortættet tavshed og lyttede, lyttede til ham, der så stilfærdigt læste sine foruroligende smukke digte op …
+        <br> &nbsp; Den inderlige stemme, som læste han kun for sig selv …
+        <br> &nbsp; Dér anede hun svagt for første gang, at skønhed og sandhed er nådegaver fra den samme skjulte kilde, som det kun er få givet at finde.
+        <br> &nbsp; Og da hun mødte ham bagefter på den lille café … Han gav sig tid til at lytte til hende, og med ét syntes hendes ellers rivende tungefærdighed og esprit at være opstyltet vrøvl fra en umoden teenager, for det gik op for hende, at her var for første gang en mand, der lyttede bag ordene og ikke begærede hendes krop, hendes veltalenhed eller glitren, men havde hjemme i en ukendt, tillokkende verden, der var fjern som et lysfyldt bjergmassiv med vældige skove og blinkende bække over drivende lavthængende skyer …
+        <br> &nbsp; Hun ændrede fuldstændigt sine manérer fra den ene dag til den næste og nærmest klistrede sig til Martin. Og han … han tog sig så venligt af sin selvudnævnte discipel og forsøgte at lære hende at se og lytte bag dagens uro, men hun kunne ikke forstå, ikke trænge om bag, kun høre hans ord, kun modtage hvad han gav.
+        <br> &nbsp; Til det til sidst ikke længere var nok at modtage. At lytte. Hun ville erobre og tage selv, hun ville storme hans himmelmassiv og skære dets skønheder ud i ord, i sine egne små ord, forme dem, så de måtte betage og overvælde og vække beundring, men viljen alene var ikke nok, hendes ord kunne hverken røre eller gribe, de kom ikke fra det inderste rene, for hendes hjerte bankede kun i sin egen melodi, og ydmyget havde hun raset imod ham, smækket med døren og var gået.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Siden var der kommet andre, mange, hun kastede sig hidsigt fra den ene til den næste, men huskede næppe navnene mere, skønt hungeren efter det fuldendte blev ved med at gnave, men med tiden lagde en dis sig over det egentlige mål, det tonede bort og erstattedes af et uklart og aggressivt begær. Og dog kunne længslen efter noget uendeligt smukt, efter blot et glimt af det ophøjede sporadisk slå ud i gråd, anger og løfter om, at alt skulle blive anderledes, at livet skulle lægges radikalt om, gå i kloster måske, for så havde man jo vist den gode vilje og så måtte da … men de gamle vaner slap ikke så villigt deres tag, for man var jo dog kun et menneske – og så blev alle løfter glemt til næste gang …
+        <br> &nbsp; Og nu sad hun så her. Det var gået så hurtigt. Alting forsvandt i intet, for hun havde aldrig kunnet holde fast … Det var ikke retfærdigt …
+        <br> &nbsp; Der var så tyst i det lille rum, hvor intet skete, hvor intet ville ske, før alting pludselig holdt op; den døde stilhed mellem de fire mure åd langsomt og ubarmhjertigt de sidste usle rester af et meningsløst liv …
+        <br> &nbsp; Det trætte blik forvildede sig hen til vinduet. Det var lige ved siden af terrassedøren, der førte ud til et stykke græsplæne, og lidt borte, så langt man kunne se til begge sider, var et palisadeværk af vintersorte træer, der hegnede plejehjemmet ind, men foran den sorte væg stod et lille hvidstammet træ med en tynd fylde af matgule blade på de spinkle kviste. Et svagt sølvskimmer lå over plænen i det første morgenlys. Rim. Der var rim på græsset.
+        <br> &nbsp; Besværligt kom hun op for at få et bedre udsyn. Derude var verden som forvandlet.
+        </p>
+        `,
+        `
+        <p>
+        Tågen, der havde ligget i mange dage, var borte, og bag de sorte stammer ulmede et skær som af en vældig brand. Snart ville solen rejse sig over den skjulte horisont og kaste tusinder af lysende diamanter i den uberørte rim.
+        <br> &nbsp; Med ét mærkede hun lugten i sit værelse. En tung blanding af tis og sved, vrede og forurettethed, der svøbte sig som et klæbrigt fluepapir om hende, så hun på én gang fik så svært ved at trække vejret.
+        <br> &nbsp; Luft! Hun måtte have luft!
+        <br> &nbsp; Usikkert kom hun op og greb om håndtaget på terrassedøren og fik den langsomt åbnet ud til det sarte rene.
+        <br> &nbsp; Uvilkårligt lukkede hun øjnene et øjeblik og åndede dybt ind, og det var, som skar en skarp klinge i det samme alt klægt og indelukket bort fra sanser og forstand. Forsigtigt trådte hun ud på græsset, og en ganske fin, lille knasen anedes, som brød usynlige mure sammen og sank bort til støv.
+        <br> &nbsp; Men træet? Det lille birketræ ..? Det havde denne første frostnat tabt så mange af sine blade. I en stor kreds lå de på det rimdækkede græs med sarte borter af det fineste krystal, men træet selv stod så rank, som ventede det på det voksende lys, at det skulle forgylde de sidste blade, før også de faldt.
+        <br> &nbsp; Smerten i brystet skød frem som et vilddyr, der ville trække til sig, hvad kløerne havde boret sig i, men hun måtte derhen, måtte hen til træet; det var, som kaldte det på hende, som ville det at stå i de faldne blades kreds være bestemmelse, skæbne – ja, forløsning; hvorfor det var sådan, faldt hende ikke ind at spørge om, men en ukendt sikkerhed lod ingen tvivl spire frem trods smerten.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Og så stod hun da dér ved det lille træ med den fine rim på hjemmeskoene og en stikken i hjertet, der gjorde åndedrættet så tungt og smertefuldt.
+        <br> &nbsp; Hun så op.
+        <br> &nbsp; Himlen skinnede som sart safir mellem de hængende kviste, og da – netop i dét øjeblik – fandt den opgående sol en åbning gennem den sorte palisademur. De øverste små blade, der endnu var tilbage, begyndte at gløde i det blændende lys, og som solen brød horisonten, og lyset steg ned mod den kolde jord og omfavnede hver kvist og blad på birken, blev den som et levende gyldent filigran, og det var en skønhed over skønhed, så nær, så nær …
+        <br> &nbsp; Hun mærkede ikke, at hun sank om i de glitrende blade, at smerten i brystet opløstes og forsvandt, og tyngden ikke var mere. Forundret stirrede hun op i træet på denne herlighed og den stadig dybere himmel bagved.
+        <br> &nbsp; Ingen ord var mere tilbage og intet begær … 
+        <br> &nbsp; Hun så ind i lyset, der blidt kærtegnede hendes ansigt og inderste hjerte. Alt svandt bort i en underfuld stilhed, en levende stilhed, så varm og frydefuld som en uendelig blid stemme, der hviskede det første livgivende Du ...
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

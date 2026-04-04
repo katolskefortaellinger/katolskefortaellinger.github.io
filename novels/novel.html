@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Glasvæggen</h2>
+        <p>
+        Det første man så, når man var kommet ind ad indgangen, var en stor glasvæg til højre. Ikke bare en væg, konstaterede Anton og blev stående et øjeblik for at se, en glasmosaik var det. Den store flade var et mylder af små farvede felter i talrige nuancer fra rødt til violet, ja, hele paletten rundt, men en noget mat én ganske vist. Helt let var det ikke at blive klog på, men det skulle vist være en sø eller en dam med vejende siv, hængende pilegrene og sejlende åkander. En guldsmed anedes højt i luf­ten, mens små, blå vandnymfer sværmede ved overfladen, og mellem sivskovens stængler eller i kvistenes blade gemte sig skælmsk et par grønligt stribede småfugle, og midt i det hele anedes noget uklart … måske et blad, en mærkelig frø eller noget helt andet, der undslap fornuft eller fantasi.
+        <br> &nbsp; Det ville nok have været bedre, tænkte han, at anbringe den mosaik et andet sted, for som den stod dér, var den egentlig mest støvet og en anelse trist og ligegyldig.
+        <br> &nbsp; Han rystede på hovedet.
+        <br> &nbsp; ”En dårlig efterligning,” mumlede han for sig selv, ”så var ham den der franske klatmaler alligevel bedre.”
+        <br> &nbsp; ”Kan jeg hjælpe med noget?”
+        <br> &nbsp; Han drejede hovedet. En ung kvinde midt i tyverne stod i gangen lidt borte og så smilende på ham.
+        <br> &nbsp; Ganske køn – men hvorfor har hun ingen uniform på? tænkte han med en pludselig irritation. Det er da for pokker et hospits og ikke … nå …
+        <br> &nbsp; ”Mit navn er Anton Thomsen,” sagde han med betoning af hvert ord,  ”jeg er her for at besøge min … Per Thomsen.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Åh, det er din far, ikke sandt?” Det kønne smil blev en anelse bredere, men øjnene fik et strejf af sorg, hvad der også irriterede ham.
+        <br> &nbsp; ”Jo,” sagde han kort.
+        <br> &nbsp; ”Du skal bare gå ligefrem her og så til højre. Det er døren med rosenskiltet.”
+        <br> &nbsp; ”Øh … tak … ja.”
+        <br> &nbsp; Han kantede sig forbi hende og glasvæggen og gik med stadig tungere skridt, til han kom ind i et større rum med behagelige møbler og et stort fjernsyn for enden. Han stoppede ved siden af en lænestol med blomstret betræk og støttede sig til ryglænet. Alt i ham strittede imod dette sted, bare det at trække vejret virkede svært.
+        <br> &nbsp; Hvorfor var han kommet? Det var så længe siden … mere end tyve år … Hvad havde han at sige sin far nu? Han var gået i vrede dengang, og vreden mærkede han nu igen bryde op som et rodet sår, men smerten var denne gang gledet lidt tilbage for en bitterhed og … og … en angst …
+        <br> &nbsp; Det klirrede bag ham.
+        <br> &nbsp; Han vendte sig med hurtigt sammenknebne læber.
+        <br> &nbsp; Henne i et hjørne stod en kaffemaskine, og en kvinde stod med ryggen til og ledte efter noget i et skab.
+        <br> &nbsp; ”Anni?”
+        <br> &nbsp; Det gav et sæt i hende, og hun vendte sig med en kop i hånden.
+        <br> &nbsp; ”Anton!” Hun lod koppen stå ved kaffemaskinen og ilede hen til ham, men standsede et par skridt væk, som for rigtigt at se ham. Jo, det var Anni, kunne han også konstatere, for hende havde han heller ikke set,
+        </p>
+        `,
+        `
+        <p>
+        siden han efter moderens død brød med faderen og slyngede ham sit had og sin fortvivlelse i hovedet. Kun nogle få korte telefonsamtaler om året var det blevet til, og hver gang var det hende, der ringede op. Som den sidste for tre dage siden …
+        <br> &nbsp; Men hvor var hun blevet slidt! Lille og spinkel havde hun altid været, men dertil var hun blevet noget krum i ryggen, som havde byrden med at passe faderen ligget tungt på de smalle skuldre i alt for lang tid, og der var kommet vifter af rynker ved øjnene og mundvigene i det blege ansigt. Var det måske den nedslidthed, han havde kunnet fornemme i telefonen? Var det den, der ad mærkelige stier var krøbet ind bag hans tætsluttende forsvarsværker og alligevel havde bevæget ham til at komme?
+        <br> &nbsp; ”Du kom! Tak, tak” Hun omfavnede ham, men trak sig straks lidt væk igen, som var kærtegn mellem de to søskende stadig tabu som i ungdomsårene, og i stedet børstede hun forlegen et par støvkorn fra hans jakkeærme med den flade hånd, præcis som deres mor ville have gjort, men det klikkede lidt derved fra en kæde med små perler, som hun havde snoet om hånden.
+        <br> &nbsp; En bedekrans, tænkte han med et brat strejf af fremmedhed, nå ja, hun var jo gået hen og blevet hellig, måske ender hun som nonne, det er vel for sent for hende at finde en mand, men højt sagde han:
+        <br> &nbsp; ”Hvordan … hvordan går det så med … ham?”
+        <br> &nbsp; ”Det er på det sidste,” sagde hun så roligt, som talte hun om en forstuet fod, ”han kan næsten ikke tale mere. Præsten var her i formiddags, men nu ligger han og sover.”
+        <br> &nbsp; ”Anni! Han og jeg har ikke talt sammen i tyve år.
+        </p>
+        `,
+        `
+        <p>
+        Tror du ikke, det var bedre – også for ham – at jeg bare gik igen? Jeg kan virkelig ikke …”
+        <br> &nbsp; Nej, han kunne virkelig ikke. På én gang var han så træt, så træt, og ville bare løbe ud af dette hus, hvor faderen og døden i en sær alliance lurede bag alle lukkede døre, men hun tog ham i hånden, og han lod hende holde den, for den var så god og varm, som han huskede sin mors.
+        <br> &nbsp; ”Du skal ikke være bange, Anton. Du er ikke alene. Du kan!” 
+        <br> &nbsp; Og så rolig og sikker var hendes stemme, at han lod sig føre hen til en dør med et par malede roser på en lille trætavle ved siden af. Hun åbnede den forsigtigt og lod ham træde ind.
+        <br> &nbsp; Det var så helt anderledes, end han havde tænkt. Lyset, der vældede ind gennem store vinduer, der stod på klem ud til en have, udfyldte hver en krog af et værelse, der på ingen måde mindede om et hospital. De tilbagetrukne gardiner havde en sart grøn farve, der harmonerede med det cremefarvede tapet og nogle store reproduktioner med blå iris – og midt i lysfylden stod sengen.
+        <br> &nbsp; Han åndede tungt. Dér lå hans far, og dog – da han næsten på tæerne trådte nærmere – var det som at se ned på en ruin, en klippe eroderet næsten ned til grundfjeldet …
+        <br> &nbsp; ”Sæt dig her,” åndede Anni bag ham og pegede på en stol ved siden af sengen, hvor hun sikkert selv havde siddet i mange timer og rakt ham vand fra et lille bord ved hovedenden med en karaffel og en lille vase med små roser, der netop var ved at springe i blomst.
+        <br> &nbsp; Han satte sig forsigtigt på den spinkle stol og mærkede Anni ligeledes sætte sig et sted bag ham. 
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Blikket kunne ikke slippe faderen … Så lille han var blevet, som han lå under den tynde dyne, hvor kun hovedet, næsten uden hår, indfaldent og meget blegt, kunne ses, og hvor øjnene under de lukkede låg lå så dybt, som skulle de synke helt bort. Den eneste bevægelse, der mærkedes, var det hurtige, overfladiske åndedræt, der engang imellem kom ligesom i kludder, standsede, men efter lange sekunder begyndte igen med et lille ryk.
+        <br> &nbsp; Den gamle vrede, som han omhyggeligt havde næret og opflammet med passende mellemrum, ville ligesom ikke rigtig blusse op igen her ved sengen, skønt han var trådt ind ad hospitsets indgang med den forbitrelse, der kun behøvede få ord for at springe i brand ved tanken om faderen. Det var her ved sengen, som var al den pertentligt gemte vrede blevet genstandsløs; den kunne ikke genkende det nedbrudte offer, der lå hærget og værgeløs mod den ondartede kræft.
+        <br> &nbsp; Som også havde taget hans mor ... 
+        <br> &nbsp; Heller ikke dengang kunne han rette sin vrede og fortvivlelse over moderens lidelse mod noget, ikke slå noget, ikke kæmpe imod noget … også dengang sad kræften skjult og spottede alle forsøg på hjælp og lindring, mens den stadig mere hidsigt åd moderen indefra … og faderens klodsede forsøg på at være fortrøstningsfuld og snakke om et mirakelmiddel, der selvfølgelig ikke fandtes, for mirakler skete ikke, om man så ønskede det nok så meget … men måske var det dét, faderen selv havde klynget sig til, for også han var angst og vidste ikke, hvad han ellers skulle gøre …
+        <br> &nbsp; Og han – han havde vendt sin afmagt mod faderen, havde gylpet alle uretfærdigheder, forsømmelser og krænkelser, 
+        </p>
+        `,
+        `
+        <p>
+        skete som indbildte, ud over ham, som i forvejen ikke vidste, hvor han skulle vende sig hen ...
+        <br> &nbsp; Han vred sig under sin egen smerte, men så ikke de andres, stod ikke sammen med dem, da det gjaldt, men løb sin vej og lukkede det hele ind i sit inderste rum, hvor det kun ville blive, hvis han til stadighed gentændte en vrede, der kunne jage det tilbage, men som nu omsider var løbet tør for brændstof …
+        <br> &nbsp; Nu var det faderen, der lå og blev ædt af kræften, og han … han havde ingen ord, ingen fortrøstning, intet håb om noget … ingenting …
+        <br> &nbsp; Da var det, som om lyset falmede og alt omkring ham begyndte at stivne, som gik tiden langsommere og langsommere, som mistede han selv og det omkring ham dybde og vægt, som krøb hvad der var menneskeligt sammen til en tør skorpe, en sprukken skal med ligegyldige mønstre og tegn, som fortabte sig mellem hinanden uden virkelig at mødes … selv luften begyndte at hærdes, ja, det var, som skulle også hjertet blive til sten i hans bryst … kun små, svage klik bevægede endnu tidens gang i den størknede verden, og han klamrede sig til dem, næsten desperat for hvis det næste ikke kom; det var, som kunne kun de små klik endnu holde hjertet i gang, som var de den sidste bevægelse, det holdt det inderste hjerte fra helt at blive skorpe, ar og skal …
+        <br> &nbsp; Han måtte se, hvorfra … klikkene … Langsomt i små træk fik han sig drejet halvt og så i øjenkrogen Anni. Hun sad ganske stille en smule foroverbøjet, den eneste bevægelse var den lille kæde, som næsten umærkeligt gled mellem hendes fingre og lavede det lille klik, når en perle faldt ned på den forgående … klik … klik …
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Da var det i det samme, at der kom et sagte åndepust fra de store åbne vinduer, og med den lille luftning kom en fin duft af roser fra haven udenfor. Han åndede dybt ind. Aldrig havde det været mere befriende bare at trække vejret … Og denne duft … Det var, som opløste den alt det stivnede og størknede, som svandt alt hårdt og arret og gav det bundne fri … Farverne på væggens iris åbnede glansfuldt de lukkede øjne og glødede, og roserne ude i haven nikkede og strålede i det rige lys – ja, selv hjertet inderst inde forvandt forsteningen, slog atter frit og blev et levende, bankende menneskehjerte …
+        <br> &nbsp; Han lænede sig tilbage. For første gang siden – han huskede ikke mere hvornår – var der stille i ham, ingen tanker, ingen had, ingen vrede eller angst, ingenting, blot den fine duft, der helt havde fyldt hans sjæl …
+        <br> &nbsp; Da gik der en svag bevægelse igennem faderen, øjenlågene gled langsomt op, og han så.
+        <br> &nbsp; ”Anton …”
+        <br> &nbsp; ”Far …”
+        <br> &nbsp; En evighed så de to ninanden i øjnene, og ingen af dem mærkede, at Anni lydløst var trådt om bag Anton.
+        <br> &nbsp; ”Anton … Anton … kan du tilgive mig … jeg …” Åndedrættet kunne ikke følge med, og der gik en trækning af smerte over det udmarvede ansigt.
+        <br> &nbsp; ”Far! Ja, far, ja … hvis du kan tilgive mig … jeg har ikke …”
+        <br> &nbsp; Faderens blik slap ikke Antons, han kæmpede et øjeblik med dynen, men fik så sin ene arm ud og rakte frem mod sin søn.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Anton greb hans hånd og holdt den varsomt i begge sine. Et befriet smil bredte sig langsomt over det hærgede ansigt og de skarpe træk glattedes, et øjeblik efter gled øjenlågene langsomt i, åndedrættet faldt til ro og gik umærkeligt i stå.
+        <br> &nbsp; Længe sad Anton med den dødes hånd i sin. Far, tænkte han, far ...først nu har jeg lært dig at kende …
+        <br> &nbsp; På et tidspunkt mærkede han en anden hånd lægge sig let på hans skulder.
+        <br> &nbsp; ”Far er død, Anton.” Anni sagde det så stilfærdigt og roligt, som når noget længe ventet indtræffer.
+        <br> &nbsp; Forsigtigt lagde han sin fars hånd på sengen. Så rejste han sig, åndede dybt ind og stod længe og så på den døde. Omsider vendte han sig til sin søster og strøg sig et par gange gennem håret.
+        <br> &nbsp; ”Der er vel en del, der skal ordnes nu, papirer og sådan. Du kan bare sige til, så skal jeg nok gøre mit.” 
+        <br> &nbsp; Hun rystede på hovedet.
+        <br> &nbsp; ”Det er alt sammen ordnet. Vi vidste jo, hvor det bar hen, så far og jeg har fået snakket det hele igennem. Jeg ringer til bedemanden nu. Hvis du kunne komme i aften, når kisten føres ud ..?”
+        <br> &nbsp; Han nikkede, og de to fulgtes ud, for der skulle jo gives besked.
+        <br> &nbsp; ”Hvor længe …,” begyndte han tøvende igen, da de stod på gangen, ”hvor længe lå han syg?”
+        <br> &nbsp; ”Kræften har han haft i over et år, men for to måneder siden frasagde han sig kemoterapi, da der ikke var udsigt til helbredelse.”
+        <br> &nbsp; ”Var du hos ham hele tiden? Havde han smerter?”
+        <br> &nbsp; ”Ja, jeg flyttede ind hos ham for at hjælpe, og ja, han havde smerter, her til sidst var de rigtig slemme.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Hvordan kunne han … og du … hvordan kunne I klare det? To måneder er lang tid med smerter.”
+        <br> &nbsp; Anni lagde hånden på hans arm.
+        <br> &nbsp; ”Ja, far var jo ikke ligefrem et troende menneske, men når døden nærmer sig, smuldrer alle vore hjemmestrikkede forestillinger og fordomme … Vi begyndte at bede lidt sammen, og vi håbede på et mirakel. Den tro holdt ham i live på det sidste …”
+        <br> &nbsp; En lille irritation skød pludselig frem, for hendes bedekrans lå på hans ærme.
+        <br> &nbsp; ”Ja, så skal du ikke anstrenge dig for at tro mere, han er jo død.”
+        <br> &nbsp; Hun børstede et par fnug af hans revers og smilede, som dén gør, der er inderligt lykkelig.
+        <br> &nbsp; ”Jo, Anton, vi fik skam et mirakel. Hans største smerte var, at du havde vendt dig fra ham. Han havde kun ét ønske: at blive forsonet med dig, inden han døde, så I begge kunne finde fred.
+        <br> &nbsp; At du kom, at du gav ham hånden, er miraklet, vi håbede på. Tak, kære Anton, tak! Vi kan alle blive et redskab for hinandens fred – og gammelt nag i hjertet, der synes tungt som et bjerg, vejer i sidste ende ikke mere end et støvkorn.”
+        <br> &nbsp; Han ville sige noget, men fandt ikke ordene, i stedet klappede Anni ham storesøsterligt på kinden.
+        <br> &nbsp; ”Jeg skal snakke med forstanderinden og så ringe. Gå du kun, men husk nu at komme igen i aften.”
+        <br> &nbsp; Der blev meget stille, da Anni var gået. Han trak vejret dybt et par gange. Det gik lettere nu, end da han kom. Så gik han langsomt mod udgangen, og skønt man fornemmede, der var mennesker bag dørene, han gik forbi, mødte han ikke andre.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Næsten ude stoppede han alligevel op og vendte sig. Dér var glasvæggen. Solen stod i en anden vinkel nu og skinnede direkte ind på den store mosaik gennem et åbentstående vindue på den anden side.
+        <br> &nbsp; I en hvirvel af farver, men nu intenst glødende som af en indre ild, så man stadig de samme planter og dyr hvert deres sted, men midt i, hvad der kun anedes ubestemt, da han trådte ind, var nu en lille blå fisk med blodrøde prikker klart at se, og så fint var glasset sat, at det for øjet var, som samledes solens lys først i den lille fisk for så at stråle ud til alt andet og give det den sande glød og sammenhæng.
+        <br> &nbsp; Længe stod han som fortryllet og forsøgte forgæves at udregne, hvordan kunstneren havde skabt den subtile effekt.
+        <br> &nbsp; ”Det er ikke nogen efterligning alligevel,” mumlede han, da han med lette skridt gik ud til sin bil, ”den kunstner kan noget med lys, man skulle tro var umuligt.”
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

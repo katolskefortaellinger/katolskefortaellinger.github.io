@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Det bedste af alt skabt</h2>
+        <p>
+        Vinteren havde været lang og kold og gled uden særligt skel over i et koldt og fugtigt forår, men sidst i april var det endelig så vidt. En sydlig vind trak en pludselig varme op over landet, og træer og andre planter skyndte sig at sætte blad og blomst, hver efter sin art, at de også denne sommer måtte kunne nå deres væsens fulde udfoldelse til glæde for sig selv og alle de andre levende skabninger, for alle var de jo på en måde afhængige af hinanden.
+        <br> &nbsp; Også for drengene fra 6. klasse var det bratte omslag en befrielse efter den lange kolde og mørke tid, og i den første idrætstime, hvor de kunne gå ud og spille fodbold, var de som kåde kalve, der springer rundt på marken den første gang, stalddøren bliver lukket op.
+        <br> &nbsp; Der løb de nu og sparkede det bedste, de havde lært, og skønt de måtte bruge håndboldmålene, fordi læreren mente, de rigtige fodboldmål endnu var lidt for store, kunne enhver alligevel drømme sig til at være en af heltene fra landsholdet, omend teknikken nok endnu havde en smule mangler hos de fleste.
+        <br> &nbsp; Martins hold havde overtaget. Suverænt drev han holdet fremad og levnede ikke modstanderne mange chancer. 4 – 0 stod der allerede, hans hold mærkede triumfen bruse i blodet, og de blev uimodståelige for de andre fra parallelklassen, selvom de tyede til grove frispark og ufinheder for at afværge ydmygelsen.
+        <br> &nbsp; Kun Oskar, målmanden på Martins hold, klagede højlydt over mangel på arbejde og understregede problemet ved at hænge som en abe i overliggeren.
+        <br> &nbsp; Pludselig lykkedes det de andre at få erobret bolden og starte et modangreb, og så ivrige var de efter at få scoret om så kun ét mål,
+        </p>
+      `,
+      `
+        <p>
+        at de alle som en lavine styrtede fremad for at være den, der scorede æresmålet.
+        <br> &nbsp; Også stoppede spillet brat, for målet var væk.
+        <br> &nbsp; ”Hvad fanden …?”
+        <br> &nbsp; Det var den lange Noa, der var standset med bolden.
+        <br> &nbsp; Målet var faktisk ikke væk, men vippet ned med overliggeren i græsset. Dog ikke helt nede i græsset, den lå nemlig på Oskars nakke.
+        <br> &nbsp; Der blev så stille på banen i lange sekunder. Martin var den første, der kom sig af lammelsen.
+        <br> &nbsp; ”Oskar, Oskar, hvad er … hvad …?”
+        <br> &nbsp; Men Oskar svarede ikke og lå kun helt stille midt i kredsen af drenge med store forskrækkede øjne. Læreren kom til som den sidste, skubbede nogle af drengene til side og løftede målet væk, men Oskar rørte sig stadig ikke. Forsigtigt lagde læreren en finger på siden af hans hals og blev bleg. Alles øjne var fæstet på Oskars hals, og med ét blev stilheden svanger med en uhyggelig vished. De første begyndte at snøfte.
+        <br> &nbsp; ”Martin,” sagde læreren sagte, ”løb op på kontoret og sig, at de skal ringe efter en ambulance med det samme. Og inspektøren skal komme herned … I andre går til omklædning.”
+        <br> &nbsp; Martin løb. Bagefter var han sikker på, han aldrig havde løbet så hurtigt, men bag ham kom alle de andre væltende tæt sammen med stive øjne og mærkeligt slatne i benene, ingen ville være den sidste …
+        <br> &nbsp; Det var underlige dage, der kom. Drengene undgik at se hinanden i øjnene, tankerne kredsede alle om det uforståelige, der var sket, men den sparsomme snak gik alle andre steder hen.
+        </p>
+      `,
+      `
+        <p>
+        &nbsp; Inspektøren kom godt nok dagen efter og fortalte, hvad de allerede vidste. Han havde en fremmed dame med, der skulle snakke med klassen, fordi hun var god til noget, der hed krisesituationer. Hun snakkede rigtigt meget, først med hele klassen og derefter med hver enkelt, men Martin fik ikke så meget ud af den snak.
+        <br> &nbsp; Det var i orden at være vred, sagde hun og nikkede bestemt for at understrege sine ord, og det var vigtigt at snakke om det skete, for det ville være godt for ham, så han kunne komme videre med sit liv, men Martin var nu ikke vred. Han vidste bare ikke, hvad det var, der uklart lå lige under horisonten og langsomt trængte sig på.
+        <br> &nbsp; Klassen begyndte hurtigt at snakke igen, fortælle de sædvanlige vittigheder og skrive lektierne af efter hinanden, selv idrætten blev genoptaget, selvom håndboldmålene var blevet fjernet, og de i stedet fik lov at bruge de rigtige fodboldmål, hvad der vakte udelt glæde.
+        <br> &nbsp; Kun Martin kunne ikke falde ind i den daglige gænge, især efter Oskars begravelse, som ikke havde været en rigtig begravelse. De kom der nok alle sammen, det var de blevet gjort klart, at de skyldte, men det var ikke i en kirke, men i det lille kirkegårdskapel, for Oskars forældre var vist vrede på Vorherre og troede ikke på det sludder. Dér sad de alle ganske stive i det pæneste tøj og hørte nogle mennesker fortælle om Oskars eksemplariske liv og den store tragedie, at det nu så uretfærdigt var slut. Til sidst sang de en sang om en cirkusprinsesse.
+        <br> &nbsp; Derefter kom der nogle mænd og kørte kisten væk, til kremering hed det sig, og klassen kunne endelig ånde lettet op, for nu var det forbi, og deltagerne sivede ud af døren.
+        <br> &nbsp; Martin blev siddende alene tilbage i kapellet.
+        </p>
+      `,
+      `
+        <p>
+        Han så sig om. Der var så tomt, så tomt …
+        <br> &nbsp; Han trak sig ind i sig selv. Fodbolden, der før havde været det vigtigste i hans liv, kunne ikke mere fange hans interesse, så Matthias overtog hans plads som den, der organiserede spillet, henrykt over chancen og kompenserende en middelmådig teknik og et mangelfuldt overblik med konstant højtråbende utilfredshed.
+        <br> &nbsp; Omsider trængte den voksende beklemmelse, han havde følt siden Oskars død, op i bevidsthedens sfære, og han kunne bringe den i ord. Først gik han til sin far en eftermiddag, hvor han var ved at omlægge et par fliser, der i vinterens løb havde forskubbet sig.
+        <br> &nbsp; ”Far …”
+        <br> &nbsp; ”Hm …” Far så en smule misfornøjet på sit vaterpas, der lå hen over en flise. Så løftede han flisen en centimeter, og skubbede en smule sand ind. Det fik den lille boble til at finde det helt rigtige sted, og han smilede inderligt tilfreds og så op.
+        <br> &nbsp; ”Ja, hvad er der så?”
+        <br> &nbsp; ”Jo, altså … hvad er det at … dø?”
+        <br> &nbsp; ”Det var sgu da … nå ja, det er det med Oskar, ikke også? Ja, jo … man kan vel sige, at Oskar var heldig … jeg mener, når det nu skulle være, så kan man … ja, så mærkede han ikke noget, nakken brækket, og så var han væk.” Far knipsede med fingrene for at vise, hvor hurtigt det var overstået.
+        <br> &nbsp; ”Væk?”
+        <br> &nbsp; ”Ja,” han knipsede igen, ”væk! Når man dør, er alting vupti forbi, og så er der ikke mere. Når man skal afsted, er det bedst, det går hurtigt … Men det behøver du da ikke at tænke på, du er jo så ung, du har masser af år endnu …”
+        </p>
+        `,
+        `
+        <p>
+        Øjnene søgte tilbage til den næste flise, og han skubbede lidt utålmodigt vaterpasset over; han yndede ikke at spilde tiden med uvæsentlige ting.
+        <br> &nbsp; Martin forstod, at vejledningen var forbi, men han følte sig ingenlunde bedre til mode. Far var altid så sikker, og dog var det, som om hans ord her var for korte, de faldt til jorden længe før, de nåede frem til det uhåndgribelige, og for første gang gik det op for Martin, at der var ting i verden, hans far ikke så eller kunne forstå. Beklemmelsen blev til en begyndende angst i den søgende sjæl.
+        <br> &nbsp; Det hjalp heller ikke, da han gik til sin mor, der lagde puslespil med lillesøster.
+        <br> &nbsp; ”Du, mor …”
+        <br> &nbsp; Moderen ledte intenst efter en brik til heksens pandekagehus, mens lillesøster utålmodigt ventede.
+        <br> &nbsp; ”Mmm …”
+        <br> &nbsp; ”Ja, altså, jeg ville spørge om noget …”
+        <br> &nbsp; ”Vi skal spise om en time, men jeg skal først lige hjælpe … øh, hjælpe lillesøster med den vigtigste brik …”
+        <br> &nbsp; ”Jo, men altså, hvad … hvad er døden?”
+        <br> &nbsp; Mor løftede langsomt blikket fra bunken af brikker og stirrede på ham.
+        <br> &nbsp; ”Hvad siger du?”
+        <br> &nbsp; ”Det er, fordi … ja, hvad er døden?”
+        <br> &nbsp; ”Det var da noget mærkeligt noget … åh, det er Oskar, ikke også? Det skal du ikke tænke på, skat, sådan noget sker ikke for os … ikke for mine børn, nej!” Hun rystede bestemt på hovedet og skubbede en forkert brik til side.
+        </p>
+        `,
+        `
+        <p>
+        ”Martin er dum!” kom det afgjort fra lillesøster, men Martin ignorerede hende.
+        <br> &nbsp; ”Jamen, jeg vil gerne vide det. Hvad er døden?”
+        <br> &nbsp; Mor begyndte at skubbe nogle brikker frem og tilbage, men ingen passede på pandekagehuset.
+        <br> &nbsp; ”Når man dør, bliver man en engel og kommer i himlen, hvor alle ordentlige mennesker kommer hen!”
+        <br> &nbsp; Martin kendte godt den tone og det lille nik, mor sluttede af med. De afskar ethvert tilløb til videre samtale.
+        <br> &nbsp; ”Martin er dum!” konstaterede lillesøster tilfreds og nikkede præcis som mor.
+        <br> &nbsp; ”Se,” udbrød mor glad, ”jeg fandt stykket.” Og så lagde hun den sidste pandekage på heksens hus og gjorde taget færdigt.
+        <br> &nbsp; Men Martin følte sig som en sulten tigger, der bliver afvist i et hus, hvorfra duften af mad trænger helt ud på gaden. Det var jo ikke det, han havde spurgt om. Engle dukkede op fra deres hi hver jul sammen med nisser og julemænd for at lokke folk til at købe alt muligt, og det gik op for Martin, at der var et mørkt og ukendt dyb under alle de forestillinger, folk godvilligt lod sig blænde af, og den lille angst gnavede sig stor i ham.
+        <br> &nbsp; Det blev ikke gode dage for Martin. Der var så meget, der var blevet usikkert, ja, hele verden var blevet som en skrøbelig skorpe, der når som helst kunne bryde sammen, og angsten, der groede et sted inde i ham, fulgte ham hele tiden på vejen. Derfor stod han en dag efter sidste time uden for lærerværelset, da hans klasselærer kom ud.
+        <br> &nbsp; ”Øh, Irene, kan jeg godt spørge dig om noget?”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Irene standsede og så på den blege dreng, der stod skrutrygget foran hende. Hun havde iagttaget, at Martin var blevet meget stille efter Oskars død, men børn er jo robuste – og alle havde været enige om, at han ville komme over det, især fordi han ligesom de andre havde været til samtale med psykologen.
+        <br> &nbsp; ”Ja, selvfølgelig Martin, hvad er der?” Hun så skjult på sit ur. Hun skulle mødes med sin veninde på en café om en halv time, så forhåbentlig varede det ikke …
+        <br> &nbsp; ”Måske kunne vi gå ind et sted?” Martins øjne flakkede lidt usikkert rundt i gangen, hvor eleverne snakkende og grinende var på vej hjem.
+        <br> &nbsp; ”Ja, vi kan jo …” Hun åbnede døren til lærernes arbejdsværelse. To rækker af computere med mørke skærme stod tavse i det tomme lokale. ”Vi kan sætte os ned her” Hun pegede på et lille hjørnebord med to stole og satte sig selv på den ene, mens Martin forsigtigt tog plads på den anden.
+        <br> &nbsp; ”Hvad har du så på hjerte, Martin?”
+        <br> &nbsp; Han lagde omhyggeligt begge hænder på bordpladen, men kunne ikke holde dem stille. Den venstre fandt den højre og knugede om den.
+        <br> &nbsp; ”Jo, det er … det er lidt svært … men … men hvad er døden? Hvad vil det sige at dø?”
+        <br> &nbsp; Nå, så var det altså den sørgelige historie med Oskar alligevel. Det kunne trække ud, så …
+        <br> &nbsp; ”Du vil ikke hellere tale med psykologen om det? Det er altid godt at tale med fagfolk om tingene. Jeg kan vist godt arrangere, at hun kommer i en time og snakker med dig.”
+        <br> &nbsp;  ”Nej tak, hun … hun bruger så mange ord,
+        </p>
+        `,
+        `
+        <p>
+        <br> &nbsp; som … som er vældig fine og lyder så rigtige, men det er … ja, bare ord. De fylder op, så man glemmer at se det slemme. Det er ligesom … ligesom hvis der kommer et hul i taget, og man så bare krøller en avis sammen og stikker den i hullet. Så er hullet ganske vist lukket, men kommer der regn og blæst, bløder avisen op og falder ud af hullet, og så kommer regnen og blæsten lige ind i stuen alligevel.”
+        <br> &nbsp; ”Jo, men … der er jo ikke nogen, der har prøvet at dø, som kan fortælle om det, og videnskaben må … ”
+        <br> &nbsp; ”Var der ikke én, der kom tilbage?”
+        <br> &nbsp; ”Det er gamle historier. Det kan ikke bevises. De forskellige religioner har forskellige bud, og så kan man jo vælge, hvad man føler er rigtigt. Det vigtigste er at tage stilling, Martin. Man vælger det, der giver fred i sindet, så kan man få et godt liv, og man skal ikke gå og tænke på noget mørkt og trist.”
+        <br> &nbsp; Hun smilede til ham og nikkede opmuntrende.
+        <br> &nbsp; ”Min lillesøster tror på julemanden. Det har hun det godt med, men julemanden findes bare ikke, så det, hun tror på, er en løgn.”
+        <br> &nbsp; ”Jah … nu er julemanden måske ikke … jeg mener …”
+        <br> &nbsp; ”Hvad tror du selv, Irene? Hvad er rigtigt?”
+        <br> &nbsp; Dér sad drengen og så på hende med et blik, der trængte langt ind bag den professionelle holdning, hun var stolt af og havde arbejdet på så længe. Spørgsmålet var som en pil med skarpe modhager. Hun kunne ikke ryste den af og heller ikke have den siddende.
+        <br> &nbsp; ”Det … jeg … det er nok en af de svære … sådan lige at …”
+        <br> &nbsp; Og billedet fra dengang dukkede op igen, som det stadig gjorde en sjælden gang i drømme …
+        </p>
+        `,
+        `
+        <p>
+        <br> &nbsp; Mormors død og lille Irene, der blev skubbet frem for at sige det sidste farvel. Hun havde ligget så hvid og kold havde mormor, men var slet ikke mormor mere og dog alligevel … Hun havde grædt, for hun fornemmede en fremmedhed, der ikke skulle være, men som alligevel havde overtaget mormors altid smilende ansigt og stivnet det til en maske med noget farligt bag, og hun skreg op af angst for, at masken skulle åbne øjnene og … noget ville se på hende … ville række ud …
+        <br> &nbsp; En isen løb ned ad ryggen og frøs hende. Det var det, Martin spurgte om. Det var på én gang til stede her igen … Det fremmede – dét, der lurede uden for enhver forståelse og menneskeord – det, der til enhver tid kunne åbne øjnene og lade én forsvinde i et mørke hinsides alt lys og menneskelig varme ...
+        <br> &nbsp; Martin så med forbløffelse, hvordan den ellers altid så velforberedte og nærværende klasselærer fik fjerne øjne og gik i stå, som havde en trolddom forstenet hende, og det dæmrede for ham, at der kun var ham til at løse den.
+        <br> &nbsp; ”Irene?” sagde han så forsigtigt, at det mest var en hvisken, men da hun ikke reagerede, rørte han varsomt hendes hånd, der pressede sig ned mod den blanklakerede bordplade. Hun missede et øjeblik med øjnene, som var lyset for skarpt, trak så med en usikker bevægelse hånden væk fra bordet, gemte den under bordpladen og blev nærværende igen.
+        <br> &nbsp; ”Martin …? Undskyld, jeg … jeg …”
+        <br> &nbsp; Martin mærkede hendes forlegenhed og pludselige svaghed bag facaden og forstod, at bolden var til ham at spille.
+        </p>
+        `,
+        `
+        <p>
+        <br> &nbsp; ”Det gør ikke noget, Irene. Du har vist også allerede svaret på mit spørgsmål. På en måde i hvert fald. Tak skal du have.”
+        <br> &nbsp; Læreren så tvivlende på ham, men kulden fra den nys genopstandne erindring lod sig stadig mærke som en beklemmelse i brystet og en valenhed i hovedet.
+        <br> &nbsp;  ”Ja … hvis du mener … det er godt, så … ja, hvis der ikke er mere, så … men du kan altid komme …”
+        <br> &nbsp; Martin rejste sig hurtigt, nikkede og gik ud, men Irene stod et langt øjeblik og virrede med hovedet, så trak hun vejret dybt, åbnede sin taske, men havde glemt, hvad hun søgte. I stedet lynede hun den fast til, tog den på skulderen og gik hastigt afsted til caféen, hvor hun kunne fordrive, hvad der allerede på den lange gang begyndte at blive uklart og synke ned i glemslens dybe brønd – for et stykke tid …
+        <br> &nbsp; For Martin var vejen ikke lige, da han kom ud af skolegården. Nye erkendelser havde bidt sig fast og ville ses for, hvad de var. Da han derfor var kommet et stykke ned ad vejen, så han sig stjålent om til alle sider og hoppede så over hegnet til en stor ubebygget grund og fandt en krog skjult af det høje græs og nogle små birketræer. Dér satte han sig ned, trak knæene op under hagen og så frem for sig i det frodige ukrudt, hvor det vrimlede med insekter, sommerfugle og små, ivrige mejser.
+        <br> &nbsp; De voksne ved det heller ikke, gik det gennem ham, og han rystede en smule derved, ingen ved noget … og der er heller ikke nogen, der vil vide det. De er bange alle sammen – ligesom mig … de er bare gode til at finde ord, der dækker det sorte hul til, men det er der alligevel … det er der hele tiden … alle steder …
+        </p>
+        `,
+        `
+        <p>
+        <br> &nbsp; Og han huskede den vinter for et par år siden, da han var gået alene ud til den lille sø i skoven, selvom han ikke måtte. Isen havde været så fin og glat, og det havde været en lyst at løbe der helt alene og glide langt, rigtig langt – indtil det pludselig knagede, og en lang revne skød ud under hans fødder og så en mere og … Han gav et hyl fra sig og sprang af sted mod den nærmeste bred, der med ét var rykket næsten uendelig langt bort, men isen knagede og knækkede nu hver gang, han satte en fod ned. Med rædsel mærkede han, at sort vand var trængt op fra mørket under isen, og han skreg sin angst og hjælpeløshed ud i den ubevægelige luft – og så gik han igennem en halv meter fra bredden, men fik sig dog kastet op mellem det visne tuegræs på den frosne bred. Mørket dernede beholdt hans ene vinterstøvle, og det var, som havde det taget et pant fra ham …
+        <br> &nbsp; Så var det hele kun en tynd skorpe, og nedenunder … men skorpen kan når som helst knække, og mørket og angsten breder sig hurtigt ud overalt og vil suge alting ned, men alle vender sig væk …
+        <br> &nbsp; Og som han sad i sin krog og stirrede ud i det summende og svirrende liv foran sig, så han, at mørket var i alle ting, et punkt måske eller en lille tråd, men det var der og voksede ubønhørligt, og for hans øjne så han græsset og træerne, billerne, de summende bier og de små mejser miste de friske livsfarver, falme og gråne, ja, små revner og sprækker sprang fra det ene til det andet, blev større og brød alting op, stadig større stykker faldt bort og krakelerede igen og igen, alt opløstes til grålige stumper, blev til drivende støv, som svandt i et mørke, som tavst og uophørligt opslugte ikke kun alt liv, men også den faste jord og det gode lys …
+        </p>
+        `,
+        `
+        <p>
+        <br> &nbsp; Kun han, han alene var tilbage, men i det sidste gustne lys så han mørket i sig selv og de fine revner springe ud overalt …
+        <br> &nbsp; Dette var enden. Der var ikke mere. Han var så tom, så hul … Også han ville blive til gråt støv og forsvinde i det mørke intet. Han ville lukke øjnene …
+        <br> &nbsp; Men da – i sidste øjeblik et hurtigt glimt … Langsomt, uendelig langsomt så han op ...
+        <br> &nbsp; Der var et strålende hvidt, ganske lille og dog så roligt i det mørke kaos. 
+        <br> En fugl var det, en due, og blidt lysende svævede den over ham, så lille og skrøbelig midt i den frygtelige ødelæggelse – og dog så kraftfuld som en mors lykkelige smil, der jager alt mørke bort fra barnets ængstelige sind.
+        <br> &nbsp; Men … var verden ikke gået under? Han havde dog lige set det selv, men nu var med ét …
+        <br> &nbsp; Alt var som før. Grunden lå foran ham. Det lange græs vejede langsomt i vinden, og en mariehøne yderst på et strå lod sig ubekymret gynge med.
+        <br> &nbsp; Rystende over hele kroppen og i sjælen mest åbnede han øjnene helt, og alle sanser var nærværende og årvågne som aldrig før – Borte var mørket. Ikke et punkt og ikke en tråd var tilbage, men et lys var der … Intet var anderledes – og dog var alt forandret: Græsset svajede snaragdgrønt i en glasklar luftning, insekterne var små levende juveler, glimtende og funklende ædelsten, fuglene sang i en glæde hinsides alle ord, og himlen var et sart krystal så ren, så fin, så nær …
+        </p>
+        `,
+        `
+        <p>
+        <br> &nbsp; Rystelserne forsvandt og gav plads for en dyb forundring over den vidunderlige forvandling af alt det skabte, og end mere forunderligt: i alt hvad han så – græsset og dyrene, himlen og skyerne, alle de små blomster og sommerfuglene – var det, som så han ind i et smilende ansigt, mere levende, mere lysfyldt end noget andet, et ukendt og dog så kendt ansigt ...
+        <br> &nbsp;  Hvor længe han så ind i lyset, vidste han ikke, men da synet langsomt svandt, og den ubebyggede grund igen blev et lille ophold i de lange husrækker – da mærkede Martin for sikkert, at døden og mørket aldrig mere ville få magt til at suge livskraften ud af ham.
+        <br> &nbsp; Stille rejste han sig og forlod grunden. En lille gnist af lyset tog han med. Døden var der stadigvæk et sted, men den havde mistet sin brod. Verden var skabt til glæde og – han smilede langsomt – fodbold.
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

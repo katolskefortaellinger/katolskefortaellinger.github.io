@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Den rejsendes kvinde</h2>
+        <p>
+        Et eller andet sted måtte han være drejet forkert, eller måske var det flere steder. Han havde stolet for meget på GPSen, der nu pludselig var ophørt med at virke og havde efterladt ham – ja, hvor?
+        <br> &nbsp; Han standsede, steg ud af den lejede Land Rover og så sig om. Bag ham lå de lave bjerge, hvor han havde tilbragt de sidste nitten dage hos bjergfolkene for at gennemføre installationen af syv store pumper, hans firma derhjemme havde fabrikeret og sendt ud til en primitiv provins i Vietnam.
+        <br> &nbsp; Så vidt så godt i hvert fald. Pumperne virkede, de lokale havde lært at vedligeholde dem, og han var på vej mod øst. Spørgsmålet var kun, om denne lille og tilsyneladende ubefærdede vej virkelig førte mod Hué, som GPSen havde angivet, før den afgik var en pludselig død, eller om han havde ladet sig lokke bort fra den alt for befærdede hovedvej af udsigten til et mere uberørt landskab og en måske lille genvej. 
+        <br> &nbsp; Rundt om ham var vildtvoksende krat, hvor eftermiddagsheden lå tungt på de lange støvgrønne blade, og kun enkelte søvnige fugleskrig trængte gennem cikadernes enstonige mumlen, mens jorden uden for den grålige asfalt lå tør og krakeleret som et finmasket net. Vissengule strå fra noget spidsbladet græs stod stive hist og her, og enkelte flade puder af mos lå skrigende grøngule midt i alt det falmede.
+        <br> &nbsp; Han mærkede med ubehag, at skjorten klæbede til ryggen, og under armene var der store svedpletter. Fanden tage den præfabrikerede tidsplan, tænkte han, den slags holdt jo aldrig alligevel. Nu måtte han sandsynligvis køre hele vejen tilbage til hovedvejen
+        </p>
+        `,
+        `
+        <p>
+        og spilde den halve dag, som han skulle have brugt i Hué.
+        <br> &nbsp; Han så op og ned ad vejen. Ikke en sjæl. Man skulle dog tro … Men selvfølgelig! Når man så de talrige revner og sprækker i vejen, og alle de steder, hvor en uanseelig plante var brudt gennem den smuldrende asfalt, var det klart, at han skulle være heldig at finde én at spørge om vej – og kom der nogen, talte de sandsynligvis kun en eller anden umulig dialekt.
+        <br> &nbsp; Et øjeblik vaklede han, men tog sig i det. Det var hans lille stolthed – ja, det var nærmest blevet en del af hans væsen, at han i hvert fald ikke som en anden mæhæ stod og hoppede fra det ene ben til det andet, når der skulle vælges. Resolut skulle man være. Livet gik kun fremad, og man skulle vælge dristigt, holde sig målet fast for øje og lade være med at vende sig om og fortryde noget. Derfor havde han også en betroet post i sit firma, manden der ordnede alle problemer og blev særdeles godt lønnet for det. At det måske kostede på den anden led i form af kun sporadisk kontakt med børnene, og en kone, der for længst boede hos en anden, tillod han sig ikke at fundere over …
+        <br> &nbsp; Pludselig lød der et blødt bump inde fra det filtrede krat. Uvilkårligt gik blikket i et ryk mod stedet, hvor lyden var kommet fra, men han så kun de ubevægelige grene og de hængende blade. Så kom der endnu et bump derindefra, og stilheden bagefter var mere trykkende end den hede luft ... 
+        <br> &nbsp; Irriteret kravlede han ind i bilen igen. Irriteret, fordi han næsten følte det som en flugt fra den ukendte lyd, der på en eller anden måde virkede ildevarslende eller truende … Nej, han flygtede ikke! Trodsigt drejede han nøglen og trykkede på speederen, så motoren brølede. 
+        </p>
+        `,
+        `
+        <p>
+        Det gjorde godt i ører og sind. Ligefrem! Han var sin egen herre, og han kørte, fordi han ville køre; andre grunde var der ikke.
+        <br> &nbsp; Så gik det atter ad den slette vej, der kun blev værre for hver kilometer, da den pludselig efter en skarp drejning kom ud i en anden, der løb langs en flod ikke ti meter fra vejkanten.
+        <br> &nbsp; Han trak vejret lettet og skubbede med den ene finger de spinkle briller, som sveden havde fået til at glide ned over næsen, tilbage på plads. Det var en bred flod dér ved siden, og et par slanke både skød frem på overfladen drevet af en påhængsmotor med en lang stang til skruen bagude eller en enkelt åre, der blev drejet fra den ene side til den anden. Et godt tegn. Der ville helt sikkert være en by længere fremme. 
+        <br> &nbsp; Han begyndte at fløjte. Vejen var også bedre nu, der var smidt sand i nogle af hullerne, og et øjeblik efter sås de første elendige hytter, farveskrigende skilte, boder med frugt, hjemmekogt mad og kulørte flasker eller bare tilfældigt ragelse som regel med en kvinde på hug eller en tandløs bedstemor på en skammel ved siden af. Det var sikre tegn på den begyndende civilisation, men noget byskilt havde han ikke set.
+        <br> &nbsp; Nu begyndte så til gengæld den sædvanlige plage for alle bilister i Vietnams byer. Cykler og knallerter dukkede hurtigt op i et næsten uforståeligt antal, mange af dem med både passagerer og ekstra last om bord, og alle kurvede ind og ud på vejen for at undgå de største huller og sprækker. I begyndelsen havde han været forsigtig og hugget bremserne i hvert andet øjeblik, men hurtigt havde han lært den vigtigste trafikregel for bilister i dette land og gjorde som alle andre – hornet i bund og ligefrem …
+        </p>
+        `,
+        `
+        <p>
+        Måske var det den infernalske larm, måske var det et øjebliks uopmærksomhed eller måske det første pludselige sting i brystet, som bebudede et kommende anfald, der var skyld i hans uheld.
+        <br> &nbsp; På en lille plads med en heroisk statue af en af de sædvanlige revolutionshelte, et mylder af mennesker omkring boder og udbredte tæpper med kurve med alt i frugt og grønt samt kød og fisk og en lille park med nogle afpillede træer og en legeplads i den ene side overhalede han en knallert, der på lidt afstand lignede en stak kørende sukkerrør. Den næsten skjulte kører havde over i købet sat sine to smådrenge øverst på læsset, og dér sad de og grinede med hver sit stykke rør i munden og vinkede til ham, da han kørte forbi.
+        <br> &nbsp; Pludselig var der en bevægelse i venstre side. Han huggede bremerne i og slog i det samme brystet i rattet, så luften blev hamret ud af ham. Han vidste med det samme på det bløde bump, at han havde ramt. Med flere hurtige sting i brystet fik han sig skubbet væk fra rattet og så ud.
+        <br> &nbsp; Der lå en kvinde foran bilen, men hun kom hurtigt op. Det var en gammel kvinde i sort buksedragt, og hun så et langt øjeblik på ham med sammenknebne øjne, og en næsten tandløs mund formede nogle lydløse ord, før hun vendte sig om og begyndte at samle appelsinerne op, som hun havde haft liggende i det åg, hun også havde tabt.
+        <br> &nbsp; Han kom besværligt ud og stavrede hen foran, stadig med skrækken siddende i de stive ben og med hurtige jag i brystet. Billeder og brudstykker af samtaler fløj gennem hans hoved. At udlændinge var dømt på forhånd, hvis politiet dukkede op, at der ville blive krævet ublu for den mindste forseelse, at landets overfyldte fængsler ikke var stort bedre end tigerbure …
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Han famlede en stor seddel op fra tegnebogen og rakte den frem. Kvinden ikke så meget som så på ham, men fortsatte med at samle sine appelsiner sammen tilsyneladende uanfægtet af den dyttende og tudende trafik, samt chaufførerne, der råbende og højlydt bandende bugtede sig udenom den holdende bil og appelsinsamlersken. Først da hun var færdig med at bunke sine frugter sammen i kurvene og løftede åget på skuldrene, tog hun, som om han slet ikke eksisterede, uden videre sedlen, stak den ind under bæltet i bukserne og forsvandt ind mellem de andre handlende med den gyngende gang, der var så karakteristisk for den, der bærer en tung last i sit åg. Han så efter hende, men en tudende tankbil, der buldrede forbi mindre end tredive centimeter fra ham, fik ham hurtigt ind i bilen igen.
+        <br> &nbsp; Han kørte ikke langt. Hænderne rystede på rattet, åndedrættet gik i små ryk, og sveden sprang med ét uhæmmet frem fra panden og drev ned ad overkroppen. Han drejede ind i en sidegade og parkerede ved en revnet kantsten.
+        <br> &nbsp; Tag dig så sammen, tænkte han med lukkede øjne, sid ikke her som en pjalt. Det var et hændeligt uheld, men alt gik jo godt. Der er ingen skade sket. Hun tog jo pengene og skred selv. Ingen vil beskylde sig for noget. Der er intet sket. Ingenting …
+        <br> &nbsp; Og dog vidste han, at det ikke var et tilfældigt uheld i en vanvittig trafik. Skyggen ved det venstre øje var blevet tættere. Det skarpe lys i det tropiske land havde måske fået den grå stær til at tage et tigerspring fremad. Han skulle nok alligevel have ladet sig operere før rejsen, men han turde jo ikke lade nogen pille ved sine øjne, ikke før senere i hvert fald, problemerne havde stået i kø før denne rejse, og som om det ikke var nok med de forbandede idelige brystsmerter, 
+        </p>
+        `,
+        `
+        <p>
+        så skulle altså også en grå dis netop her og nu sænke sig nævenyttigt over hans syn …
+        <br> &nbsp; Der kom en lyd fra venstre. En påtrængende støj, der ville have opmærksomhed. Han åbnede øjnene og drejede langsomt hovedet. Det var en bar, en af dem, der var åben ud mod gaden, så man kunne overskue det meste af lokalet udefra. Ved et bord sad nogle højrøstede mænd og spillede kort, mens en halvfed fyr – sikkert ejeren – flød på en stol lidt bag dem, mens han så på med søvnige øjne og hænderne foldet over maven.
+        <br> &nbsp; Han var ude af bilen og over tærsklen til baren, før han rigtigt var klar over det, men det var nok også godt sådan. Han satte sig med et lille suk ved et bord med blomstret dug tæt ved døren.
+        <br> &nbsp; Der blev helt stille et øjeblik, mens de fire kortspillere og værten stirrede på ham. Fremmede fra hans verdenshjørne var nok sjældne gæster i byen. Så flyttede den småfede vært en klump fra den ene kind til den anden og gav et højt pift, og en tynd pige, ikke mere helt så ung, med sortrandede øjne og en sjusket hårknold bundet i nakken, kom farende ud fra en dør bagerst i lokalet, mens hun tørrede hænderne i forklædet. Hun stoppede brat op og sende et nervøst øjekast til mændenes bord, men de var allerede i gang igen med de fedtede kort. Så opdagede hun den fremmede og begyndte med febrilske fingre, mens hun gik, at rode håret tilbage mod knolden, der kun blev endnu mere forkludret, og da hun kom til hans bord, mumlede hun nogle hurtige ord uden at se på ham.
+        <br> &nbsp; ”Ruoi”, sagde han og, efter at have søgt efter ordene, ”do nham”. Risvin med tilbehør. Det var, hvad man forventede en mand bestilte et sådant sted, vidste han, selv om han ikke var sikker på,
+        </p>
+        `,
+        `
+        <p>
+        at han havde udtalt ordene rigtigt.
+        <br> &nbsp; Men det havde han.
+        <br> &nbsp; Hurtigt, som havde bestillingen bare stået og ventet på, han kom ind, bragte pigen en lille flaske risvin med en lille hankeløs kop og en tallerken ristede jordnødder.
+        <br> &nbsp; Hun blev stående og haspede hurtigt noget af sig.
+        <br> &nbsp; ”Øh?” Hans vietnamesiske ordforråd var kun på tyve til tredive ord, og det her forstod han ikke, skønt han gættede på, det var regningen.
+        <br> &nbsp; ”Ten dollars!” kom det ovre fra værten, der havde rettet sig op på sin spinkle stol. Mændene så tavse på ham igen og ventede lurende. Det var selvfølgelig en grov overpris, det vidste han godt; udlændinge måtte altid betale både fire- og femdobbelt og dertil blive grint af bagefter. Sådan også her. Pigen fik sine ti dollars og afleverede dem hurtigt til den smågrinende vært, mens kortspillerne rystede på hovederne og halvhøjt mumlede ”dang-dang”, før de kastede sig over kortene igen, men han kunne skænke op i fred og blev ikke videre påagtet, nu da fordommene var bekræftet til alle sider.
+        <br> &nbsp; Han slugte hurtigt nogle af hjertepillerne fra det lille glas, han altid havde hos sig, og efter et par kopper af den stærke drik med den svagt gæragtige aroma, blev verden langsommere og mere besindig. Han lænede sig tilbage i den knirkende fletstol og så sig rundt i lokalet. Udover de få borde og stole stod der en automat med de sædvanlige røde colaer i et hjørne og ved siden af et lille firkantet bord med en stabel tallerkner, nogle kopper, en kaffemaskine og en fluesmækker, mens lageret af risvin stod i en papkasse nedenunder. De lysegrønne vægge havde store skygger af brunt, og den eneste udsmykning var en falmet kalender med en barmfager rødhåret.  
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Hvor ofte havde han ikke siddet i sådan en bar et eller andet sted i verden? I Indonesien, i Thailand, på Filippinerne … og i Brasilien … Og de var ens alle sammen … nej, ikke ens, men alligevel … alligevel uden forskel. Inventaret kunne være lidt forskelligt, og udsmykningen kunne i stedet være en barmfager blondine eller en motorcykel, men altid, altid den samme forjagede pige med nervøse øjne og sjusket hår … og altid en småfed indehaver med en stemme og attitude som kommanderede han rundt med en lille hund …
+        <br> &nbsp; Mærkeligt i øvrigt – han kunne huske servitricen i den bar i provinsbyen langt ude i den brasilianske jungle … hendes hår, hendes glansløse sorte hår og det trætte indianske ansigt, men arbejderen, der blev klemt ihjel, da den store pumpe pludseligt skred ved nedsætningen, havde han intet billede af, huskede kun forsinkelsen og den tomme ventetid i baren ved den brune flod …
+        <br> &nbsp; Underligt som hukommelsen teede sig. Han havde engang læst, at den var ligesom en flod. Den voksede fra en klar kilde i barndommen til en bred og mægtig strøm i alderdommen med alt det, der var samlet sammen hele livet. Først kom det egentlige menneske som den rene kilde, men så kom der flere og flere tilløb til, og de bragte mudder og ufatteligt meget ligegyldigt skrammel med, som efterhånden blev omdannet til ukendelighed og forplumrede det rene vand, og disse underlige efterladenskaber af et liv kunne af uransagelige grunde dukke op, når man mindst ventede det og lave ravage i et liv, man ellers syntes at have kontrol med …
+        <br> &nbsp; Nå, teorier og akademisk snak … Hvordan kom han på det vrøvl? En mand var vel det, han havde valgt at være ...
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Han glippede lidt med øjnene. Den lille flaske var næsten tom, og gaden udenfor lå i skygge. Der var kommet et par gæster mere, lige så højrøstede, mænd alle sammen. Han mærkede med sig selv, at det nok ikke gik videre den dag, men hvad? Tidsplanen var allerede i smadder, så om han kom en eller tre dage for sent hjem gjorde ikke stort nu, men han måtte finde et hotel og ringe hjem for en god ordens skyld. 
+        <br> &nbsp; Han rejste sig og fandt balancepunktet, følte sig behageligt træg, nu da båndene til aftaler derhjemme midlertidigt var kappet. Alene i en ukendt provinsby … pudsigt for øvrigt, han var vist altid kommet for sent hjem, når han havde været i en af de byer, der aldrig bliver nævnt i turistførere. Provinsbyer i fjerne lande havde vist en eller anden mystisk tiltrækning på ham … Måske var det, fordi ingen kendte noget til dem, og man her var ligesom fri for de daglige rammer … og for sig selv ...
+        <br> &nbsp; Han virrede en smule med hovedet. Den pokkers risvin havde nok været lidt for stærk, men nu … han så hen på kortspillerne og rømmede sig. 
+        <br> &nbsp; ”Æh … a hotel, please? Øh, æh … khach san ..?”
+        <br> &nbsp; De standsede brat og så hen på ham. Den ene af dem hviskede noget ud af en skæv mund, og de andre nikkede smågrinende.
+        <br> &nbsp; ”Paris!”
+        <br> &nbsp; Ejeren sagde det højt og slog ud med hånden, som lagde han an til en operaarie. De andre gæster så fornøjede på ham.
+        <br> &nbsp; ”Øh ..?”
+        <br> &nbsp; Det var nok navnet på et hotel, og han ville gerne spørge, hvor det var, men her var hans sprogkundskaber til ende, 
+        <br> &nbsp;
+        </p>
+        `,
+        `
+        <p>
+        så han nøjedes med at pege spørgende ud mod pladsen
+        <br> &nbsp; Det medførte en omgående hovedrysten hos kortspillerne og de andre, der sad ved, og en hurtig ordveksling, som nærmest lød som en stakåndet gøen, endte med, at den yngste, en ung fyr med et lille, strittende overskæg og udpræget overbid, rejste sig og vinkede ham med ud på gaden. 
+        <br> &nbsp; Her pegede han på sig selv og bilen og gentog ”Paris”, hvad der åbenbart fik smilet frem hver gang, det blev sagt, men han forstod da, at den unge fyr ville køre med ham til hotellet.
+        <br> &nbsp; De steg ind, og den unge fyr rullede omgående vinduet ned og stak hovedet ud, hvorefter han uafladeligt brølede: ”Phia truoc! Phia truoc!” og pegede ligefrem med den udvendige hånd, og helt op i diskant kom stemmen hver gang, de kørte forbi en køn pige på cykel eller knallert. Det samme skrålede han stadigvæk, men ikke helt så højt, da han i byens udkant drejede til venstre og lidt efter til højre ved floden. Så var de med ét på en stilfærdig vej med græsrabat og små grønne buske i midten, hvor det sædvanlige kaos af cyklister og knallerter var borte som ved trolddom. Her tav den unge mand brat og standsede, idet han med løftede bryn pegede ned ad vejen. 
+        <br> &nbsp; Overraskelsen var fuldstændig. Dér for enden af vejen kantet med mandshøje, kegleklippede buske og i en vidtstrakt have med blomstrende træer lå et skinnende hvidt herskabshus i bedste kolonialstil.
+        <br> &nbsp; Et langt øjeblik sad han ganske paf over den stilfærdige fortidsverden, der så pludseligt havde åbenbaret sig efter byens larmende og maleriske kaos, men åbenbaringen blev bragt til ophør af førerens udstrakte hånd og forventningsfulde øjne.
+        </p>
+        `,
+        `
+        <p>
+        Irriteret stak han ham den første den bedste seddel fra lommen, og den var nok for stor, for den unge mand var lynhurtigt ude af bilen og væk, før fejltagelsen blev opdaget og rettet.
+        <br> &nbsp; Så sad han da alene og skænkede hverken penge eller unge mænd mere opmærksomhed, da han rykkede over og langsomt kørte op ad opkørslen, hen foran trappen og steg ud på det omhyggeligt revne grus, der knasede behageligt under hans fødder.
+        <br> &nbsp; Der var meget stille. 
+        <br> &nbsp; Duften fra træernes hvide blomster lå fint og lindt i den rene luft og lod byens støj og stank svinde hen som en uvæsentlig erindring. Huset, der på afstand havde virket så perfekt, viste her tæt på alligevel mange tegn på et langsomt og uopholdeligt forfald. Det hvide puds var gennemtrukket af spindelvævsfine revner, skoddernes træværk var eroderet og ligesom en smule udvisket af regntidens skyller, og adskillige tagsten var knækket eller manglede et hjørne.
+        <br> &nbsp; Opstemt og alligevel lidt usikker gik han op ad den statelige trappe, der var sunket lidt i den ene side. Der var noget bekendt ved det hele. Som havde han set det før eller var gået ad denne trappe engang for længe siden … Og denne duft – så kendt og alligevel …
+        <br> &nbsp; For enden af trappen, der med det sidste trin dannede en bred halvcirkelformet afsats, stod en brunbejset dør med mange små ruder åben. Indenfor var en dunkelhed, som øjet lige skulle vænne sig til, men det første man bemærkede var den store loftsvifte, der langsomt snurrede rundt med en metallisk kliklyd for hver omdrejning og et par store plysstole om et lavt træbord med nogle omhyggeligt sammenlagte aviser. Bagerst i det panelbeklædte rum stod en skranke og under et nøglebræt over denne sad en ældre, 
+        </p>
+        `,
+        `
+        <p>
+        næsten skallet mand og læste avis med et par uindfattede briller på den lille stumpnæse. Idet han trådte ind, sænkede portieren sit blad og brød ud i et næsten henført smil, da han sprang op og ilede ham i møde.
+        <br> &nbsp; ”Bonjour, monsieur.”  
+        <br> &nbsp; ”Æh … yes …” Hans franske var dårligt, yderst ringe faktisk, så han måtte håbe på det engelske. Dette gjorde dog intet skår i glæden hos portieren, der greb hans hånd og rystede den, som var han en gammel ven, der uventet var kommet på besøg, mens han på et kaudervælsk af fransk, vietnamesisk og engelsk lovpriste den ærede gæsts store held netop at være kommet til det eneste sted i denne provins, hvor et anstændigt menneske med savoir-vivre kunne tage ind, ja, det eneste sted, hvor netop den ærede gæst ville føle sig hundrede procent hjemme og ville kunne glæde sig over den internationale atmosfære, der herskede på ”Hôtel de Paris”.
+        <br> &nbsp; Han lod sig betage og stod et øjeblik efter med en nøgle i hånden. Lige uafbrudt entusiastisk snakkende førte portieren ham gennem en åbentstående portal ind i en gang med en række døre med sirligt forgyldte tal. Han havde nummer 0011, et prangende nummer, da der ikke var mere end syv døre på gangen, men forklarligt, da nummeringen startede ved 0010; derudover havde hele hotellet kun stue og første sal.
+        <br> &nbsp; Værelset var en forbløffende samling kitsch. På et lille plastikbord, der skulle forestille intarsia, stod en høj lampe med rød, kinesisk skærm og Eiffeltårnet som fod; ved det smalle to-fløjede vindue stod et skrivebord med lyseblå plade; på væggen ovenover hang tre lange tavler med indlagt perlemor, ligeledes i plastik;
+        </p>
+        `,
+        `
+        <p>
+        sengen havde løvefødder og et sengetæppe med Triumfbuen i patchwork og endelig over sengen hang et billede af Jomfru Maria med barn i en alt for stor forgyldt ramme. Han trådte uvilkårligt et skridt nærmere. Maria var klædt i himmelblåt og havde slået kappen om barnet. Både mor og barn havde skrå øjne, lille næse og høje kindben – typisk asiatiske træk. Alle steder malede man dem, så de lignede dem selv. Som var de normen for alt. Primitivt, men nå, så blev de vel lettere at genkende … Han smilede lidt, og portieren, der troede sin kunde imponeret, strålede som en sol og trak sig næsten baglæns tilbage. 
+        <br> &nbsp; Det eneste, der virkelig passede til den statelige facade, opdagede han, da han trak de tynde gardiner til side og åbnede vinduerne. Bag hotellet lå en stor og langstrakt have med en frodighed af blomstrende buske og træer, og mellem grene og blade sendte den nære flod blink med forjættelse om en smule kølighed i den stille, hede dag …
+        <br> &nbsp; Efter middagen – i den lige så kitschede spisesalon med plastikduge, knirkende loftsvifte, trætte gardiner med den franske lilje i kontur og falmede fotos af franske filmstjerner fra 40’erne og 50’erne, og hvor han konstaterede, at han var den eneste gæst, som portieren, der åbenbart også var tjener og kok, kræsede op for – en tournedos de Napoleon, som var overraskende god og veltillavet – gik han med sit glas med en rimelig rødvin af lokal oprindelse gennem den åbentstående dør ud i haven. Telefonsamtalen hjem besluttede han at udskyde til den næste dag; nu ville han gå på opdagelse og nyde aftenen. 
+        <br> &nbsp; Der gik en sti gennem det tykke græs ned mod den nære flod. 
+        </p>
+        `,
+        `
+        <p>
+        Mellem stiens firkantede sten skød ganske små planter med sarte rosa blomster og fine blade op, som gav øjet en illusion af at vandre på et stormasket net, der var lagt til tørring efter fangst i floden eller måske som det net, der blev spændt ud under linidansere. Uvilkårligt gjorde han et lille dansetrin, og kneb det ene øje lidt i til en stenbuddha, der i en lysning mellem buskene sad med meditativ mine som hensunket i havens æteriske sø af sødlig velduft.
+        <br> &nbsp; Så lå med ét floden foran ham. Kun en lang række lave træer med glat, lysegrå bark og lange grene ud mod floden skilte ham fra den brede strøm, der løb så stille mod havet langt borte.
+        <br> &nbsp; Han lænede sig op ad en af stammerne. Et par både arbejdede sig langsomt op ad floden mod den faldende sol, lange kanoer begge, med ubevægelige skikkelser, der sad sammensunkne i sig selv. Kun svagt nåede lydene fra påhængsmotorerne frem til ham, og kort efter var de borte, og stilheden bredte sig over floden.
+        <br> &nbsp; Følelsen af påtrængende bekendthed steg frem igen, og han lod den fylde sig. Denne flod, disse træer, den blålige  bjerglinie på den anden side … Det var, som om en erindring, et helt sæt af erindringer, nærmere billeder, langsomt dukkede op fra dybet og krævede bevidstheden for sig … Det samme var også sket i Amazonas, i Thailand og på Filippinerne, altid ved en flod og altid dukkede et billede op, utydeligt, en kvinde … lige på grænsen til at blive kendt, genkendt og så alligevel ikke, en drøm, en stemning vel kun i dybet af hans sjæl ... 
+        <br> &nbsp;  Han rystede på hovedet for at få det bort, men det utydelige billede blegnede kun lidt og fæstnede sig som en uafrystelig nærhed i randen af bevidstheden …
+        </p>
+        `,
+        `
+        <p>
+        Underligt, hvordan tilfældigheder kunne fremkalde stemninger, der så stædigt kunne presse sig ind i det virkelige liv. Man kunne spekulere på, hvor ofte man rent faktisk lod sig distrahere af den slags … stemningsspøgelser …
+        <br> &nbsp; Han smilede lidt og slentrede videre. Hans logik fejlede ikke noget. Han kunne gennemskue den slags væv. Måske var der nogle store mønstre et sted, men så var de i hvert fald omgivet af rigtig meget subjektiv drømmeri ... 
+        <br> &nbsp; Da var det, han tabte glasset og underkæben, og en sær knagen eller måske en lang piben fra hans egen mund mere føltes end hørtes, og han frøs i bevægelsen, som blev han holdt fast, hvor trælinien veg tilbage og på et stejlt sted erstattedes af en høj balustrade.
+        <br> &nbsp; Et øjeblik så han pigen i den lyseblå folkedragt ao dai’en stå fuldstændigt håndgribelig med den ene arm på den øverste stenplade, mens den anden holdt om den trekantede stråhat, hun havde klemt mod den slanke hofte. Ansigtet var vendt bort, og det lange, sorte silkehår lå som en stivnet flodbølge ned over den ranke ryg, men på hendes holdning fornemmede man tydeligt, at hun så længselsfuldt ud over floden for sine fødder – men væk var hun i samme nu, og kun balustraden var tilbage.
+        <br> &nbsp; Han vaklede på stedet og ville være faldet, havde han ikke grebet en gren og holdt sig fast i de sekunder jorden gyngede under ham. Det … det kunne ikke bare være en illusion skabt af et par glas vin og blomsterduft … Han havde jo set hende så skarpt og klart … som var der ingen grå stær, men kun …
+        <br> &nbsp; Så fattede han sig og fik kontrol over benene igen og trådte hastigt og med vidt opspærrede øjne hen til den fint formede balustrade.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Han greb om den. Der var ingen tvivl. Det var den samme, eller … jo, det måtte det være, hvis han kunne stole på erindringen, men den stod jo så klar for ham igen, så lysende klar … balustraden med plader i kinesisk mønster mellem balustrene og øverst en flad stenplade, hvor hun havde …
+        <br> &nbsp; Billedet fra dengang dukkede frem igen, men denne gang tydeligt som det var: erindring – og ikke engang en ægte, men en formidlet, for erindringsbilledet stammede fra en rejsebog, han havde læst som stor dreng. Indholdet havde han for længst glemt, men billedet, det eneste farvebillede i bogen, stod lige så frisk som dengang. Endnu huskede han, som var det kun en time siden, det sæt, det gav i ham, da han vendte et blad og så hende stå med ryggen til ved balustraden i den himmelblå dragt, så hende, så kun hun var, så kun hun var i alle de kvinder, han ville komme til at kende, den han altid skulle søge, men aldrig skulle finde … Og at han skulle stå netop det sted, hun stod dengang for længe siden, var næsten for meget af et tilfælde ...
+        <br> &nbsp; Sommerfugle flagrede fra blomst til blomst, en fugl sad skjult bag bladene på en gren og fløjtede stilfærdige, melodiske toner ud i den mættede luft, og et egern tittede et øjeblik perleøjet frem bag en stamme, før det atter lydløst forsvandt, og dog var det nu alt sammen underligt falmet – men mellem to grå stammer var der et øjeblik som en lyseblå bevægelse – og så var den borte ...  
+        <br> &nbsp; Virkelighed og erindring stredes endnu et langt øjeblik med hinanden, før fornuften igen med besvær fik overtaget og opløste den erindrede virkelighed eller måske det bare var … ja, hvad det nu var, men det efterlod ham udmattet og med en næsten lammende fornemmelse af skuffelse i brystet … 
+        </p>
+        `,
+        `
+        <p>
+        som om hun burde have ventet i alle disse år.
+        <br> &nbsp; Han vendte langsomt blikket ud mod floden få meter fra balustraden og klemte hårdt om kanten. Stille som olie flød den, næppe en krusning var at se. Fra tid til anden dukkede pludselig et blad op fra det mørke dyb, roterede et øjeblik om sig selv lige under overfladen og forsvandt igen så sporløst, som det var kommet. Nogle gange var det måske et stykke træ eller plastik, der uformodet brød overfladen for straks efter langsomt rullende at synke ned igen, men af og til sås kun en formløs skygge, der bragte en smule uro i vandet, før også den blev borte i den endeløst glidende strøm …
+        <br> &nbsp; Langsomt gik det op for ham, at det var blevet dunkelt omkring ham, og han så op. Solen stod sløret mod vest uden rigtig varme. En dyb, grå dis havde rejst sig fra floden og druknet de fjerne bjerge og den modsatte bred i sit grå – ja, selv haven og stien tabte sig stadigt mere konturløse i den blege gus, og træerne strakte mørke og tavse deres lange, spøgelsesagtige grene frem som i en forgæves anråbelse.
+        <br> &nbsp; Han skuttede sig, men vidste ikke rigtigt, om det var af køligheden eller ubehaget, som den underlige hændelse havde efterladt ham i. Halvvejs modvillig slap han balustraden og rettede sig op for at gå tilbage til det latterlige similihotel.  
+        <br> &nbsp; Da kom der med ét et sagte plask ude fra den slørede flod og et øjeblik efter ét til og så endnu et, stadig nærmere, og han stod fastnaglet på stedet og dog dirrende af uro, for de sagte slag havde så mærkeligt rørt den inderste streng i hans på én gang spændte væsen …
+        <br> &nbsp; Ud af det grå intet skød en smal kano … og dér, dér ved den lange, enlige åre i bagstavnen stod hun, 
+        </p>
+        `,
+        `
+        <p>
+        i strålende lyseblåt og med den flettede hat over det sorte hår, dér stod hun og arbejdede den lange kano hen mod ham … og han var kun øje, der så og så, mens alt andet forsvandt omkring ham …
+        <br> &nbsp; Da gik det op for ham, at hun ikke ville lægge til, men sejle forbi, sejle forbi ham og igen forsvinde i intetheden, og en forfærdelig angst brød frem fra hans inderste væsen.
+        <br> &nbsp; Hun måtte ikke … måtte ikke gå tabt igen … ikke forlade ham … hun måtte …
+        <br> &nbsp; Med en vridende bevægelse strøg han jakken af sig, trådte skoene af og var i samme nú over gelænderet og landede på den smalle, mudrede bred, tog to-tre skridt ud i floden og var så ude, hvor han ikke mere kunne bunde, men kastede sig frem og svømmede mod kanoen, der ufortrødent fortsatte sin fart og kurs mod det fjerne hav, som så den slanke rorgængerske ikke den svømmende fremmede i det dunkle vand.
+        <br> &nbsp; Da ramte noget ham hårdt i brystet, noget tungt, der drev uset lige under overfladen, og han gispede luft og vand ned i lungerne, gispede igen, men nu var luften borte, og han sank.
+        <br> &nbsp; Et øjeblik kæmpede han vildt, men vandet gik over hans hoved nu, smerten rasede i brystet, og en lammelse standsede langsomt lemmer og tanke.
+        <br> &nbsp; Jeg … jeg kan ikke … kan ikke … 
+        <br> &nbsp; Da skød pludselig en hvid hånd gennem overfladen og greb ham, og et øjeblik efter lå han i en smal kano, hostede vand op og hev efter vejret.
+        <br> &nbsp; Over sig så han et ansigt, kendt og alligevel så fremmed. Skrå øjne, lille næse, høje kindben og et lille smil om munden.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Er … er det … dig ..? spurgte han og løftede hovedet lidt.
+        <br> &nbsp; Hun nikkede kun.
+        <br> &nbsp; ”Hvor fører du mig hen?”
+        <br> &nbsp; ”Hjem.”
+        <br> &nbsp; Forunderligt glad åndede han ud. Al smerte og beklemmelse var forsvundet, alle bånd var borte …
+        <br> &nbsp; Kanoen gled lydløst gennem den grå intethed, men over ham lyste hendes ansigt. 
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

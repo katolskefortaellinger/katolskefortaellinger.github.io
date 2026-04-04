@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Rivalinden</h2>
+        <p>
+        I toget mellem Paris og Chartres sad en kvinde på omkring 70 år med en lille håndkuffert på sædet ved siden af sig. Bortset fra en ung mand, der sad og sov et par sæder bag hende, og et kærestepar, som, blinde og døve for alt andet, var opslugt af hinanden et par sæder foran, var hun alene i togvognen.
+        <br> &nbsp; Hun skuttede sig og trak frakken sammen i halsen. Det var koldt der i vognen, varmen virkede tydeligvis ikke, og der var en svag, men umiskendelig sur og lidt fedtet lugt som gammel vinter. Udenfor var det skyet sammen, og himlen blev mørkere og mørkere. Endnu, da toget rullede ud fra Gare Montparnasse, havde solen skinnet, og det havde næsten været forår i Paris. Så sent som dagen i forvejen havde hun siddet i Jardin de Luxembourg og fodret duerne foran det lille palæ – ja, det havde nok været noget køligt, men himlen var blå og ikke en vind havde bevæget de bladløse træer, og det var alligevel dejligt at sidde i det fri og høre de første forsigtige fugle fløjte med Paris’ evige rumlen i baggrunden. Dér havde hun siddet og samlet lidt mod, hvad hun selvfølgelig ikke behøvede, men alligevel …
+        <br> &nbsp; Hun så ud af vinduet. Der var ikke meget at se. Mørke buskadser langs jernbanelinjen vekslede med nøgne marker, der sorte fortabte sig aftenens dæmring, og uden et eneste lys i det dunkle land var det, som havde alt menneskeligt forladt jorden under den lave himmel. Kun på stationerne skinnede et gulligt lys fra perronerne ind gennem de slørede ruder, og kun sjældent så man en skygge haste forbi derude.
+        <br> &nbsp; Det begyndte at sne. Et enkelt snefnug satte sig fast øverst oppe på vinduet, men kun et øjeblik, så blev det fine hvide til en grå dråbe, 
+        </p>
+        `,
+        `
+        <p>
+        der løb skråt ned over ruden og forsvandt ved gummilisten på den anden side.
+        <br> &nbsp; Hun sukkede og fortrak mundvigen en smule. Dette var en sentimental rejse, en … ja, en sentimental rejse, der skulle overstås. Dengang … ja, dengang for så længe siden havde det været anderledes. Hun huskede det så nøje …
+        </p>
+        <p>
+        <br> &nbsp; Den lune brise blev pludseligt splittet i små kastevinde, da hun trådte ud fra den lille, snævre sidegade i katedralens skygge, og muntert fór de ud over den brede kirkeplads og piskede sand og fint støv op i små, dansende hvirvler, før det hele lige så pludseligt faldt til ro et sted midtpå. 
+        <br> &nbsp; Uden at stoppe et øjeblik trådte hun med resolutte skridt ud på pladsen, men måtte i det samme gribe sig til hovedet, da vinden med ét rejste sig igen og sprang i håret på hende og løste den bundne knold op i et vildt flagr, så hun tabte mappen med papirerne og notaterne nøjsommeligt arbejdet frem i lange dages slid i byarkivets dystre kælder. Èn gang på jorden greb den legesyge vind de løse ark og løb med dem ud over pladsen, hvor den lige så brat faldt til ro igen og efterlod dem strøet ud på de flade sten, som netop landede haleslående småfisk.
+        <br> &nbsp; Hun satte i løb med et lille skrig for at fange noterne til dét, der skulle være den store afhandling om en af revolutionstidens mere glemte helte, den afhandling, der skulle bane vejen for hende til det eftertragtede og prestigefyldte professorat og måske mere.
+        <br> &nbsp; Småjamrende og med det ellers altid stramt tilbageredte hår
+        </p>
+        `,
+        `
+        <p>
+        flagrende ud til alle sider, begyndte hun, skrækslagen ved tanken om at en ny vind, brudt op af den store katedrals mægtige mure, ville blæse det hele bort, at samle ind hvad hendes var, og først til sidst, da hun stod med krøllede og foldede papirer i vild uorden klemt ind under begge arme, opdagede hun, at hun ikke var alene denne sene eftermiddagstime på den store plads.
+        <br> &nbsp; Der stod HAN med en håndfuld papirer i en pænt ordnet lille bunke rakt frem til hende med et genert smil i det skæggede ansigt. Hun vidste det med det samme, for brystet slog dybe slag som en stor klokke, at dette øjeblik var anderledes end alle andre øjeblikke, og den småsimrende feminisme og intellektualisme, der mest skrev sig fra det faktum, at mænd undgik hende og hendes skarpe tunge, forsvandt som dug for solen.
+        <br> &nbsp; Uden hun rigtig var klar over hvordan, sad de lidt efter på den lille café for enden af pladsen over for katedralen med hver en stor kop café au lait og en croissant, og skønt han talte udmærket engelsk og tysk bestod hun på at tale et lidt for hurtigt fransk – men håret havde hun hurtigt glattet ud og ladet det hænge løst.
+        <br> &nbsp; De begyndte jo så at ses, at gå ture langs den lille Eure-flod eller sidde på en lille café, men en dag tog han hende så med hen til sit værksted ved siden af katedralen. Han var stenhugger, vidste hun nu, en stenmester ved katedralen, hvis opgave det var at vedligeholde og evintuelt erstatte de talrige figurer og sten, der blev tæret af tidens tand samt den også dengang moderne tids forurening. Stolt, men samtidig lidt genert viste han sit værksted og sit arbejde frem. Utallige sten i alle størrelser og former lå rundt om og ventede på at blive hugget til, pudset eller flyttet færdige til kirken, 
+        </p>
+        `,
+        `
+        <p>
+        men midt i værkstedet, der havde en fin og lidt skarp duft, hun hele tiden syntes at kunne genkende og dog ikke, stod en engel, ikke særlig stor, men med et blik og et smil, som så den bag horisonten noget så vidunderligt, at hele dens væsen var som et kornmod af et mægtigt lys.
+        <br> &nbsp; En kerub kaldte han den, og stemmen kunne ikke skjule hans begejstring. Den var skøn, men på en måde der vakte hendes modvilje, ja, nærmest vrede, for den var også tiltrækkende, lokkende, ville have hende til at overgive sig – men hun ville ikke, kunne ikke overgive sig til en skønhed, som hun ikke kunne omfatte og beherske. Uden tvivl var den et kunstværk, for linjerne var så fine, og det lange hår lå så levende ned til skuldrene som folderne i den bølgende kjortel, der var så naturtro, at man næsten måtte røre dem for at overbevise sig om, at de virkelig var af sten. Næsten forelsket så han på stentingen og strøg forsigtigt over dens åbne hånd, så en hed jalousi faldt over hende og aldrig helt forlod hende. Hun vendte sig væk, og han fulgte med, men tøvende …
+        <br> &nbsp; Ja, han fulgte hende jo siden hjem, blev en anerkendt, men meget sky kunstner, der aldrig deltog i kunstnerverdenens ofte selvglade rumlen, og hun fik det, hun ville have: en præsentabel mand, professorat, hyppig optræden i medierne, tilbud fra de politiske partier, magt – og han var den altid trofaste skygge bag hende, den eneste, hun fuldt ud stolede på.
+        <br> &nbsp; Kun ét havde hun ikke nået. Det var ikke lykkedes hende at pille hans stilfærdige religiøsitet bort. Hverken knivskarp logik eller henvisninger til kirkens talrige fejltagelser kunne rokke ham. Han lyttede og smilede sit blide smil, 
+        </p>
+        `,
+        `
+        <p>
+        der på en eller anden måde fik alle argumenter til at løbe kraften af som stormflodsbølger mod et fastbygget dige. Det var, som om han aldrig rigtigt havde sluppet den stenengels hånd, skønt den nu stod et eller andet sted højt oppe blandt katedralens mange figurer og spir og smilede ud mod horisonten.
+        <br> &nbsp; Men hun tog hævn på en måde, hvis man kunne udtrykke det sådan, for skønt hun ikke kunne erobre eller trænge ind i dette det inderste hjertekammer, elskede hun ham jo vildt lidenskabeligt, skønt hun aldrig lod andre se denne lidenskab, der var så stor, at hun ikke ville dele den med nogen, endsige få børn. Senere, især i de yngre år, da hun endnu ikke var så optaget af det politiske, besøgte de Chartres, og hver gang brugte han al den tid, han kunne få til overs fra familiebesøgene til at være i katedralen eller blot sidde stille ved den lille kerub, men hun fuldte ham aldrig. Ikke en eneste gang havde hun sat sin fod inden for porten. Hun nægtede ved sit fravær simpelthen, at den var der, denne ambassadør for en illusion, men med tiden var det, som om denne sten alligevel fik en slags liv og sneg sig ind i hendes sjæls mørkere kamre og tog form og blev billede som en stille modspiller, en rivalinde …
+        </p>
+        <p>
+        &nbsp;  Hun sukkede lydløst. Det var jo derfor, hun var her igen. Derfor denne sentimentale rejse …
+        <br> &nbsp; De første lys dukkede op derude i mørket, og toget sagtnede farten. Det var her, hun skulle af. Byen, hvor det begyndte. Fordi han, der aldrig ønskede noget, havde ønsket det. Havde bedt om det. Den sidste aften på hospitalet … og hun havde modstræbende og opløst i tårer måttet love …
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Toget hakkede en smule mod skinnerne, da det langsomt kørte ind på stationen, og hun greb efter sin stok og rejste sig lidt usikkert med den lille håndkuffert i den anden hånd.
+        <br> &nbsp; Sneen hvirvlede ind om hende, da dørene gled op med et sug, og hun stod et øjeblik ubeslutsom, om hun virkelig skulle gå ud i kulden og blæsten, men toget ville fortsætte længere og længere væk fra Paris, så der var ikke noget alternativ.
+        <br> &nbsp; Forsigtigt trådte hun ud på den allerede snedækkede perron og trak kufferten efter sig, men blev stående efter kun to skridt, mens dørene smækkede i bag hende, og toget langsomt satte i gang mod den næste station derude i mørket. 
+        <br> &nbsp; Hun var den eneste, der steg ud og stod nu alene på det tynde, endnu ubetrådte snetæppe. Den grå stationsbygning lå med det sædvanlige gullige lys fra ventesalen, men lige over den åbne indgang blafrede et lysstofrør med en lyd som en astmatiker, der kæmper for den smule luft, der er tilbage for ham.
+        <br> &nbsp; Hun ville hurtigt gå ind, men med ét stod en mand foran hende og gloede vildt på hendes stramt bundne hår, mens hænderne famlede ubehjælpsomt efter håndtaget i døren, som allerede var åben.
+        <br> &nbsp; ”Allelo … mallelu … alleju …”
+        <br> &nbsp; Hun stirrede forbløffet og med en lille ængstelse på den lallende mand med det strittende hår, den åbentstående skjorte og den skævt knappede jakke, men det var først, da hun så opkast på det ene bukseben, at det gik op for hende, at manden ikke var gal, men fuld som en allike og åbenbart havde svært ved at finde ud af den åbne dør. Det endte med, at han fik sig fumlet ind i væggen, og lige så stille gled ned på gulvet, 
+        </p>
+        `,
+        `
+        <p>
+        hvor han blev siddende med hovedet dinglende frem og tilbage, som en dukke med en fjeder i nakken. Han kunne ikke finde ud, og så opgav han det eller glemte det måske. Hovedet faldt med ét med på skulderen, og han faldt omgående i søvn med en savltråd i den ene mundvig.
+        <br> &nbsp; Forsigtigt og fuld af væmmelse trak hun uden om ham og rullede den lille håndkuffert gennem den tomme sal, der lugtede af kold røg, og hvor kun en tyk, uniformeret mand sad med siden til i et glasbur i den fjerneste ende og læste avis mens han fraværende af og til tog en bid af en diger pølse.
+        <br> &nbsp; Døren i den anden side var en svingdør og førte ud til den lille banegårdsplads. Her tøvede hun en kende og trak uvilkårligt vejret dybt, mens hun tvivlrådig så ud over det enlige, visne bed midt på den runde plads og et øjeblik fulgte en varevogn ude på gaden, hvis lyskegler var plettede af den faldende snes hurtige skygger.
+        <br> &nbsp; Var det mon ikke bedre at gå til hotellet straks og vente på bedre vejr i morgen?
+        <br> &nbsp; Hun så over mod hotellet på den anden side af pladsen. Hist og her i de tre etagers grå lukkethed mildnede en lys firkant den strenge facade, men i stueetagens række af vinduer sås en tjener i et nærmest metallisk skarpt lys gå og rette an i den tomme restaurant; man kunne næsten høre bestikket klirre, når han lagde på plads fra den tunge bakke, han holdt elegant på den venstre arm. 
+        <br> &nbsp; Så så hun op mod højen, hvor katedralen lå hævet over den frysende by. De to ulige tårne sås tydeligt mod den forseglede himmel og ligeledes den store vinduesrose i facaden, men bag de høje vinduer med de utallige mosaikker mere anedes end sås et stille skær, 
+        </p>
+        `,
+        `
+        <p>
+        og øjeblikkelig løb en association gennem hendes bevidsthed: den aften for så mange år siden, hun kom våd og træt hjem fra kælkebakken, den pludselige angst at huset var mørkt og forladt, men nej, fra køkkenet kom det varme skær fra ovnen. Mor bagte, og hele huset duftede af nybagt brød, den bedste duft i verden, og hun spiste og spiste af det bløde, hvide brød med den sprøde skorpe, og verden faldt på plads og var denne aften fuldendt harmonisk ...   
+        <br> &nbsp; Fødderne havde taget beslutningen, før hun blev sig fuldt bevidst, og da var hun allerede på vej rundt om pladsen, forsigtigt, men bestemt i den tynde sne, der dækkede de små ujævnheder i fortovet. Opad gik det til kirkepladsen, foroverbøjet langs husene i de smalle gader, og historikeren i hende repeterede for gud ved hvilken gang, at selvfølgelig lå kirken på det højeste punkt, for skiftende religioner havde altid lagt deres helligdomme på en høj eller bakke, så ingen skulle være i tvivl om, hvem der herskede her. I denne by havde det i hvert fald været sådan, siden Julius Cæsar kom forbi og brændte kelternes helligdom ned for at erstatte den med sin egen, der så sidenhen blev erstattet af en kirke. 
+        <br> &nbsp; Alligevel var det en prøvelse at skulle slæbe sig på sine gamle ben til de ophøjede steder alene for at opfylde et sentimentalt løfte om at træde ind i rivalindens hus og sætte sig i stilhed blot et øjeblik. Det ville være mere behageligt at vende om og gå til hotellet og lade det være nok med det vejret taget i betragtning, men nej! Hun havde lovet ham det, og koste hvad det ville, så havde hun aldrig været så sølle at svigte et løfte, selv om det at skulle træde ind på dette kristne sted fik alle de små hår i nakken til at stritte.
+        <br> &nbsp; Hun holdt stokken tæt ind til sig og var med ét irriteret,
+        </p>
+        `,
+        `
+        <p>
+        for her gik det op for hende – måske for første gang for alvor siden ulykken et halvt år før – at hun var afhængig af den, og uden den ville hun næppe have kunnet klare den i virkeligheden ikke særlig store stigning op til kirken. Hun var en invalid, og hun hadede tanken om det.
+        <br> &nbsp; Der var kun få mennesker undervejs denne tidligtmørke aften, og de par stykker, hun mødte, hastede af sted med hovederne så langt nede i de opslåede kraver som muligt. Selv blev hun hurtigt klar over, at hun ikke var klædt rigtigt på, for vinden fandt let ind bag den tynde frakke og stjal den smule varme, der måtte være derinde, og hænderne, der med årene var bulnet op af en slem gigt, var stive og kolde. Kun hendes stædighed holdt hende gående, den samme stolte stædighed, der havde bragt hende frem til toppen af samfundet og som havde givet hende det gode liv, som andre kunne misunde. Den var blevet hendes væsentligste karaktertræk og med den gik en ubændig magtvilje hånd i hånd. Kun sort uheld og politiske rævestreger havde forhindret hende i at fortsætte i politikken, men hun hævnede sig på sine fjender en efter en, og det gav også en vis tilfredsstillelse.
+        <br> &nbsp; Omsider stod hun der så. På kirkepladsen. Og uden at standse skråede hun over det ene hjørne og standsede præcis på det sted, hvor det hele var begyndt for så mange år siden.
+        <br> &nbsp; Så, tænkte hun og så med et lille smil i mundvigen over mod den café, hvor de havde siddet dengang og mange gange siden, men smilet svandt omgående og blev til en grimasse af foragt. Hvor der i alle årene havde stået en jukeboks af den gamle slags med grønligt lys foroven og et udvalg af franske ballader, 
+        </p>
+        `,
+        `
+        <p>
+        der slæbende og hvæsende satte i gang, når man lod en mønt falde gennem sprækken, var der nu et storskærmsfjernsyn. Gennem ruden kunne hun se en fodboldkamp med hurtige nærbilleder af folkets helte og foran skærmen en gruppe yngre mænd, der alle klamrede sig til en flaske eller et glas og næppe havde andet formål i livet end at hænge på en bar og højlydt kommentere eller tiljuble et formålsløst renderi rundt på en bane, hvor græsset i det mindste var grønt.
+        <br> &nbsp; I det samme hvirvlede vinden op i et fog omkring hende, men hun holdt godt fast om frakkekraven, så den ikke kom ind denne gang, og det stramt bundne hår under tørklædet kunne den heller ikke gøre noget ved udover at puste koldt lidt rundt ved snippen i nakken og ind ad ærmerne, og så forsvandt den igen. Fordømte vinter, tænkte hun irriteret, holder den aldrig op?
+        <br> &nbsp; Hun vendte sig. Der stod den så. Katedralen. Rivalindens bastion. Fortidens utålelige eksistens i nutiden. Mægtig ragede den op i mørket, selv dunkel, men sneen havde lagt sig på de utallige hylder og fremspring, så den stod som et sovende eventyrslot, der blot ventede på trylleordet … eller var det et kys?
+        <br> &nbsp; Var den lukket nu, eller var der stadig lys bag de store vinduer? Havde det alligevel været forgæves at traske herop på dette tidspunkt for at få det overstået hurtigst muligt? Sneen gjorde det vanskeligt at skelne, men i det samme dukkede en skygge op fra en smøge, smuttede lydløst over pladsen og forsvandt ind gennem en mindre dør i den ene store port. Altså måtte der være åbent endnu på dette tidspunkt. Hun hankede op i kufferten – der egentlig havde været mest til besvær og nok burde have været stillet ind på hotellet – og skridtede bestemt afsted. Der var en opgave at løse. 
+        </p>
+        `,
+        `
+        <p>
+        Det kunne gøres hurtigt. Og bagefter var hun fri … og så ville hotellet nok have et rimeligt menukort og forhåbentlig en god rødvin til resten af aftenen.
+        <br> &nbsp; Hun stod et øjeblik foran døren i porten. Bankede hjertet lidt hurtigere? Det var nok bare turen op ad bakken. De store figurer, der flankerede porten, stirrede ikke ned på hende, men ud i det snefyldte mørke som så de længselsfuldt efter noget. Sneen var holdt op med at falde nu, verden lå så hvid og stille, og på himlen var skyerne begyndt at skilles, så en enkelt stjerne tittede igennem over tårnene.
+        <br> &nbsp; Resolut trådte hun indenfor. Der var overraskende mørkt inde i det store rum, og hun mærkede generationernes slid på de små bump i rullekufferten, da hun trak den over gulvets sten, men mørket i hendes øjne svandt gradvist, og stille tonede de første ting frem i skibet.
+        <br> &nbsp; Det var, som stod hun i en skov af ensartede dunkle stammer, der fortonede sig op under loftet, som var usynligt for hendes blik, men stammerne var imposante nok, slanke og regelmæssige, som vældige blomsterstilke brudt frem fra en stenet jord.
+        <br> &nbsp; I det samme gik det op for hende, at der udover det svage lys ved indgangen og ét helt oppe i den anden ende, hvor alteret måtte befinde sig, var et andet, et stilfærdigt, næsten undskyldende lys, en dyb blå, som i selvsamme øjeblik, den øjnedes, sås overalt og fyldte det store rum, som var mørket kun en tynd overflade over denne uendelighedsblå, der ingen steder kom fra og dog var allesteder ... 
+        <br> &nbsp; Men nej, selvfølgelig var der en naturlig forklaring på denne sansevildelse. Det var begribeligvis det svage genskin fra sneen udefra gennem vinduerne.
+        </p>
+        `,
+        `
+        <p>
+        Kirken var jo berømt for sine glasmosaikker med det overjordiske blå lys. Elementært sansebedrag befordret af omstændighederne og de mere primitive dele af den menneskelige hjerne. Hun smilede ironisk …
+        <br> &nbsp; Et langt øjeblik lukkede hun øjnene. Den behagelige varme omkring hende gjorde godt, og de kolde hænder og fødder higede efter mere, så hun åbnede øjnene igen og så sig om efter et sted at sidde. Hun skulle jo kun sidde et minuts tid eller sådan, så havde hun gjort sin skyldighed, formelt i hvert fald, og kunne finde ned til hotellet med god samvittighed.
+        <br> &nbsp; Da var det, hun så et varmt skær skarpt til venstre på den anden side af en af de bagerste søjler, og hun satte stokken hårdt i gulvet og skridtede frem med læberne trodsigt presset sammen i bevidstheden om at være på uønsket jord og dog have en ret til at være der …
+        <br> &nbsp; Det var et mariaalter, konstaterede hun med et enkelt øjekast, da hun kom ind i det venstre sideskib, og hun gik derhen med øjnene stift rettede mod det slidte gulv, for de nok så berømmede vinduer, der for de troende var som åbninger til himlen, ønskede hun ikke at se.
+        <br> &nbsp; Hun satte sig yderst på en bænk og lukkede øjnene igen. Det gjorde underligt godt bare at sidde der. Den træthed, som vejret og vejen havde givet, veg langsomt i den behagelige varme dér på den hårde bænk, og en velgørende fred i lemmer og tanker steg næsten umærkeligt frem og lod sjælen falde til ro i en forunderlig klarhed ... 
+        <br> &nbsp; Med ét gik der et ryk igennem hende. Var hun ved at falde i søvn? Hun åbnede øjnene og rystede kort på hovedet, ærgerlig over sig selv og den svaghed, hun lige var henfaldet til.
+        </p>
+        `,
+        `
+        <p>
+        Hun samlede tankerne og betragtede alteret, idet hun foragtelig fortrak den ene mundvig.
+        <br> &nbsp; E lille trædukke udstafferet i det fineste stof og en krone på hovedet med et ligeledes udmajet dukkebarn i hænderne stod på en mørk søjlestump – klik – og foran den latterlige dukkemadonna stod en vældig lysholder, hvori der nu i denne stund kun var få brændende kærter tilbage – klik – Og her havde han  så siddet … foran dukken …
+        <br> &nbsp; Hun vidste ikke, om det var til at le eller græde over. Der var noget næsten uanstændigt ved at sidde her, hvor han også måtte have siddet … og bedt – klik – Det var, som om der pludselig var åbnet en dør til et skjult rum, og hun havde grebet ham på fersk gerning med en anden … en latterlig anden – klik – 
+        <br> &nbsp; Der var det igen! Det der klik. Irriteret så hun til siden.
+        <br> &nbsp; Dér, ikke tre meter borte, sad en ganske ung pige. Hun sad foroverbøjet med albuerne på de samlede knæ, og det lysebrune hår, som de levende lys kastede en fin guldglans over, lå i bølger over skuldre og ryg og skjulte hendes ansigt, men i hænderne holdt hun en rosenkrans, en simpel kæde med små træperler, som langsomt gled mellem hendes spinkle fingre med små klik.
+        <br> &nbsp; Et voldsomt stød af vrede brød aldeles uventet gennem hende mod denne unge pige, der sad så fuldstændigt i en anden verden, og hun havde allerede halvvejs rejst sig op, før hun forskrækket over sin egen heftighed med et forlegent smil genvandt sin selvkontrol og fik sig sat ned igen, men pigen kunne hun ikke slippe med øjnene.
+        <br> &nbsp; Som havde pigen mærket blikket, rettede hun sig op og vendte ansigtet mod hende. Øjnene lå dybt i skygge, det var et kort øjeblik, som var der kun mørke derinde,
+        </p>
+        `,
+        `
+        <p>
+        og en stenmaske så på hende, men med et lille kast, der sendte det gyldent gnistrende hår halvt om ad kinden, faldt lyset fuldt på hende, og masken blev til et levende og vidunderlig smukt ansigt med dybblå, blide øjne, hvor kærterne ved det lille alter havde tændt en funklende stjerne i hvert.
+        <br> &nbsp; Det var ikke det, at den unge pige forsigtigt rakte hånden frem, der forskrækkede hende, nej, det var hendes smil. Det samme smil som kerubens, men dette var ikke en stenting, som stod et sted udenfor på den frysende facade. Det var, som var keruben blevet levende og sad foran hende – med et smil og en glans i øjnene, der ikke var til at udholde, som var alt for smukt, som ville give … noget … noget alt for overvældende …
+        <br> &nbsp; Grebet af en gru hun ikke selv forstod, fór hun op fra bænken og skridtede så hurtigt hun kunne med den pludseligt usikre stok ned gennem det tomme sideskib og ud af døren, ud i mørket og kulden udenfor, hvor det atter var begyndt at sne. Hun mærkede ikke, at det grå hår delvist havde løsnet sig fra sin knude og hang i tynde tjavser ned på den ene skulder. Hun gispede efter vejret og kæmpede for at koncentrere sig om det ene nødvendige: Hun måtte tilbage endnu i aften. Til Paris. Til den velgørende anonymitet og den evige rumlen af nyt, der aldrig døde ud ...
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

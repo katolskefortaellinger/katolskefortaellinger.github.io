@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Giften</h2>
+        <p>
+        Jeg genkendte ham med det samme, han kom ind i salen. Meget havde ændret sig i løbet af nogle og tredive år, men det var ham. Håret var blevet noget tyndere, huden var grålig og poset, og næsen havde fået et knæk og var en smule skæv, men det var det samme konstant sødlige smil og de samme helt lyse glasagtige øjne. Navnet havde jeg ikke kendt ham på, da jeg læste papirerne igennem, enhver kan jo hedde Nikolaj Jensen, men da jeg så ham, var jeg ikke i tvivl – trods de mange år siden sidst.
+        <br> &nbsp; At han også genkendte mig, er jeg sikker på. Det vamle smil falmede et øjeblik, men så kom det straks igen, læberne var bare en kende blegere.
+        <br> &nbsp; Ingen af os sagde noget. Og så gik sagen sin gang …
+        </p>
+        <p>
+        &nbsp; Jeg var alene i vores opgang. Jeg kunne godt have leget selv, vores gård havde endda et par gynger udover tørrestativerne, der var gode at klatre i, men det blev bare aldrig til noget. Før eller senere endte alle altid ovre i gården til nummer 17. Den blev almindeligvis kaldt Skrammelgården, fordi der af en eller anden grund til enhver tid henstod tomme tønder, herreløse cykler samt henkastede flyttekasser, paller og ubrugelige komfurer, og det var selvfølgelig et meget bedre sted at lege. Her herskede Nikolaj.
+        <br> &nbsp; Som regel holdt han hof i et frønnet havehus uden vinduer bagerst i gården under et forkrøblet fyrretræ, og der skete altid noget mærkeligt, når man nærmede sig det hus. Jeg blev først klar over det senere, da jeg havde været borte fra gaden på en lang sommerferie i Skagen. Det var
+        </p>
+        `,
+        `
+        <p>
+        ikke angst, der fik en til at bøje nakken lidt, snarere var det en ængstelse, en urolighed for ikke at være tilpas, for ikke at være tjenstvillig nok, når Nikolaj vendte ansigtet mod én og stirrede tavs.
+        <br> &nbsp; Det var ikke kun os i gaden, Nikolaj kunne tæmme med sit blik og det tyndlæbede smil. Ingen af de store drenge i skolen forsøgte sig med ham, heller ikke de rå fyre fra Valdemarsgade. Han havde en måde, så de lyse øjne blev som insektøjne, ubevægelige og umenneskelige, og han stirrede bare på dem, hvis de prøvede at provokere noget frem, og så stak han lige så langsomt hænderne i lommerne, som kunne han hente noget skrækkeligt frem fra dem. Det fik dem hurtigt til at stikke piben ind og luske af, mens de for dog ikke helt at tabe ansigt udstødte de frygteligste trusler. Ja, jeg har set ham få lærerne til at tabe fatningen og vikle sig ind i vrøvl, når han oplod sit insektagtige blik og smilede det sødladne smil.
+        <br> &nbsp; Men Nikolaj hoverede aldrig, de lyse øjne blev blot en smule dunklere, og han vendte sig langsomt om og gik væk, som var hændelsen glemt i samme øjeblik, den var ophørt, men det indbragte ham en næsten næsegrus beundring og respekt blandt de mindre drenge.
+        <br> &nbsp; Nikolaj var dygtig til at fornøje sine undersåtter. Både i Skrammelgården, men også andre steder i nabolaget var der masser af muligheder for at lege eller spille, og han var virtuos til at udnytte det forhåndenværende til fulde, om det nu drejede sig om at lege krongemme, stjæle æbler i de nærliggende villahaver eller spille bold på de forladte arealer, hvor det nedrevne gasværk engang i fortiden havde haft sine depoter.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Det var først senere, det gik op for mig, at Nikolaj nok var ferm til at sætte en leg eller et spil i gang, men han deltog sjældent selv aktivt i legen, nej, han foretrak normalt dommerens rolle, og skønt han af og til dømte, hvad der helt åbenlyst for alle var forkert, var der dog sjældent nogen, der protesterede. Prøvede man på det, stod Nikolaj bare og så på én med sit insektblik, og så bøjede den formastelige sig straks og spillede videre.
+        <br> &nbsp; På et tidspunkt fik legen dog en farligere karakter.
+        <br> &nbsp; En dag fiskede vi i åen med hjemmelavede net og fangede udover slimede vandplanter og tilfældigt affald også en håndfuld hundestejler. Aldrig havde jeg set Nikolaj så ophidset. Han gik flere gange rundt om spanden med øjnene stift fæstet på de små fisk, som pilede rundt i vandet på bunden.
+        <br> &nbsp; ”Se bare,” hviskede han, ”de mærker os, de er bange for os, bare skyggen af mig får dem til at fare …”
+        <br> &nbsp; Pludselig tav han og stak hånden ned i spanden. Dér rodede han rundt og rundt, mens hans øjne voksede, som skulle de falde helt ud af hovedet, og en kendelig rødme slog ud over kinderne. Så lo han og løftede triumferende hånden, og i håndens hulning lå en lille fisk og gispede.
+        <br> &nbsp; ”Se, se bare,” sagde han og viste den rundt, ”den spræller, den kan vist ikke lide mig, men …”
+        <br> &nbsp; Han tog den mellem to fingre, og vi stod alle som hypnotiserede og så den lille mund åbne og lukke sig. Med ét var det som eksploderede fisken mellem fingrene på ham. Det gav et sæt i os alle sammen, og Nikolaj stod med åben mund og stirrede på sin hånd, der var fuld af fiskeslim og indvolde.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Den … den eksploderede sgu … Fisken eksploderede …”
+        <br> &nbsp; I lange sekunder stod han bare og så på sin hånd, som prøvede han at forstå, hvad der var sket, og alle vi andre stod med tilbageholdt åndedræt og ventede på hans reaktion.
+        <br> &nbsp; Sindigt tørrede han hånden af i græsset, langede så ned i spanden igen og greb en ny fisk, anbragte den mellem pege- og tommelfinger  og trykkede til. Denne gang eksploderede den udad, og hovedet ramte stammen på et lille træ og faldt ned i græsset. Nikolaj nikkede.
+        <br> &nbsp; ”Som at smutte mandler,” sagde han sagligt, ”det er bare et spørgsmål om at gøre det rigtigt.” Så så han sig rundt og pegede på René, der altid rendte lige i halen på ham.
+        <br> &nbsp; ”Prøv engang, René.”
+        <br> &nbsp; Og René, der forstod udmærkelsen, tog imod den fisk, Nikolaj greb til ham, fik den anbragt mellem to fingre og trykkede til.
+        <br> &nbsp; Denne gang sprøjtede resterne ud over åen, hvor ænderne fik travlt med at komme til, men resultatet fik de fleste til at juble og flokkes om spanden, hvor Nikolaj gavmildt delte ud af fisk. Kun lille Jeppe, der selv havde et akvarium med guldfisk derhjemme, og jeg holdt os tilbage. Jeg fik en pludselig kvalme og kastede op i en busk, til maven var tom og smertede over de voldsomme sammentrækninger, men da jeg endelig fik hovedet op igen, tungt og svimmelt, mærkede jeg ud af øjenkrogen Nikolajs blik på mig, og jeg skyndte mig at smile.
+        <br> &nbsp; De følgende dage skete der intet særligt, udover at Nikolaj var næsten overdrevent munter og alt tilsyneladende var ved det gamle, men det var det alligevel ikke, skulle jeg erfare, for en dag jeg kom om i gården, var der påfaldende stille. Uvilkårligt begyndte jeg nærmest at gå på tæer det sidste stykke hen til Nikolajs havehus.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Dér sad alle de andre bomstille på gulvet, og Nikolaj stod foran dem med en højtidelig mine. Han så mig straks og vinkede mig ind. Med en lille beklemt følelse i maven fik jeg kantet mig ind og sat ned bagerst ved døren.
+        <br> &nbsp; Så begyndte han, og jeg er sikker på, at han havde øvet sig i dagevis på sin lille tale:
+        <br> &nbsp; ”I kender dem alle sammen. Jeg mener de metalkasser, der står rundt om ved murene. Rottekasserne, ja! De står der jo ikke for sjov. Næ, de står der for at fange menneskers værste fjende. Rotterne! Det er nogle lede dyr. De bor i kloakkerne og æder lort og affald, de er fulde af sygdomme og nogle gange … ja, nogle gange kravler de, store og skællede, op fra kloakken og kommer ind i vores huse. De stjæler vores mad og tager deres ækle sygdomme med op, så de smitter os med pest og influenza og alt muligt.
+        <br> &nbsp; Det er derfor, varmemestrene altid er på jagt efter dem, for tænk – nogle gange angriber de børn og æder ansigterne på dem …
+        <br> &nbsp; Rotterne er vores værste fjender. Det er dem eller os, for bliver de for mange, kommer de væltende og bider os ihjel – især når vi sover …”
+        <br> &nbsp; Det gjorde indtryk. De fleste sad med åben mund og forfærdede øjne ved tanken om horder at rotter, der kom krybende i mørket og åd dem om natten.
+        <br> &nbsp; ”Forstår I nu, hvorfor de voksne vil fange dem, og hvorfor det er vores pligt at slå dem ihjel?”
+        <br> &nbsp; Det var kun et retorisk spørgsmål, for vi sad alle og nikkede. Selvfølgelig skulle de små uhyrer dræbes så hurtigt som muligt, men hvorfor stod Nikolaj og holdt tale om det?
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Så må også vi gøre det nødvendige , selvom det måske er svært,” fortsatte han med gravrøst, ”det er for alles skyld.” Og så tog han overdrevent forsigtigt en spand med låg frem og stillede den på gulvet foran os.
+        <br> &nbsp; ”Hvad er det?” blev der omgående spurgt, og alle strakte hals med mere end en anelse.
+        <br> &nbsp; Nikolaj, med en mine som løftede han sløret for en dyster hemmelighed, lindede på låget, så man lige netop kunne se ned, og alle masede frem for at kikke.
+        <br> &nbsp; Det var godt nok en rotte. Ikke en ækel, skællet en, der stank af kloak og med mordlyst i øjnene, snarere en rotteunge, som forskræmt sad presset op mod siden og stirrede rædselsslagen op på os.
+        <br> &nbsp; ”Ja, der sidder det lede dyr og venter kun på at springe i hovedet på os. Er den ikke grim?”
+        <br> &nbsp; ”Joh,” blev der mumlet rundt om og gyst. 
+        <br> &nbsp; ”Men det får den ikke lov til. Det har jeg sørget for!” Han lukkede låget fast til igen og begyndte at dele ud af nogle korte stokke og køllelignende grene, han havde haft liggende parat.
+        <br> &nbsp; ”Nu skal I høre,” halvvejs hviskede han og så sig om til alle sider, ”nu vender jeg spanden og smider dyret ud, og så står I klar til at dappe den en med køllen, men pas godt på, vi må alle sammen stå fast sammen om det her. Er I klar?”
+        <br> &nbsp; Vi nikkede med stive øjne. Bevæbnet med en kølle og midt i flokken var vi uovervindelige og heltemodige dragedræbere. De ivrigste havde endda rejst sig op på tæerne og holdt om køllen med begge hænder.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Langsomt løftede Nikolaj spanden op. Man kunne høre de små klør, da rotten løb rundt inde i spanden, men også vores fælles stødvise åndedrag, da vi alle klemte om vort våben, så knoerne blev hvide.
+        <br> &nbsp; ”Nu,” skreg Nikolaj og kastede rotten ud af spanden.
+        <br> &nbsp; Det første slag ramte den, endnu mens den var i luften og knuste det ene bagben. Den gav et kort pibende skrig, så ramte den gulvet og prøvede at humpe væk på tre, mem alle fór til og ville slå, berusede af skriget, retfærdighedens hellighed og en fælles brusende mordlyst. Slagene haglede ned over den, og den nåede ikke langt. Den peb igen, da rygraden brækkede, men slæbte alligevel den døde bagkrop efter sig i et sidste meningsløst forsøg på at undslippe det mangehovede brølende uhyre over den. Så ramte nogen det lille hoved, så perleøjnene sprang halvvejs ud, men slagene haglede fortsat ned over den, alle ville være med, og til sidst var den splittet ad og lå som blodige stumper ud over gulvet og på vore køller. 
+        <br> &nbsp;  Det var en forløsning. Det var, som slap kræfter fri, vi ikke havde anet eksisterede, men som med ét var kommet inden for rækkevidde og nu var vores, som et kræfternes fællesskab, der var uovervindeligt og nåede til himlen i sin formåen. Og Nikolaj stod ved den bagerste væg med sit søde smil tydeligt tilfreds med magterne, han havde sluppet løs, og som han alene ville kontrollere …
+        <br> &nbsp; Og i den tid, der kom, strammede Nikolaj grebet om sin lille flok.
+        <br> &nbsp; Hvordan han bar sig ad, var der ingen, der vidste, men med nogle dages mellemrum fandt han nye fjender af det menneskelige samfund, som det var en velgerning at fjerne fra eksistensen, rotter mest, men også mus, duer og vilde katte. Selv deltog han aldrig, men os gejlede han op.
+        <br> &nbsp;
+        <br> &nbsp;
+        </p>
+        `,
+        `
+        <p>
+        Alle blev de dræbt i en gentagelse af den første fælles eksplosion, og for hver gang vi lod os skylle med af denne slamflod af had og grusomhed, blev vi kittet stærkere sammen, så vi var som et enkelt mordlystent rovdyr i en ram dunst af fortielse og vellyst.  
+        <br> &nbsp; Så skete det imidlertid en dag, at jeg for en tid undslap Nikolajs indflydelse. 
+        <br> &nbsp;  Der kom nye beboere i opgangen, en mor med sin søn. Vi blev hurtigt venner, selvom han var et år yngre end jeg, men det mærkede man ikke, for Daniel, hvis mor var norsk, men ellers talte dansk som vi andre, var anderledes end alle andre drenge, jeg kendte.
+        <br> &nbsp; Hans skulderlange lyslokkede hår og et par himmelblå øjne fik omgående min mor til at kalde ham en lille engel, men skønt han var spinkel og ikke ret stor, så var han dog en dreng, og alle vidste jo, at engle var piger. Nej, det, der tiltrak mig, var, at han gerne læste. Han havde en forbløffende bogsamling, som han havde efter sin far. Det var mest om dyr med fine plancher og farvestrålende billeder, og Daniel vidste utrolig meget om mange dyr, men især sommerfugle. Han kunne fortælle de mest fantastiske ting om de smukke væsner, og det dæmrede så småt for mig, at ordet skønhed havde en særlig plads i Daniels hjerte. 
+        <br> &nbsp; Men der kom et tidspunkt, hvor skabningens skønhed ikke mere kunne holde min interesse. Den gift, Nikolaj havde dryppet i mit sind, begyndte langsomt at løbe sammen og småkoge, så derfor kom det, at jeg en dag ikke længe efter lokkede Daniel med til Nikolajs havehus.
+        <br> &nbsp; Jeg mærkede med det samme på stemningen, at det var en af dé dage,
+        </p>
+        `,
+        `
+        <p>
+        for de andre havde det blik i øjnene, der fortalte, at Nikolaj havde forberedt noget. Nikolaj selv havde dog ikke travlt. Han sad bomstille på kassen, vi kaldte hans tronstol, men i samme øjeblik han så Daniel og mig, strakte han hals og vinkede os hen til sig med en næsten kongelig gestus. Da vi så stod foran ham, og jeg forklarede, at Daniel var en ny dreng fra Norge, var det mig dog, som hørte han kun efter med et halvt øre, for han gloede hele tiden ufravendt på min ven med sit uhyggelige insektblik. Daniel derimod så frejdigt på ham uden ringeste tegn på den frygt og forvirring, der ellers greb alle andre.  
+        <br> &nbsp; ”Sæt dig her ved siden af mig,” afbrød han mig brat med en stemme, der passede til det sukrede smil, der hurtigt som lynet bredte sig over hans ansigt, og han klappede på kassen ved siden af sig. Daniel satte sig lydigt uden anelse om den udmærkelse, det havde været for os andre.
+        <br> &nbsp; Jeg drev lidt omkring, men holdt hele tiden øje med de to. Det var tydeligt, at Daniel hurtigt ikke befandt sig helt vel. Nikolaj næsten lænede sig ind over ham, mens han uafbrudt talte. Daniel rykkede lidt væk, Nikolaj rykkede efter, og på et tidspunkt lagde han sin arm om Daniels skuldre, hvad der fik ham til meget bestemt at flytte den væk og rejse sig.
+        <br> &nbsp; Øjeblikket efter var Nikolaj også på benene.
+        <br> &nbsp; ”Kom herhen, alle sammen.”
+        <br> &nbsp; Vi skyndte os at samles foran ham, og jeg trak Daniel hen til mig.
+        <br> &nbsp; ”Som I ved, er vi kun en lille flok, men vi har en stor mission, en hellig mission, og snart er vi ikke mere få, men flere og flere vil slutte sig til os i vores ustoppelige gang mod målet.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Vi var blevet vant til Nikolajs indledende taler, men han fangede os alligevel hver gang, for selvom han kun var et år eller to ældre end os andre, havde han fundet en måde som alle folkeforførere brugte, hvor ordene og det stadigt stigende tonefald piskede de mørke vande i os til skummende bølger og smeltede os sammen til en dyrisk hob, der med vellyst kastede al forstand og menneskelig facade af sig og lod sig manipulere derhen, hvor stemmen ville. 
+        <br> &nbsp; ”… så derfor,” sluttede Nikolaj, ”vil vi bede Daniel, vores nye ven, hjælpe os med opgaven i dag – Daniel, kom herhen!” Han rakte dramatisk ud mod Daniel, og jeg skubbede ham frem, min ven, som nu blev fremhævet meget til visse andres beskæmmelse.
+        <br> &nbsp; Så stod lille lyslokkede Daniel uden at ane, hvad han skulle, midt på gulvet ved siden af Nikolaj og en kasse, som han med foden skubbede frem foran dem. 
+        <br> &nbsp; Vi andre rykkede til side, så der blev plads midt på gulvet, for det var lidt for ofte sket, at vi havde ramt hinanden i den vilde jagt, og mens vi knugede vores køller fast i hånden, blev den enkeltes åndedræt til det fælles hurtige og stødvise i forventning om det forestående.
+        <br> &nbsp; ”Daniel,” sagde Nikolaj langsomt, mens han tog ham fast om skuldrene og vendte ham til kassen, ”du spiller hovedrollen i dag. Åbn kassen, tag det derinde ud og kast det på gulvet.” Og som på et stikord rørte det derinde på sig, og vi anede, at det måtte være en due. Skideduer havde Nikolaj døbt dem, og de var svære at ramme.
+        <br> &nbsp; Daniel gjorde et kast med skuldrene og gjorde sig fri af Nikolajs hænder, men han åbnede forsigtigt låget og så ned.
+        <br> &nbsp; ”Åh.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Vi rykkede lidt nærmere. Det var den inderste ring, der ville have de bedste chancer for at ramme, og vi havde én gang, til Nikolajs højlydte vrede, ladet en kat smulle ud med kun en flænge ned over siden. Den fejl skulle vi ikke begå igen.
+        <br> &nbsp; ”Det er jo en due,” udbrød Daniel glad og smilede, så der blev lyst omkring ham i det mørkbejsede havehus, da han tog den op, ”og en smuk en. Se engang det fine mønster i halsens fjer, og hvordan farverne glider over i hinanden … Men jeg tror, den er meget bange, for den er så urolig … Det skal du ikke være, lille ven ...”
+        <br> &nbsp; Og før nogen kunne nå at reagere, var Daniel trådt ud af den lille åbning og hen til vinduet, hvor han forsigtigt kastede duen op i luften – og væk var den.
+        <br> &nbsp; Vi gloede alle sammen overrumplede først på Daniel og så på Nikolaj.
+        <br> &nbsp; ”Jam … jam … du skulle jo have kastet … så vi kunne daske den …” Smilet var forsvundet fra Nikolajs ansigt, og han lignede pludselig et forurettet barn
+        <br> &nbsp; ”Det var da en styg ide. Sådan en smuk Guds skabning?”
+        <br> &nbsp; Han så forundret Nikolaj lige i øjnene, og hans blik veg ikke. Nikolajs ansigt til gengæld ændrede sig i nogle pludselige ryk, som modelerede nogen om på det indefra. Så blinkede han et par gange, og med ét kom det vante smil igen, men i en mærkelig usikker variant.
+        <br> &nbsp; ”Ja … ja … det er sandt. Du gjorde det rigtige. Hahaha, det var bare en prøve …”
+        <br> &nbsp; Det kunne ikke være rigtigt? Hvad var det, Nikolaj sagde? Vi var fuldstændig konfuse. 
+        </p>
+        `,
+        `
+        <p>
+        Nikolaj var på et øjeblik faldet ned fra piedestalen, han havde stået på hidtil, og en usikker stemning løb hurtigt rundt. Nikolaj selv måtte også være klar over det, men han kunne ikke lige sådan samle sig selv op, han stod bare med et flakkende blik og et alt for stort smil, der dirrede i mundvigene.
+        <br> &nbsp; ”Lad os gå,” sagde Daniel roligt til mig, ”jeg kan ikke lide det her snavsede hus.”
+        <br> &nbsp; Han gik, og uden anden fører skyndte jeg mig at gå efter …
+        <br> &nbsp; Der gik en uge, før jeg så nogen af de andre igen. I skolen var det muligt at holde sig for sig selv, for der var mange krinkelkroge, og jeg kendte dem alle sammen. Dertil kom, at de andre fra havehuset vist undgik Daniel og mig, i hvert fald så de den anden vej, hvis jeg tilfældigvis mødte dem på trapper eller gange. 
+        <br> &nbsp; Der gik som sagt en uge, så sendte Nikolaj René, sin mest underdanige væbner, til mig for at lokke med en spændende hemmelighed, han ville afsløre for os. 
+        <br> &nbsp; Selvfølgelig var jeg interesseret. Jeg havde faktisk mærket en trang som en nagende sult efter at være en del af fællesskabet igen og ikke kun tulle rundt med Daniel, så ny og anderledes han end var. Jeg lovede på stedet at komme.
+        <br> &nbsp; ”Og tag Daniel med,” hvislede René, da han vendte sig for at gå.
+        <br> &nbsp; ”Hvorfor det?” Det vakte en modvilje i mig at tænke på Daniel som én af gruppen, og billedet af Nikolajs arm om hans skulder blev ved med generende at skubbe sig ind i bevidstheden.
+        <br> &nbsp; ”Begge to eller ingen har Nikolaj sagt,” svarede René og trak på skulderen, ”for min skyld kan ham Daniel blive væk.
+        </p>
+        `,
+        `
+        <p>
+        Han er bare en lille kylling, men Nikolaj vil af en eller anden grund absolut have ham med.”
+        <br> &nbsp; Naturligvis kom jeg. Den usynlige gift virkede igen. Til gengæld havde jeg noget større besvær med at overtale Daniel, men han accepterede dog, måske fordi han mærkede, det betød noget for mig.
+        <br> &nbsp; Nikolaj var virkelig som forvandlet, som havde bevidstheden om at kende en længe skjult hemmelighed givet ham en særlig aura. Værdigt modtog han os med et nik og lod så os og de andre vente, mens han med dybe panderynker undersøgte en trappestige, som Karl med en vis usikker stolthed havde fremskaffet.
+        <br> &nbsp; Omsider var stigen nådigt godkendt, og han kaldte os sammen.
+        <br> &nbsp; ”Vi skal ud at gå en lille tur,” sagde han med dæmpet stemme og så hurtigt rundt om nogen uvedkommende måske skulle lytte med. ”René, du bærer stigen.”
+        <br> &nbsp; Så begav vi os af sted med Nikolaj i spidsen og René, der havde lidt problemer med at få det rette hold på stigen, men for alt i verden ikke ville slippe den håndgribelige gunstbevisning, lige i hælene på ham, og så kom vi andre som en klumpet hale.
+        <br> &nbsp; Vi gik gade op og gade ned, og som vi gik, gjorde vi ubevidst som Nikolaj, der blev mere og mere duknakket, som sneg han sig af sted. Kun Daniel gik som for sig selv og så nysgerrigt omkring i de nye omgivelser. Af og til kastede Nikolaj et kort blik hen over os og dvælede lidt længere ved Daniel, men omsider standsede han. Vi var kommet ud i det gamle industrikvarter med mange småindustrier, samlehaller, lagerpladser og beholdere af enhver størrelse; de fleste af bygningerne var tomme og forladte af mennesker og maskiner, og ukrudtet groede højt mange steder, selv i vejens talrige revner.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Vi stod ved indkørslen til en lille fabriksbygning, der lå næsten skjult bag et vildtvoksende hegn. Det var en toetagers bygning, murene var sorte, og de smalle vinduer var mørke og matte af snavs og støv, så den virkede som et mangeøjet blindt væsen faldet ud af formål og ned i glemsel for længe siden. Der var en sær lugt af smuldrende træ, olieblandet jord og rust, og der var tavst, som lå en usynlig skål over det hele.
+        <br> &nbsp; Nikolaj samlede os tæt omkring sig.
+        <br> &nbsp; ”Herinde sker underlige ting,” sagde han lavmælt, ”man ser lys, der vandrer omkring om natten og en skygge, der bevæger sig om dagen. Man siger” – her sænkede han stemmen til en hvisken – ”man siger, at det er fabrikanten … Han hængte sig derinde, da han gik rabundus … og nu går han igen for at lede efter en skat, han engang skjulte for alle …”
+        <br> &nbsp; Hvordan kan han gå rabundus, hvis han havde en skat?” Det var Daniel, og det gav et sæt i os alle, for han talte – syntes vi – forfærdeligt højt.
+        <br> &nbsp; ”Det er netop dét,” svarede Nikolaj omgående, ”det er netop dét, vi skal ind og undersøge. Og måske finder vi noget. Tør I?”
+        <br> &nbsp; Vi så rundt på hinanden. Der var i hvert fald ingen, der turde sige nej, og kort efter stod vi på den lille laderampe helt henne ved den forfaldne bygning.
+        <br> &nbsp; ”Der er låst af her forneden,” hviskede Nikolaj igen, ”jeg har selv undersøgt det, men deroppe …” han pegede på et langstrakt afskallet vindue, der mærkeligt nok stod lidt på klem, ”der kan man bestemt komme ind og så åbne indefra.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Han tog stigen fra René, slog den ud og rykkede lidt rundt med benene, om de nu stod sikkert nok på den sprukne cement og så sig så rundt.
+        <br> &nbsp; ”Vi skal bruge én, der ikke er så stor …” Han ignorerede René, der viftede med en nervøs finger. ”Hvad med dig, Daniel?”
+        <br> &nbsp; Daniel så ganske alvorlig på Nikolaj, som overvejede han spørgsmålet grundigt.
+        <br> &nbsp; ”Hvorfor det?”
+        <br> &nbsp; ”Er du ikke nordmand? Norge er jo fuld af bjerge, så det må da være let for dig at kravle derop, især når du bare står på en stige – og du kan jo holde den,” sagde han henvendt til mig med sit sødeste smil og nikkede forekommende.
+        <br> &nbsp; Daniel trak på skulderen, lagde hånden på stigen og steg de fire trin op. Derfra kunne han nå det nederste af vinduet.
+        <br> &nbsp; ”Kan du komme ind?” spurgte jeg og holdt godt fast i stigen.
+        <br> &nbsp; ”Det … jo, nu går det.”
+        <br> &nbsp; Forbavsende let fik han vinduet op, gav et lille hop, mavede sig ind over vindueskarmen og var inde.
+        <br> &nbsp; Hans hoved kom til syne igen i vinduet.
+        <br> &nbsp; ”Hvad så?”
+        <br> &nbsp; ”Du skal gå tværs over gulvet,” næsten råbte Nikolaj med en sær klumpet stemme, ”der er en trappe bagerst, gå lige hen til den … og kom så ned og lås op for os.”
+        <br> &nbsp; ”Ok,” kom det deroppefra, ” men gulvet er noget …”
+        <br> &nbsp; Pludselig lød der et brag derindefra og så flere små efter hinanden, og støvet væltede i et stød ud af vinduet. 
+        <br> &nbsp;
+        </p>
+        `,
+        `
+        <p>
+        Det gav et sæt i os alle sammen, og nogle af de mindste stak i et vræl, men vi andre fór til de nærmeste vinduer og prøvede at gnide snavset, der næsten havde blændet det helt af, væk fra glasset.
+        <br> &nbsp; Først var der kun en hvirvlende tåge, men snart anede man konturerne af nogle brædder og knækkede plader på et ellers tomt betongulv – og nederst, med hovedet drejet i en helt forkert vinkel, lå Daniel ganske stille, mens det sidste støv og fine puds lagde sig i et gråt dække over ham.
+        <br> &nbsp; ”Daniel, Daniel!” Forgæves hamrede jeg på ruden, men han rørte sig ikke, og ingen lyd kom derindefra.
+        <br> Med ét øjnene jeg ud af øjenkrogen, at Nikolaj stod to skridt bag os andre og smilede sit sødeste smil.
+        <br> &nbsp; Han havde slet ikke set ind … Han vidste, hvad der ville ske!
+        <br> &nbsp; ”Det var dig!” skreg jeg vildt og pegede på ham med en rystende finger. ”Det … det var dig, der gjorde det!”
+        <br> &nbsp; ”Mig?” Hans stemme var så kattevenlig, og nu revnede smilet og blev til et rovdyrgrin. ”Var det ikke dig, der tog ham med? Kravlede han ikke selv ind ad vinduet? Var det ikke dig, der holdt stigen, så han kunne kravle ind?”
+        <br> &nbsp; Jeg så fra den ene til den anden. De stod dér med anklagende blikke, men de måtte da kunne se, at Nikolaj … måtte da forstå … men de forstod ikke, de rykkede bare tæt hen bag den grinende morder … Nogle af dem – de mindste – begyndte endda at grine med, fyldt af hans gift, små kopier af ham, den onde selv …
+        </p>
+        <p>
+        &nbsp; Ja, jeg løb væk dengang.
+        </p>
+        `,
+        `
+        <p>
+        Der kom selvfølgelig en politisag ud af det, men den blev hurtigt henlagt som en hændelig ulykke som følge af farlig leg. Jeg måtte naturligvis skifte skole, for selv de store drenge skyede mig som ”morderen”. Derfor flyttede mine forældre til en anden bydel, og sagen blev hurtigt glemt af alle andre end mig.
+        <br> &nbsp; Men jeg genkendte ham med det samme, han kom ind i min retssal, og denne gang var jeg dommeren.
+        <br> &nbsp; Egentlig var det en banal narkosag, der var endt i et grimt mord. Politiet havde hurtigt pågrebet to sølle fyre, som måtte have gjort det, og altså Nikolaj, der på en eller anden måde havde været involveret, men politiet havde vanskeligt ved at få rede på de rette forhold.
+        <br> &nbsp; Det var ikke svært for mig med spørgsmål de rigtige steder at få sagen drejet netop så meget, at Nikolaj fremstod som den egentlige bagmand, der blot havde udnyttet de to ynkelige svende. De to fik tilstrækkeligt mange år bag tremmer, men Nikolaj fik dommen alle kriminelle frygter: for lemlæstelse, mord og usømmelig omgang med lig en tidsubestemt anbringelsesdom på en lukket psykiatrisk afdeling.
+        <br> &nbsp; Jeg fik min hævn, og jeg ville oven i købet vinde stor anerkendelse af mine kolleger for min skarpsindighed.
+        <br> &nbsp; Måske havde Nikolaj ikke begået det mord, jeg dømte ham for, men da jeg forkyndte dommen, var det et andet, jeg havde i tankerne – og da han bleg og knækket blev ført ud, smilede jeg til ham, sødt – og giftigt ...
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
