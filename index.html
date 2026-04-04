@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolske fortællinger</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: #f4f6f4;
+      }
+
+      .page {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background-size:
+          90rem auto,
+          cover;
+      }
+
+      header {
+        width: 100%;
+        background: #dcdcdc;
+        padding: 20px;
+        text-align: center;
+        font-size: 32px;
+        font-weight: bold;
+      }
+
+      .help {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        cursor: pointer;
+        background: #e5e5e5;
+      }
+
+      /* Tooltip container */
+      .tooltip {
+        position: absolute;
+        top: 48px;
+        right: 0;
+        background: #fff;
+        color: #333;
+        padding: 10px 14px;
+        border-radius: 6px;
+        font-size: 14px;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateY(-6px);
+        pointer-events: none;
+        transition: all 0.25s ease;
+        z-index: 10;
+        border: 1px solid #333;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Arrow */
+      .tooltip-arrow {
+        position: absolute;
+        top: -7px;
+        right: 10px;
+        width: 0;
+        height: 0;
+        border-left: 7px solid transparent;
+        border-right: 7px solid transparent;
+        border-bottom: 7px solid #333;
+      }
+
+      .tooltip-arrow::after {
+        content: "";
+        position: absolute;
+        top: 1px;
+        left: -6px;
+
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-bottom: 6px solid #fff;
+      }
+
+      /* Open state */
+      .help.active .tooltip {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .content {
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 40px;
+        width: 100%;
+        max-width: 1200px;
+      }
+
+      /* Clickable card */
+      .card {
+        width: 100%;
+        aspect-ratio: 2 / 3; 
+        background: #e0e0e0;
+        border: 1px solid #777;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        text-decoration: none;
+        color: #000;
+        transition: all 0.25s ease;
+        padding: 16px;
+      }
+
+      /* Hover animation */
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 6px 8px 15px rgba(0, 0, 0, 0.35);
+        background: #f0f0f0;
+      }
+
+      /* 📱 Mobile layout */
+      @media (max-width: 900px) {
+        .page {
+          background: linear-gradient(#f4f6f4, #f4f6f4);
+        }
+
+        .content {
+          flex-direction: column;
+          align-items: center;
+          padding: 40px 20px;
+          gap: 40px;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card {
+          width: 140px;
+          height: 200px;
+        }
+       
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>Katolske fortællinger</header>
+      <div class="help" id="helpBtn">
+        ?
+        <div class="tooltip">
+          Forfatter: P. Løvborg
+          <span class="tooltip-arrow"></span>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="grid">
+          <a href="novels/novel.html?id=novel1" class="card">Glasvæggen</a>
+          <a href="novels/novel2.html?id=novel2" class="card">Giften</a>
+          <a href="novels/novel3.html?id=novel3" class="card">Det bedste af alt skabt</a>
+          <a href="novels/novel4.html?id=novel4" class="card">Den rejsendes kvinde</a>
+          <a href="novels/novel5.html?id=novel5" class="card">Rivalinden</a>
+          <a href="novels/novel6.html?id=novel6" class="card">Gry</a>
+          <a href="novels/novel7.html?id=novel7" class="card">Hvileløst er hjertet</a>
+          <a href="novels/novel8.html?id=novel8" class="card">Lovprisning</a>
+          <a href="novels/novel9.html?id=novel9" class="card">Kains benådning</a>
+          <a href="novels/novel10.html?id=novel10" class="card">Den hemmelige have</a>
+          <a href="novels/novel11.html?id=novel11" class="card">Kilden</a>
+          <a href="novels/novel12.html?id=novel12" class="card">De røde sko</a>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <script>
+    const helpBtn = document.getElementById("helpBtn");
+
+    helpBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      helpBtn.classList.toggle("active");
+    });
+
+    document.addEventListener("click", () => {
+      helpBtn.classList.remove("active");
+    });
+  </script>
+</html>
