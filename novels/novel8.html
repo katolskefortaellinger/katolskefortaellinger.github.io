@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Lovprisning</h2>
+        <p>
+        Det varme forår var umærkeligt gledet over i en hed sommer. For Rikke havde det i dobbelt forstand været en varm periode. Siden hun og Frederik havde lært hinanden at kende ved en nytårsfest, var deres forhold blevet tættere og tættere, og nu ville han så, at de skulle flytte sammen. Det ville nok også være det mest praktiske, for de tilbragte jo alligevel det meste tid sammen, spiste sammen, sov sammen, læste sammen og demonstrerede sammen. Og det havde med det sidste at gøre, at hun var blevet fanget ind – ja, det var hans talegaver, for Frederik var ingen gudeskøn ungersvend, og penge havde han sjældent nogen af. Nej, det var hans evne til at begejstre, at holde blændende taler, om alt muligt faktisk, og derfor var han også stærkt politisk aktiv, idet han ihærdigt holdt taler i tide og utide om alle de rigtige  verdensfrelsende idealer for en ofte meget fåtallig skare. 
+        <br> &nbsp; Denne hede lørdag var de atter på vej til en demonstration i den indre by.
+        <br> &nbsp; ”Tror du, der bliver ballade igen, Frederik?”
+        <br> &nbsp; ”Tja, sandsynligheden er ret høj. Sandheden er jo ilde hørt i magtens mørke korridorer, som du ved, men lidt ballade giver mere omtale, og al reklame er i sidste ende et gode for sagen.”
+        <br> &nbsp; ”Men sidste gang kom to mennesker på hospitalet.”
+        <br> &nbsp; ”Det var ikke nogen af vores. Det var bare nogle politilakajer.”
+        <br> &nbsp; ”Jamen alligevel …”
+        <br> &nbsp; Han så skarpt på hende.
+        <br> &nbsp; ”Vi kæmper for en sag, Rikke. For sandheden. De, der ikke er for os, er imod os! Imod sandheden! Og den skal frigøre os, ved du nok”
+        </p>
+      `,
+        `
+        <p>
+        &nbsp; Hun tav. Han havde som altid fået det sidste ord.
+        <br> &nbsp; Sandheden, tænkte hun, og retfærdigheden. Altid med stort. Nogle gange blev hun bare så træt af alle de højstemte ord og længtes efter noget andet, noget mere … ja, hun vidste ikke … noget mere virkeligt måske … men han, han trivedes med de store ord. 
+        <br> &nbsp; Kort efter stod hun i udkanten af en lille flok på en uanseelig plads. Fanerne var rullet ud, slagordene blev råbt i kor, og nu gik talerne op på den interimistiske talerstol og fik efter noget indledende skratten mikrofonen til at virke.
+        <br> &nbsp; Megen forskel var der ikke på dem. Havde nogen byttet om på deres manuskripter, ville de såmænd ikke selv opdage det, tænkte Rikke, men hun havde også hørt det hele før. Alle de store ord. Al indignationen. Kun Frederik ville kunne vække en smule nyt liv i den lille skare, der trodsede det hårde solskin i den stillestående luft på den stenlagte plads, hvor alene et par lundeluftere hastede forbi uden at se op. De to betjente, der skulle sørge for ro og orden, havde trukket sig ind i skyggen længst borte sammen med en enlig journalist og viste ingen lyst til at gøre andet end at vente en kedsommelig tjeneste af. Ikke engang nogen fra de konkurrerende smågrupper var dukket op … De var nok taget til stranden ... 
+        <br> &nbsp; Det var, som sugede heden langsomt ilten ud af luften, følte hun, som krakelerede den tørre hud ganske stille – ja, man kunne måske endda ende som en udtørret mumie bare ved at stå der … Det svimlede et øjeblik for hende, og små gnister skød gennem øjnene. Der var måske et anfald undervejs, et migræneanfald ligesom i sidste uge.
+        </p>
+      `,
+        `
+        <p>
+        &nbsp; Ikke nu, tænkte hun trægt, ikke nu og ikke her, det varer timer, før vi er hjemme igen – og så er der måske et højrøstet evalueringsmøde bagefter med masser af bajere og røg.
+        <br> &nbsp; Åndedrættet gik stødvist, og sveden begyndte uhæmmet at løbe ned over ansigt og nakke og ned under T-shirten, der hurtigt fik voksende våde plamager, hvor de små floder randt.
+        <br> &nbsp; Nu gik Frederik på talerstolen. Han greb mikrofonen – og tav. Man mærkede en forventning stige i den matte flok. Han bøjede sig fremover og stirrede intenst ned i skaren foran sig. Han beherskede virkelig kunsten at få hver enkelt til at tro, at han så netop på ham, mens han lod sekunderne gå i et langt tilløb. Så begyndte han, langsomt først, som tøvede han og ledte efter ord, som improviserede han, men så brød de frem i lange skarptslebne sætninger, som byggede han led for led med ordene en mur, der tårnede sig op og lukkede for alle afvigende opfattelser og meninger.
+        <br> &nbsp; Hun kendte virkningen. Den kunne gribe hende, selv når han stod hjemme i entreen foran spejlet og øvede næste dags tale. Intet under, at alle beundrede ham for hans intelligens og slagkraft, men denne dag greb ordene hende ikke. De løftede og bar hende ikke mod himlen som en uovervindelig kriger i visheden om at eje den eneste sandhed. De byggede ikke et himmelstræbende tårn, hvorfra alt kunne kendes og erkendes.
+        <br> &nbsp; Nej, denne dag, denne hedesitrende dag var det, som ramte de hende fra alle sider af den lukkede plads, som blev hun stenet af de selvsamme ord, der begejstrede de omkringstående og forsikrede dem, at de var blandt de udvalgte … Og så skød gnisterne gennem øjnene igen og blev til små lysorme, 
+        </p>
+      `,
+        `
+        <p>
+        der hidsigt vred sig rundt i kanten af synsfeltet …
+        <br> &nbsp; Hun måtte væk. Væk fra den dirrende varme og væk fra det bombardement, der hamrede så ubarmhjertigt på ører og sjæl.
+        <br> &nbsp; Stjålent så hun sig omkring. Det grelle lys havde fortrængt enhver skygge fra det sted på pladsen, hvor de stod. Husfacaderne rundt om var tillukkede og uden ly for solen, undtagen det sted, hvor ordensmagten tålmodigt afventede, hvad det nu måtte blive til, og dér kunne hun jo ikke godt …
+        <br> &nbsp; Dog – ganske tæt ved, måske kun tyve skridt bag hende, var en lidt tilbagetrukket bygning mellem brede husfronter. Dér. Dér var en smule skygge og lidt kølighed – måske …
+        <br> &nbsp; Langsomt kantede hun sig ud af gruppen, nikkede og smilede det vidende smil, som var alle Frederiks tilhøreres kendetegn, og nåede over til væggen i det tilbagetrukne hus. Hun pressede sig ind mod muren, lukkede øjnene og mærkede stenenes velgørende kølighed gennem T-shirten. Længe, syntes hun, stod hun sådan, men heden trængte langsomt frem til hende, og lysormene fortsatte deres kravlen, og en lille dunken i ørerne fortalte, at anfaldet var forestående.
+        <br> &nbsp; Hun måtte væk, helt væk … og med ét gik det op for hende, at døren ved siden af slet ikke var lukket, men stod på klem ind til en forjættende dunkelhed. Det var som en invitation. Uden at betænke sig smuttede hun ind og skubbede døren i efter sig.
+        <br> &nbsp; Det var, som om al lyd og al hede forsvandt, men med den overvældende lysfylde i øjnene udefra sortnede alting omkring hende. Hun famlede fortumlet rundt langs en væg og mærkede på én gang et håndtag i hånden.
+        </p>
+        `,
+        `
+        <p>
+        Hun trykkede ned – og stod pludselig i et nyt rum.
+        <br> &nbsp; Langsomt kun vænnede synet sig til et andet lys.
+        <br> &nbsp; Det var et stort rum, hun stod i. Og tomt. Hen over et smukt, olieret parketgulv faldt et dæmpet lys i lange striber fra nogle høje, smalle vinduer og syntes at lægge som en fin, gylden rim kærtegnende over det årede træ – og så var det tyste rum alligevel ikke tomt. En enlig stol stod midt på gulvet, som var den glemt eller stillet særligt frem. Taknemmelig gik hun de otte-ti skridt derhen og lod sig synke ned i stolen, der var som formstøbt efter hendes trætte legeme.
+        <br> &nbsp; Hun lukkede øjnene, og i det store rums tavshed var det, som svandt alt det hårde og trykkende udenfor bort og blev til intet. Længe sad hun og mærkede, at også hvad det var stivnet og hårdtbrændt i hende selv opløstes i den velsignede ro.
+        <br> &nbsp; Langsomt dæmrede det for hende, at der ikke var ganske tomt derinde. En udefinerlig blomsterduft omgav hende, sød og dog frisk, som engang, da hun var tre år, en ubebygget grund var sprunget i blomst en dag i maj, da en lun søndenvind blæste et koldt forår bort. Selvforglemmende og henrykt var hun gået rundt blandt alle de farvestrålende, mildt duftende stjerner på jorden …
+        <br> &nbsp; Forsigtigt åbnede hun øjnene, og hvad hun ikke før med lysfylden fra det hårde solskin udenfor havde set, så hun nu ganske klart. Nej, rummet var ikke tomt. I det fjerneste hjørne stod et stort flygel på tre slanke ben.
+        <br> &nbsp; Stadig forsigtig rejste hun sig og gik, uden egentlig selv at være klar over det, helt oppe på tæerne, hen til det dybsorte instrument.
+        <br> &nbsp; Det stod med den store klap slået op og åbent til tangenterne, som havde pianisten lige forladt det.
+        </p>
+        `,
+        `
+        <p>
+        De lyste i det reneste hvide så fortroligt, at en hed bølge af længsel efter at spille på det fornemme instrument vældede op i hende, og først nu opdagede hun, at der lå et enkelt nodeark på klaverstolen, som var det glemt eller måske bare lagt der til rette vedkommende.
+        <br> &nbsp; Hun tog det varsomt op. Ave verum corpus, stod der. Det sagde hende ingenting. Men det så ikke så svært ud. De tre år, hendes mor havde tvunget hende til at spille klaver som teenager, havde nok lært hende noget om noder, men alligevel …
+        <br> &nbsp; Hun lagde arket til rette, satte sig og spillede langsomt og søgende de første få toner. Det lød lidt mærkeligt, men … men der var noget dragende i dem. Igen og igen forsøgte hun, men mærkede kun sin egen uformåen – og smerten fra den begyndende migræne, som dunkede i ørerne. 
+        <br> &nbsp; Hun lod arket ligge og rejste sig. Dette flygel, denne musik var kun for en mester at spille, men uimodståeligt dragende var den alligevel. Hun stod et øjeblik og så ind i den natmørke lak, der spejlede det gyldne lys som stjerner og galakser i et helt univers … og da gik der på én gang en næsten umærkelig sitren gennem dette kosmos, og samtidig var det, som intoneredes en melodi – ja, den melodi – så overjordisk ren og stille, at den var som hørbar kun for den inderste sjæl ... 
+        <br> &nbsp; Langsomt, ganske langsomt drejede hun hovedet, og da forvandledes det gyldne lys til et glitrende hav af fine funklende stemmer, de fyldte rummet og mere, væggene blev som gennemsigtige og forsvandt, og tilbage var en salig vrimmel, et jublende kor i en hymne så ophøjet skøn uden begyndelse og uden ende til den underfulde melodi, 
+        </p>
+        `,
+        `
+        <p>
+        der fyldte alt og omfavnede alt i glæde, glæde og taknemmelighed – og et øjeblik, et kort fuldkomment øjeblik, var hun ét med det lyksalige kor …
+        <br> &nbsp; Og så var hun tilbage i det stille rum.
+        <br> &nbsp; Lyset lå stadig i striber over det tomme gulv, men det var ikke mere det samme lys. En stille glæde sitrede et sted lige på grænsen af det sanselige. Varsomt lagde hun hånden på flyglets glatte lak.
+        <br> &nbsp; ”Tak,” hviskede hun, ”tak for … alt …”
+        <br> &nbsp; Lydløst listede hun over gulvet, men ved døren blev hun stående et par sekunder med sænket hoved. Det begyndende anfald var opløst og borte, og hun var så klar og let, som var sjæl og legeme én tone, én eneste, et åndepust af taknemmelighed. Så gik hun gennem forrummet og trådte ud i det hårde sollys.
+        <br> &nbsp; Frederik talte stadig, men stemmen var blevet flad og mat, og heden derude trængte sig på for at lægge som en skal om sanser og forstand.
+        <br> &nbsp; Rikke så sig omkring og gik så roligt over den stenlagte plads og ind i en tilstødende smøge; hun smilede og lyttede, mens hun gik, for fra hendes dybeste grund tonede vedholdende et fint og evigt ekko fra lovsangen i det levende lys.
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

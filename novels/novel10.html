@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Den hemmelige have</h2>
+        <p>
+        De første skridt ud af svingdøren i den store bygning af glas og beton gik han hurtigt og spændstigt, som da han ankom, men så gik der ligesom krymp i jakken og slingren i knæene. Han standsede usikkert og stillede den lille attachétaske på et lavt stykke mur. 
+        <br> &nbsp; Deroppe fra trappen til glaspaladset på bakken så man et pænt stykke af barndomsbyen. Og det var altså også her det ville slutte. Der var ikke flere muligheder. Hånden, der havde båret den lille taske med hans initialer i guld og de vigtige papirer med de håbefulde beregninger og de for de sidste kreditorer lidet troværdige visioner, gled automatisk op for at stryge over det stilfulde mørkeblå silkeslips med de gyldne gnister, men han tog sig i det og trak det i stedet åbent og knappede den øverste knap i skjorten op – og efter et øjeblik trak han det helt af og stak det uden videre i lommen. Der ville næppe blive brug for det mere.
+        <br> &nbsp; Det første trin ned ad trappen kom helt af sig selv, og da han først var i gang, fortsatte han som en søvngænger. Et sted deroppe stod en taske, men han havde tabt alle sammenhænge og stirrede kun lige frem for sig. Gader og stræder i byen gled forbi ham, pladser og bygninger ligeså, men alt var som hyllet i grå dis, der ophævede virkelighedens kendemærker, og han vandrede afsted i en fortættende tomhed uden retning og mål i den by, han havde kendt engang, men som han havde forladt for så længe siden ...  
+        <br> &nbsp; Han fandt sig selv ved en knast. En lille, mørk knast med en lysere revne igennem på et gelænder. Under ham løb den mørke å langsomt afsted med langstrakte flotiller af gulnede blade på vej ud til fjorden langt borte … </p>
+        `,
+        `
+        <p>
+        &nbsp; Han kendte den knast, og uvilkårligt lod han en finger løbe hen over den lille kant, der brød gelænderets glathed – som dengang …
+        <br> &nbsp; Han så op.
+        <br> &nbsp; Træerne bredte stadig deres grene langt ud over åens sagte glidende vand – som dengang – og den store poppel stod der endnu og hviskede med falmede blade næsten uhørligt ud til hvem, der havde ører …
+        <br> &nbsp; Forundret så han rundt.
+        <br> &nbsp; Det var, som havde tiden stået stille. Den grålige dis var på én gang borte, og han fandt sig selv stående på broen over åen præcis på samme sted, som dengang han stod der med bankende hjerte, og alle sanser anstrengt til det yderste for at opdage det første tegn på forfølgerne, drengebanden fra Haraldsgades baggårde. Træerne og buskene var vist de samme, i hvert fald kunne han ikke se forskel, men den store poppel med den mægtige krone, det grønne mos i barkens dybe furer og det langstrakte ar, hvor en gren engang var brækket og havde revet et stykke af den tykke bark med ned, kunne han med sikkerhed hilse som en længe glemt bekendt …
+        <br> &nbsp; Der var så stille. Ingen ilende skikkelser var at se, ingen kondiløber eller hundelufter endsige knallert brød den forunderlige venten, der lå i luften som et endnu ikke frembrudt smil i et barns forventningsfulde ansigt.
+        <br> &nbsp; Han fulgte et langt øjeblik de drivende blade på åens mørke spejl. Det var så længe siden – tredive år vel – siden han sidst gik denne vej …
+        <br> &nbsp; Langsomt og lidt tøvende søgte hans blik et sted lidt nede ad åen. 
+        </p>
+        `,
+        `
+        <p>
+        Dengang var der en lille bådebro, men ethvert spor af den var borte nu, men … haven, mon haven var der endnu?
+        <br> &nbsp; Der var den samme svagt gyngende bevægelse i broens træværk, da han stødte fra gelænderet og gik over til den søndre bred. Kroppen huskede bevægelsen og sendte en bølge af uklar forventning gennem ham. Et kort øjeblik formørkede erindringen om drengene dengang den voksende klarhed i ham, men så stod han på den stilfærdige villavej, der førte hen til den skjulte indgang, og som han gik, forsvandt alt dunkelt fra opmærksomheden, og han følte sig så let, så fri som ikke længe, så alt for længe …
+        <br> &nbsp; Dér var det lille knæk på vejen, og dér den grusede sti, der førte ind mellem villaernes høje hække …
+        <br> &nbsp; Et par korte sekunder standsede han og så sig om. Intet var forandret, alt var som dengang. Det røde hus med de brede hvide vinduesomramninger og overfor det gule med ligesom brunlige knuder i murværket. Åh, han kendte det jo så godt … Noget skred stilfærdigt bort inde i ham, og tiden dengang steg frem og gled så underligt ind i nutiden, som han gik ind mellem de mandshøje hække. Gruset knasede så fint under ham, og han holdt den ene hånd ud, så fingerspidserne rørte bøgebladene, som han gik forbi.
+        <br> &nbsp; Så stod han ved en smal åbning i en forvokset hæk, som lod enkelte glimt af åen slippe igennem fra den anden side.
+        <br> &nbsp; Han trak vejret hurtigt et par gange, skubbede en enkelt tynd gren fra hækken, der ville holde ham tilbage, til side og trådte så ind …
+        <br> &nbsp; Han ænsede næppe den falmede, fugtige efterårshave, men sansede kun haven dengang – den overvældende styrtflod af fuglesang og summende, 
+        </p>
+        `,
+        `
+        <p>
+        svirrende insekter i en luft tung af duft fra utallige blomster spredt ud i bede som opaliserende søer i det lysende grønne græs med mørkere stier af skygge fra de brede grene i træernes bladrige kroner og – næsten skjult under en dybthængende grens bladvifte – et lille, sortmalet lysthus med skælmske hvide vinduer. Uvilkårligt løftede han armene halvt og tog de næste skridt så forsigtigt, som var han i begreb med at vade ud i en stille sø usikker på, om bunden nu virkelig ville bære …
+        </p>
+        <p>
+        &nbsp; Langsomt gik han rundt i den blomstrende have og trådte så varsomt, som var han bange for at vågne af en drøm. Dette var fremmed land for en dreng, der var vokset op mellem asfalt og beton, og hele tiden skelede han rundt for at se, om der måske dukkede en ejer eller vogter op, som ville jage ham ud til fjenderne som muligvis allerede luskede om på vejen bag hækkene – men der skete intet.
+        <br> &nbsp; En lille glæde blussede op i brystet. Instinktivt skærmede han den mod alle tanker om det farlige, der kunne lure alle vegne omkring ham. Her i haven var det som at være i et fristed ingen kendte, her kunne man være uden at skulle foregive eller imponere.
+        <br> &nbsp; ”Hej.”
+        <br> &nbsp; Det gav et voldsomt ryk i ham, og automatisk dukkede han sig som for et slag, men da slaget ikke fulgte, skottede han op under den hævede arm.
+        <br> &nbsp; Lidt derfra, ved et hvidmalet stakit i hoftehøjde, stod en ganske ung pige. Han sænkede armen igen og rettede sig op. Her var intet farligt. Hurtigt skød han beskæmmelsen over at være blevet forskrækket over en spinkel pige ved et hegn til side.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Æh … hej,” sagde han højt, lidt højere end det egentligt var nødvendigt.
+        <br> &nbsp; Pigen trådte et skridt tilbage, da hun hørte hans stemme.
+        <br> &nbsp; ”Du er ikke gartneren?”
+        <br> &nbsp; ”Øh … næ, jeg … jeg er Jonas.”
+        <br> &nbsp; Han så nærmere på hende. Hun var et hoved mindre end ham, havde lysebrunt skulderlangt hår, der lå som en bølge ned over en hvid kjole med et blåt bånd om taljen. Og så havde hun nogle lidt for store helt mørke solbriller.
+        <br> &nbsp; Hun trådte hen til stakittet igen og lagde med en lille famlen hånden på det.
+        <br> &nbsp; ”Jeg troede ikke, der kom andre end gartneren i Den hemmelige Have.”
+        <br> &nbsp; ”Den hemmelige Have?”
+        <br> &nbsp; ”Ja,” hun nikkede ivrigt, ”det kalder min mor den. Der er vist ikke andre, der kender den end gartneren. Han kommer engang imellem og så tager han mig ved hånden, og vi går en tur mellem træerne og blomsterne …” Hun tøvede lidt og pillede i en revne i en af stavene. ”Måske ville du … gå en tur med mig i haven? Jeg må ikke gå alene.”
+        <br> &nbsp; ”Øh … hvorfor ikke?”
+        <br> &nbsp; ”Der ligger nogle gange grene i græsset, som jeg kan falde over.”
+        <br> &nbsp; ”Dem kan du da bare gå udenom.”
+        <br> &nbsp; ”Jeg kan ikke se.”
+        <br> &nbsp; Han så rundt. Der lå et par nedfaldne grene fra de store træer, men det var da ikke noget problem at se dem.
+        <br> &nbsp; ”Det er da let nok. Så højt er græsset heller ikke.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Nej, Jonas … Hun sænkede hovedet lidt, og den spinkle hånd klemte hårdt om staven. ”Jeg kan ikke se. Jeg … jeg er blind.”
+        <br> &nbsp; ”Blind?” Han stivnede helt. Uvilkårligt skød frygt, modvilje og skam frem i en mærkelig blanding, men sekundet efter gled noget ind, som han næppe før havde kendt – medlidenhed. Her overfor den spinkle pige, der stod så stille og knugede om stakittet, trådte pludselig en anden side af Jonas frem, en side, han ikke vidste, han havde.
+        <br> &nbsp; ”Jeg … jeg vil gerne gå en tur med dig. I haven. Her rundt altså … jeg mener …”
+        <br> &nbsp; Hun rettede sig op, mens et lykkeligt smil bredte sig, og stemmen blev ivrig.
+        <br> &nbsp; ”Lågen er lige her. Der sidder en slå på begge sider. Jeg er ikke så stærk, så hvis du kunne …”
+        <br> &nbsp; Jonas fandt slåen og slog den fra, samtidig med hun gjorde det fra den anden side. Han åbnede den pibende låge helt for hende.
+        <br> &nbsp; ”Giver du mig din hånd?” sagde hun sagte og rakte undseeligt sin frem.
+        <br> &nbsp; Jonas tog den forsigtigt. Den var så fin. Han havde ikke vidst, at en hånd kunne være så fin. Det var som at stå med en sommerfugl i hånden, men ængstelig for at den mindste bevægelse ville knuse den.
+        <br> &nbsp; Hun følte sig for med foden og trådte ind ved siden af ham, og som hun gjorde det, følte han sig med ét så klodset.
+        <br> &nbsp; ”Hvad … øh, hvad hedder du egentlig?” spurgte han mest for at sige noget.
+        <br> &nbsp; ”Åh, har jeg glemt det? Benedikte, jeg hedder Benedikte.” Og hun lo en glad lille latter, 
+        </p>
+        `,
+        `
+        <p>
+        der fik ham til at åbne sig og le med, en fælles latter, der på forunderlig vis gjorde haven til en hel verden og de to til centrum i den.
+        <br> &nbsp; ”Kom,” sagde hun ivrigt og trak lidt i ham, ”herovre står der fresier.”
+        <br> &nbsp; ”Men … hvordan kan du vide ..?”
+        <br> &nbsp; ”Det kan man da dufte. Kan du ikke mærke det?”
+        <br> &nbsp; Det kunne han ikke. Der var dufte nok omkring ham, men han kunne ikke skelne nogen bestemt. Forsigtigt førte han hende i den retning, hun pegede, til et bed lidt borte.
+        <br> &nbsp; Hun standsede henrykt, og næsefløjene vibrerede.
+        <br> &nbsp; ”Er det ikke smukt, Jonas? Er de ikke dejlige? De dufter som engle.”
+        <br> &nbsp; Han plukkede en. Den havde en spæd og sød duft, og man kunne ligesom ikke blive færdig med den. Varsomt lagde han den i hendes frie hånd.
+        <br> &nbsp; ”Den skal du have.”
+        <br> &nbsp; Hun tog den straks op til næsen.
+        <br> &nbsp; ”Tak, Jonas. Det er den allerdejligste …”
+        <br> &nbsp; Der gik et pludseligt brus gennem træerne, og en tung dråbe faldt på den tørre jord mellem blomsterne, så én til, så mange på én gang, men et skarpt og hårdt knald over deres hoveder fik dem begge til at dukke sig, og Benedikte til at udstøde et lille skrig. Og så kom regnen som en faldende mur.
+        <br> &nbsp; Kun et øjeblik tøvede han, så greb han hende hurtigt og løb med hende trykket ind til sit bryst i læ i det lille lysthus, hvor døren villigt gled op, men fra hvis tag regnen allerede styrtede ned som små vandfald.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Han satte hende ned på gulvet, men hun stod og rystede. De store solbriller var faldet af, da han greb hende, og hun dækkede et øjeblik over øjnene, men lod så hånden glide langsomt ned og stod foran ham med lukkede øjne.
+        <br> &nbsp; ”Kom,” sagde han halvhøjt for at overdøve regnens hamren på taget, ”her er en lille bænk. Fryser du?”
+        <br> &nbsp; Hun satte sig lydigt.
+        <br> &nbsp; ”Jeg blev så bange,” sagde hun sky, ”først den torden og så greb du mig lige pludselig …” Hun løftede ansigtet og åbnede langsomt de lukkede låg. Hendes øjne var blå, så han og mærkede en stille sitren løbe gennem sig fra øverst til nederst. ”Men du ville bare beskytte mig mod regnen … ville du ikke, Jonas?”
+        <br> &nbsp; Han satte sig meget varsomt ved siden af hende.
+        <br> &nbsp; ”Jo,” sagde han med tyk stemme, ”jo, jeg ville bare … beskytte dig …”
+        <br> &nbsp; Hendes hånd famlede sig hen til hans.
+        <br> &nbsp; ”Jeg er glad for, at du er her. Regnen er så slem … og jeg fryser lidt …”
+        <br> &nbsp; Han havde ingen jakke, kun sin T-shirt, og noget andet var der ikke til at dække de spinkle, rystende skuldre. Meget forsigtigt trak han hende ind til sig og holdt om hende, og hun lænede sit hoved mod hans bryst. Et sted måtte der være et hul eller en revne, for der kom små, kolde pust udefra ind, men han skærmede hende, og hun faldt til ro.
+        <br> &nbsp; De sad sådan længe, meget længe. En evighed eller måske kun et kort øjeblik. Hvor ofte havde han ikke ønsket at holde sådan om Nina, naboklassens yppige og ombejlede skønhed, men borte var nu alle de tanker. 
+        </p>
+        `,
+        `
+        <p>
+        Her sad han med en spinkel og skrøbelig pige, og han turde næppe røre sig, at øjeblikket skulle gå forbi, hvor hun så tillidsfuldt trykkede sig ind til ham, mens uvejret rasede ud omkring dem.
+        <br> &nbsp; Regnen standsede så brat, som den var begyndt, og et solstrejf jog den helt bort. 
+        <br> &nbsp; Benedikte rettede sig op og løftede hovedet.
+        <br> &nbsp; ”Mærk, Jonas, luften. Den er så ren … som om hele verden er blevet ny igen …”
+        <br> &nbsp; Og virkelig. Han åndede dybt ind, og aldrig havde luften været renere og friskere, og haven udenfor …
+        <br> &nbsp; ”Hvis du kunne se, Benedikte … Der ligger dråber overalt, og de skinner som … som diamanter … som små sole, og farverne … det er, som om der lå støv på dem før, men nu stråler de ligesom … ligesom …”
+        <br> &nbsp; Han ville have sagt ”som du smiler”, men han tog sig i det. Forlegen, for hun var jo … hun var jo …
+        <br> &nbsp; Men det var alligevel, som havde hun forstået det, for det mest strålende smil brød på én gang frem.
+        <br> &nbsp; ”Tak, Jonas! Du får mig til at se. Farver er så vidunderlige.”
+        <br> &nbsp; ”Men … kan du forestille dig farver?”
+        <br> &nbsp; ”Jeg husker dem. Jeg har kun været blind et år. Det var en færdselsulykke. Jeg slog hovedet slemt … men nu må jeg nok hjem. Min mor kommer vist snart fra arbejde, og hun bliver så bange, hvis hun ikke kan finde mig.
+        <br> &nbsp; Vil du følge mig hen til lågen, Jonas?”
+        <br> &nbsp; Han fulgte hende hen til lågen, men i græsset ved fresierne lå solbrillerne.
+        </p>
+        `,
+        `
+        <p>
+        Han tog dem op og lagde dem i hendes hånd, men hun tog dem ikke på, og da kom der en forlegenhed mellem dem. Han holdt hendes frie hånd i sin og kunne ikke slippe den.
+        <br> &nbsp; ”Benedikte, måske … jeg mener … hvis du måske …”
+        <br> &nbsp; Hun stod så roligt med hovedet en smule på skrå, som lyttede hun bag ordene. Så nikkede hun, og med en lidt usikker stemme sagde hun:
+        <br> &nbsp; ”Ja, Jonas, jeg ville blive glad … hvis du kommer igen … hvis du kan? Måske i morgen?”
+        <br> &nbsp; ”Jeg kommer,” svarede han, ”ja, jeg kommer bestemt.”
+        <br> &nbsp; I det samme smækkede en dør inde i huset.
+        <br> &nbsp; ”Tak, Jonas,” hviskede hun. Hendes hånd fandt lågen, skubbede den op, og hurtigt forsvandt hun ind ad den åbentstående varandadør.
+        <br> &nbsp; Han så længe efter hende, så lukkede han forsigtigt lågen og gik vejen tilbage ud af haven …
+        <br> &nbsp; Han kom tilbage dagen efter og dagen efter igen og mange dage, men han undlod omhyggeligt at spørge sig selv hvorfor. Hver gang han kom, ventede hun allerede på ham ved lågen og tog hurtigt solbrillerne af. Som regel gik de så rundt i deres lille Paradis, og han begyndte hurtigt at fortælle, hvad han så. I begyndelsen var det ikke meget, men hurtigt blev han friere og forundredes selv over alt, der var at se, og især over de ord, som af sig selv vældede frem, når han holdt hende i hånden.
+        <br> &nbsp; En blomst var ikke bare blå, nej, den var en lille verden, hvor farve, form og duft var en symfonisk enhed, men smukkest at alt var dog sommerfuglene. 
+        </p>
+        `,
+        `
+        <p>
+        Benedikte elskede dem, og nogle gange satte et af de små dyr sig på hendes udstrakte hånd og lagde vingerne til hvile som i en sikker favn, og skønt dens berøring var lettere end et åndepust, mærkede hun det tydeligt.
+        <br> &nbsp; ”Jonas, Jonas,” bad hun ivrigt, ”fortæl mig, hvordan ser den ud?”
+        <br> &nbsp; Og Jonas fortalte om ben så fine som en tanke, spinkle følehorn, der sitrede svagt i den lune luft, og vinger som spundet af et natsort net og gennemglødet af en gylden solopgang med to øjenpletter så blå som himlen efter lange dage med tung regn, og han opdagede til sin forundring, at også han selv så mere, dybere, så et indre lys i alting ved at give navn og fortælle for hende. 
+        <br> &nbsp; Men af og til – og det var de bedste dage – sad de blot på den lille bænk i lysthuset hånd i hånd og var tavse sammen, mens regnen sagte trommede på taget. Da var der en ømhed mellem dem, han ikke forstod, men som han efter en kort tøven med et stille brus af glæde gav efter for og lod sig give.
+        <br> &nbsp; Hva Jonas ikke mærkede var, at den glæde og sikkerhed, som fyldte hans hjerte, tog han med ud i verden udenfor, og dér omgav den ham som en usynlig, men mærkbar styrke. De, der før havde forfulgt ham, luskede udenom, og de, der ikke før havde værdiget ham et blok, fik pludselig øje på ham, men Jonas bemærkede ikke rovdyrene snige sig omkring.
+        <br> &nbsp; Så kom en dag, da de havde siddet længe i lysthuset, at de skulle skilles igen. Ved lågen lagde hun så undseelig hånden på hans bryst.
+        <br> &nbsp; ”Du … du er et smukt menneske, Jonas, for du kan se det smukke.”
+        <br> &nbsp; ”Nåh, det … det ved jeg nu ikke.”
+        <br> &nbsp; ”Jo, jo, det kan jeg se.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Men Benedikte, det kan du jo slet ikke, min … min …”
+        <br> &nbsp; Hun blev pludselig ivrig.
+        <br> &nbsp; ”Jo, Jonas, kender du ikke eventyret om Den lille Prins? Der, hvor ræven siger: ”Kun med hjertet ser man rigtigt. Det væsentlige er skjult for øjnene”. Det er så rigtigt, så rigtigt. Kun med hjertet, Jonas, kun med hjertet.”
+        <br> &nbsp; Og hun strakte sig helt op på tæerne og gav ham et kys på kinden så let som den flygtige berøring af en sommerfuglevinge ...
+        <br> &nbsp; Men den næste dag blev ikke som de andre.
+        <br> &nbsp; Han stod i frikvarteret og stirrede lidt tanketom ud af et vindue.
+        <br> &nbsp; Med ét stod Nina ved siden af ham.
+        <br> &nbsp; ”Hej, Jonas.”
+        <br> &nbsp; Han drejede hovedet uvilligt og nikkede kort.
+        <br> &nbsp; ”Jeg synes ikke, jeg ser meget til dig, Jonas.”
+        <br> &nbsp; ”Du går i 10.a, jeg går i 10b.”
+        <br> &nbsp; Hun trådte så tæt hen til ham, at han kunne mærke duften af hendes pirrende parfume.
+        <br> &nbsp; ”Jeg synes, vi skulle ses noget mere, Jonas,” halvt hviskede hun, ”vi skulle komme noget tættere.”
+        <br> &nbsp; Og mens hun holdt hans øjne fast i sine, fór hendes hånd frem og greb ham sikkert mellem benene og holdt fast.
+        <br> &nbsp; Det gav et stød igennem ham, som havde en lang og spids saks gennemboret både legeme og sjæl og overklippet, hvad der før havde ligget harmonisk sammen. En hede sprang frem i ham, og han greb efter hendes yppige bryst – og hun lod ham.
+        <br> &nbsp; Så trak hun sig lidt væk, men hans blik holdt hun fast.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Jeg er alene hjemme i dag. Egevej 45. Kom lige efter skoletid og vent ikke. Jeg kan nogle lege …”
+        <br> &nbsp; Jonas kom. Det var jo det, han havde sukket efter, før han … før han … og Nina var en voksen pige, mens … og én gang kunne vel ikke …
+        <br> &nbsp; Men Jomas kom ikke mere løs. Den hemmelige Have blev i hans sind begravet under en lavine, et kaotisk virvar af hinanden modstridende følelser, fornemmelser og vilde instinkter. En del af ham higede bort fra infernoet til havens lyse glæde og stille harmoni, men en nagende skyld over for pigen, han havde svigtet, sved og brændte, en skyld, som dog hurtigt blev fordrevet af en stadig mere hidsig aktivitet, og efterhånden, som han gik fra pige til pige, døvedes samvittigheden. Haven gik han i en stor bue udenom og lærte snart at slå alle tanker om den hen som barnepjat.
+        <br> &nbsp; Han lærte lysten at kende, beruselsen, ikke ved at få, men ved at tage, at bruge sin magt, over kvinder først, men senere over hvem som helst der havde, hvad han ville eje. I tredive år steg han kun opad i forretningsverdenen, og et imperium voksede frem omkring ham, men som ud af ingenting var det hele kollapset som et korthus, kvinderne forsvandt, kunderne forsvandt og den sidste kredit blev nægtet …
+        </p>
+        <p>
+        <br> &nbsp; Han så sig forundret omkring.
+        <br> &nbsp; Huset, hvor Benedikte havde boet, stod med afskallet maling og tillukket med solblegede gardiner, og gærdet om det lille hus havde mistet mange stave og var sunket om i det fjerneste hjørne, kun lågen stod endnu lukket fast til. 
+        </p>
+        `,
+        `
+        <p>
+        Og haven, Den hemmelige Have, havde mistet sin sjæl. Ingen gartner passede mere de mange bede, hvor kun brændenælder og stikkende tidsel trivedes, ingen fuglesang lød, og ingen sommerfugl lod sig se i den efterårsfugtige luft under de mørke træer, men en fedtet slubren hørtes af og til fra åbreddens våde dynd, og ude fra åen lød et sted en ands langstrakte kvakken som en hæs hånlatter.
+        <br> &nbsp; Han drejede sig om sig selv og spejdede rundt, om der dog var et spor, et tegn, bare noget … fra dengang … fra hende – men det eneste, han fandt, var en væltet indkøbsvogn ved det lille lysthus, der hældede til den ene side besmurt med ulæselig graffiti og fyldt med tomme øldåser, pizzabakker og et enkelt slattent kondom, hvor en stor, sortgrøn spyflue sad velbehageligt og gned benene ...
+        <br> &nbsp; Den vished, der altid havde ligget dybt i ham, dybest og oftest glemt i hans forblændede og forbrændte hjerte, at det gode og det smukke var til, at der fandtes andet end evigt jag efter mere, den vished opløstes og smuldrede bort og efterlod en kold rædsel. Verden var øde og tom.
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

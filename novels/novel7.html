@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Hvileløst er hjertet </h2>
+        <p>
+        Efter stormen, der kastede forskningsskibet ”Polar Explorer” mod et rev ved det sydlige Chile, så det sank på få minutter, fandt Sabine Bauer sig alene i en lille orange redningsflåde i det oprørte sortgrå hav med flyvende skum fra bølgekammene.
+        <br> &nbsp; Hun havde stået i sit lille laboratorium og prøvet at surre apparater og prøver fast, da alting pludselig fløj om hovedet på hende, og et voldsomt ryk gennem skibet kastede hende omkuld. Instinktivt havde hun vidst, hvad det betød og var kravlet ud på dækket, hvor hun omgående var blevet fejet ud i de brølende bølger af en sø, som brød over skibet i hele dets længde, og dog var hun alligevel som ved et mirakel kommet op i redningsflåden, der var gået over bord som hende og blæste om som en kastebold for den hylende vind, til hun fik tag i den og mavet sig ind.
+        <br> &nbsp; Der lå hun alene og blev kastet frem og tilbage, mens det kolde vand hvert andet øjeblik sprøjtede ind over hende. Forgæves forsøgte hun at beskytte sig mod kulden, der ubønhørligt bed sig længere og længere ind, men hun var gennemblødt og havde kun en T-shirt og et par tynde lærredsbukser på, og det var intet i den isnende storm.
+        <br> &nbsp; Langsomt, ganske langsomt dæmpede vinden sin vrede, havet faldt til ro og sendte ikke mere sprøjt efter sprøjt ind over flådens kant, og hun kunne efterhånden med valne hænder forsøge få få det vand, der allerede var inde, ud over kanten igen. Så lagde hun sig ned i fosterstilling og ventede på rotorlyden fra en redningshelikopter. 
+        <br> &nbsp; Længe lå hun rystende af kulde og lyttede ud over havet, men efterhånden forsvandt enhver lyd, og med stilheden begyndte hun at miste tidsfornemmelsen.
+        </p>
+        `,
+        `
+        <p>
+          Nat var det ikke mere, men dag kunne det heller ikke kaldes, for skyerne, der før havde jaget lavt hen over havet, lagde sig til hvile, og himlen blev ensartet grå og lå som en tungsindig dis rundt om flåden, så det var umuligt at sige, hvor havet hørte op og himlen begyndte.
+        <br> &nbsp; Hun stirrede nærsynet ud. Brillerne var forsvundet, da hun faldt i havet, så for hende var det som at se ind i en konturløs mur. Forsigtigt skubbede hun armen over flådens kant og rørte vandet – jo, det var der endnu, ganske stille og iskoldt, men ingen lyd var at høre, end ikke fra dråberne, der faldt fra hendes fingre. Den kolde, grå tåge lå uigennemtrængelig og tavs omkring hende, oppe og nede, ude og inde …
+        <br> &nbsp; Er jeg mon død? Tanken tonede langsomt frem og lod sig ikke sende bort igen. Der var næppe nogen sansning mere udenfor og næppe heller fra det kolde legeme, der lå krummet sammen i flåden.
+        <br> &nbsp; Hun så sløvt ned ad sig selv, men kunne ikke rigtigt genkende det, der lå der.
+        <br> &nbsp; Var det hendes arme? Hendes ben? Var det hendes bryst, der hævede og sænkede sig? Var det overhovedet hendes øjne, der så? Var det … var det hendes tanker?
+        <br> &nbsp; Tiden og rummet blegnede og gik i ét med den tavse gråhed.
+        <br> &nbsp; Jeg er død, tænkte hun trægt, skum på havet; kun tanken – at denne tanke alligevel på en måde havde overlevet – gav en lille følelse af triumf, men i samme øjeblik var det, som vendtes triumfen på hovedet. Hun kendte sig selv alene, fuldstændigt og uigenkaldeligt alene i en kold og konturløs verden, og hun ville skrige sin angst og ensomhed ud, men der kom ikke en lyd, hun var stum – også stemmen havde forladt hende og var borte …
+        </p>
+        `,
+        `
+        <p>
+        ”Ding … Ding …”
+        <br> &nbsp; Uendelig langsomt trængte en spinkel lyd ind i den næsten slukkede bevidsthed, og det grå trak sig en anelse tilbage, og endnu lidt mere, da små bump fik de lukkede øjne til at åbne sig en anelse.
+        <br> &nbsp; ”Ding … Ding …”
+        <br> &nbsp; Med et lille ryk kom hun til sig selv, løftede hovedet og kastede et mat blik ud over redningsflådens kant.
+        <br> &nbsp; Der var noget, noget mørkt … og det stødte hurtigt frem og skubbede til … Nej! Bevidstheden var på et øjeblik fuldt tilbage. Det var flåden, der bumpede mod … det var land … frelse …
+        <br> &nbsp; Stift fik hun rettet sig op, og det smertede i alle de kolde led, men op kom hun, og hun så, men synet var for usandsynligt, det kunne ikke være …
+        <br> &nbsp; Hun lukkede langsomt øjnene. Det var det letteste. Bare glide væk i den grå intethed … give slip … og dog åbnede hun dem en anelse igen.
+        <br> &nbsp; Det var der stadig. Synet.
+        <br> &nbsp; På toppen af en lille klippe, der for geologen næsten ubevidst blev identificeret som spidsen af et undersøisk bjerg, lå noget, en bygning med et tårn vist og små mørke pletter, vinduer nok, der virkede som vagtsomme øjne, der roligt spejdede  ud over det tågelagte hav.
+        <br> &nbsp; ”Det kan ikke være …” hviskede hun hæst for sig selv, men i det samme gled flåden lidt bort fra klippen, hvis blide bump havde vækket hende, og grebet af en pludselig skræk fik hun sig mavet over flådens kant og ud i vandet for dog ikke at glide bort på havet igen, men nå det frelsende faste land.
+        <br> &nbsp; Der var for dybt. 
+        </p>
+        `,
+        `
+        <p>
+        Hun kunne ikke bunde. Et øjeblik kæmpede hun vildt for at nå klippen kun få meter borte, men hun havde ikke flere kræfter. Vandet trængte sig tungt omkring hende og brød ind i næse og mund, og hun sank, stadig kæmpende en smule, men de sidste kræfter var borte nu ...
+        <br> &nbsp; ”Forbi,” var den sidste tanke, ”det er forbi ..,” men i det samme blev hun grebet i den ene hånd og med et enkelt stærkt træk trukket op, ud af vandet og helt op på klippen.
+        <br> &nbsp; ”You are what little fish?” lød det over hende, men hun kunne kun ligge på knæ og hoste vand op mellem de hivende åndedrag.
+        <br> &nbsp; Omsider var det hostet op. Hun kunne trække vejret mere roligt, skønt halsen smertede, men de vilde hjerteslag blev bløde og langsommere. Hun så op.
+        <br> &nbsp; Over hende stod en lille rund mand med fuldskæg, og han så velvilligt på hende og smilede. Det gik langsomt op for hende, at han havde talt på gebrokkent engelsk.
+        <br> &nbsp; ”You american?”
+        <br> &nbsp; Hun rystede på hovedet, og det var, som om den kendte verden ved bevægelsen kom en smule tilbage.
+        <br> &nbsp; ”German … Mit skib gik ned i stormen.”
+        <br> &nbsp; Han nikkede.
+        <br> &nbsp; ”Jeg hørt det. Videnskabsskib. Du sømand?”
+        <br> &nbsp; Hun rystede igen på hovedet.
+        <br> &nbsp; ”Jeg er Sabine Bauer, geolog fra Berlins universitet.”
+        <br> &nbsp; Han smilede endnu bredere.
+        <br> &nbsp; ”Velkommen Sabine Bauer. Jeg Alvaro. Fader Alvaro. Du kan gå?”
+        <br> &nbsp; Forsigtigt forsøgte hun at rejse sig, 
+        </p>
+        `,
+        `
+        <p>
+        men knæene knækkede sammen under hende. Fader Alvaro så et øjeblik bekymret på hende, så bøjede han sig ned og tog varsomt under hendes knæ og skuldre og løftede hende op. Han var forbavsende stærk af så lille en mand at være, og gennem de halvt lukkede øjne lagde hun mærke til, at han havde uforholdsmæssigt store hænder som en arbejdsmand eller fisker.
+        <br> &nbsp; ”Du ikke den første,” sagde han stilfærdigt og langsomt, som talte han til et ængsteligt barn, ”der var flere, mange, der kom fra hav. Deres skibe også gå ned. Hav her farligt. Derfor kirke. Grev Genaro bygget den. Som tak. Han skyllet op her, han også. Guds nåde det fortabte hente hjem.”
+        <br> &nbsp; En kirke var det altså. En kristen kirke. Der stod en sømandssæk lænet op ad væggen ved en hvidmalet dør, og fader Alvaro åbnede den med en albue til klinken.
+        <br> &nbsp; ”Ingen nøgle her, kirke aldrig låst,” sagde han næsten undskyldende som svar på et spørgsmål, hun end ikke havde tænkt.
+        <br> &nbsp; Han trådte ind i det halvmørke rum, men hun lagde næppe mærke til guldglimtene fra billederne på væggene og heller ikke til de fint tilhugne planker, der passede så fugeløse i hinanden. Nej, hvad hun mærkede med det samme var stilheden. Ikke stilheden som fravær af lyd, men en anden stilhed, en ængstende og dog dybt beroligende stilhed, som en passioneret musikelsker føler den til en længe ventet koncert de sidste åndeløse sekunder, før orkestret sætter i med de første toner.
+        <br> &nbsp; Fader Alvaro satte hende forsigtigt ned på en lille bænk og gik ind i et lille rum ved siden af.
+        <br> &nbsp; Øjeblikket efter var han tilbage med tøj over armen og to flasker.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Her altid forråd til stakkels søfolk. Det er ikke godt være våd. Jeg har tørt tøj.”
+        <br> &nbsp; Han trak uden yderligere snak hendes klamme T-shirt og bukser af, tørrede hende med et stort klæde og gav hende en blå sømandstrøje og et par overalls på. Hun lod det ske uden protester og følte sig et øjeblik som et barn, der bliver tørret af sin far efter en voldsom byge.
+        <br> &nbsp; ”Så,” sagde fader Alvaro, ”nu du er tør på siden udaf, nu du skal være varm på siden indad.”
+        <br> &nbsp; Han holdt en flaske for hendes mund, og hun mærkede straks en voldsom tørst og drak. En eller anden alkohol var det, lidt sur i munden, men fra maven bredte en velgørende varme sig hurtigt til resten af kroppen og ud i alle lemmer. Hun lukkede øjnene og faldt omgående i søvn, endnu førend hun nåede at drikke vand fra flasken fader Alvaro også havde med …
+        <br> &nbsp; Sære billeder fulgte hinanden …
+        <br> &nbsp; … Hendes små ben løb alt, hvad de kunne, da hun så muren og porten ind til den japanske have. Den fine port åbnede sig som for en usynlig hånd, for hun var jo kun et barn og kunne ikke åbne selv.
+        <br> &nbsp; Fuld af glæde og forventning smuttede hun gennem åbningen den ene portfløj oplod for hende, og for sit indre øje så hun allerede de blomstrende kirsebærtræer og den store lotusdam med de gyldne karper, men hun blev stående som forstenet med opspilede øjne og åben mund kun et skridt inde.
+        <br> &nbsp; Alt var brændt.
+        <br> &nbsp; Sortsvedne stod træerne, og af blomsterbedene var kun støv tilbage. I den mørke og livløse luft sved den skarpe brandlugt i både øjne og næse. 
+        </p>
+        `,
+        `
+        <p>
+        Porten gled stille i bag hende med et lille klik, men ellers rugede en død stilhed over den store ødelæggelse. Forfærdet gik hun stift nogle skridt frem, og en angst steg op i hende, at hele verden måske var således død og kun ventede på den svageste berøring for at falde i støv og aske.
+        <br> &nbsp; Hun stod, hvor hun så tit havde stået. Den store lotusdam var kun en krakeleret fordybning i den tørre jord, men af planterne og de gyldne fisk var der intet spor. Da satte hun sig ned og græd, og tårerne faldt til jorden og blev til små kugler af støv, før de langsomt blev suget ned i den grådige jord og forsvandt.
+        <br> &nbsp; Verden var borte, og hun sad alene ved dens døde efterbillede og ventede hvert øjeblik selv at falde til støv og intet …
+        <br> &nbsp; Måske et øjeblik sitrede hendes øjne og åbnede sig en smule, men det næste billede fulgte og trak hende tilbage til en fremmed og skræmmende verden …
+        <br> &nbsp; … Der var lig overalt. De lå grå og næsten gennemsigtige på den golde jord, som de begyndte at gå i ét med, men de lå hver for sig, selv om de strakte både arme og ben ud mod hinanden som i et forgæves forsøg på dog i det mindste at nå en finger eller en tå på et andet menneskeligt væsen. Dér lå de ud mod en fjern horisont under en tilhyllet himmel.
+        <br> &nbsp; Hun – og nu var hun på én gang voksen – måtte skræve hen over dem for at komme videre, men hun vidste ikke, hvor hun skulle hen, eller hvorfra hun kom. Stilheden lå tungt over de dødes steppe, og hun så sig om efter nogen at holde sig til, men der var ingen, end ikke en flue summede over de langsomt forvitrende lig, og hun var alene, forfærdelig alene og angst i en død og kold verden …
+        </p>
+        `,
+        `
+        <p>
+        Med ét var det et lille lys, og med det var det, som tændtes et lille håb i hende, usikkert måske, men det klare og milde lys kaldte og trak i hende med usynlige tråde til hendes dybeste indre. Hun kunne ikke andet end følge dets kalden ud mod horisonten, for hun mærkede kulden og fremmedheden slå sammen som en mur bag hende …
+        <br> &nbsp; Dér … åh dér stod lidt borte en lille mand med fuldskæg i lang hvid dragt midt i angsten og tomheden. De trængte sig om ham, men veg alligevel tilbage for det lille lys, han holdt i hænderne ... 
+        <br> &nbsp; Åh, hun måtte hen … hen til ham … hen og … men nu var det, som sank hendes fødder ned i den golde jord … som skulle hun blive som alle de døde og blive opslugt af intetheden …
+        <br> &nbsp; Da løftede den lille mand langsomt lyset op i begge sine hænder og åbnede munden som i sang; hun kunne intet høre, det var, som om hun var blevet døv, men angsten veg, og kulden veg og den tomme fremmedheden veg med, og små grønne spirer skød med lyset frem og bredte sig hastigt ud over den forpinte jord, så det var en glæde at se …
+        <br> &nbsp; ”Du skal være vågen nu,” lød pludselig en venlig stemme. 
+        <br> &nbsp; Hun åbnede øjnene og så sig forvildet omkring et øjeblik. Drømmen blegnede hastigt bort og efterlod kun en urolig stemning dybt nede, hvor ord og begreber ikke finder vej, men så genkendte hun rummet og den lille mand foran hende.
+        <br> &nbsp; ”Men … hvad er der sket?”
+        <br> &nbsp; ”Jeg har messen læst og lovsang sunget. Det er jo derfor, jeg er her. Jeg kommer hvert år den dag. Det er Bebudelsen i dag. Grev Genaro bestemte, der år efter år på den dag skal holdes messe for alle stakkels folk på hav, som ikke finde havn.
+        </p>
+        `,
+        `
+        <p>
+        Jeg er præst i nærmeste by på land. Derfor jeg kommer og holder messe. Nu du skal med mig til min by.”
+        <br> &nbsp; Han tog hendes hånd, og hun lod sig trække op – så godt det gjorde at holde en menneskehånd! I nogle lange sekunder stod hun på usikre ben, men så fandt hun sig, og kun lidt støttet af fader Alvaro gik hun med små skridt ud af kirken og ned til den lille jolle med påhængsmotor, der skulle bringe dem i land.
+        <br> &nbsp; Der sad hun så i stævnen af båden med et tæppe svøbt om skuldrene fra det forråd, som kirken altid rummede til mulige skibbrudne, og så nærsynet tilbage på kirken yderst ved havet, mens den og øen langsomt forsvandt bag andre klipper og småøer, som de sejlede forbi.
+        <br> &nbsp; Kort efter kom de til en lille chilensk havneby, som nok havde set travlere dage. Nu lå der kun en snes fiskerfartøjer bag en alt for stor mole, og store pakhuse, der var forladte og langsomt gik i forfald. Men der ville være en telefon et sted, så hun kunne ringe til ambassaden og komme hjem …
+        </p>
+        <p>
+        &nbsp; Det var ikke let at komme hjem.
+        <br> &nbsp; Som den eneste overlevende fra forskningsskibets forlis var der en del virak omkring hende, men den forsvandt hurtigt og var ikke årsag til den vedvarende uro, der i stille stunder mærkedes dirrende under hverdagens sædvanlige gøremål og som langsomt voksede sig stærkere, uden hun dog var i stand til at sætte ord på og dermed forstå den.
+        <br> &nbsp; Hun kunne midt i en forelæsning falde i staver og stirre tomt frem for sig med fordrejede træk.  
+        </p>
+        `,
+        `
+        <p>
+        Det var pinligt for universitetet, da der sad mange akkrediterede udenlandske geologer ved hendes forelæsninger, men i begyndelsen tilskrev man det posttraumatisk stress. Man sendte hende til psykolog og til terapi, men lige lidt hjalp det, og universitetsledelsen vred deres hænder, for Sabine Bauer var fakultetets opgående stjerne.
+        <br> &nbsp; Internationalt kendt var hun jo blevet. Adskillige vigtige skridt havde hun taget for geologien, og hun var spået en stor karriere i den videnskabelige verden, hvor hun trods sine endnu unge år imponerede med en usædvanlig analytisk evne og en gennemtrængende indsigt i tilgrænsende discipliner.
+        <br> &nbsp; Derfor var det heller ikke kommet som en stor overraskelse, da det langsomt sivede ud i de lærde kredse, at Sabine i det stille i længere tid havde arbejdet på en yderst kompleks model, der i sidste ende måske ville gøre det muligt at forstå og endda forudsige vulkanudbrud og jordskælv.
+        <br> &nbsp; Naturligvis havde en sådan teori den allerstørste bevågenhed i alle geologisk ustabile lande, og derfor havde ledelsen uden det sædvanlige bureaukrati lejet plads på et amerikansk ekspeditionsskib, der skulle bruges til de sidste feltundersøgelser, og smilene havde været brede ved tanken om den nationale stolthed og den videnskabelige ære.
+        <br> &nbsp; Det var nu ikke således, at Sabine ikke kunne gøre, hvad hun kunne og burde, og heller ikke, at hun ikke forstod ting og forhold, tværtimod havde hun intellektuelt aldrig været skarpere og mere dybtgående analytisk, men det var, som om den store teori, hun gik med i hovedet, 
+        </p>
+        `,
+        `
+        <p>
+        og hvis næsten utallige brikker nu var samlede, alligevel ikke helt lod sig samle. Hver gang hun mente, at de mange funktioner lod sig sætte i forhold til hinanden og danne det net, der ville sammenføje alle de tilsyneladende tilfældigheder og delvist forståede omstændigheder, var der alligevel et eller andet, oftest en ubetydelig detalje, der ikke passede ind og lod det hele styrte sammen.
+        <br> &nbsp; Det var, som om den teori, der skulle forklare den urolige jord, menneskene gik på, og som måske i sidste ende også kunne bidrage til et svar på spørgsmålet om livets opståen, for hende var blevet som et indtørret træ uden saft, blomst eller blad, et intellektuelt spil med begreber – eller også var det hende selv, et eller andet dybere nede i hende, som ville et andet sted hen og rev og trak i hende. Det var jo blevet hele hendes liv at fremsætte geologiens relativitetsteori, men hun kunne ikke finde ind til centret – det, der gav alt andet mening og eksistens.
+        <br> &nbsp; Hun begyndte at vandre. Små ture i pauserne først, senere blev de længere og længere – ja, i stille stunder, når hovedet ikke værkede af arbejdet med den store teori, var det, som om vandringerne var blevet det egentlige, og arbejdet og forskningen tonede ud som en lidt grå overflade. Der var ikke noget mål for disse lange ture, og hun vidste ikke selv, hvorfor denne uro og vandretrang var kommet over hende. I begyndelsen søgte hun gerne bekendte parker og haver for at falde til ro i de harmoniske omgivelser, men hurtigt kunne hun konstatere, at det ikke dæmpede uroen i hendes hjerte, og hun måtte vandre videre.
+        <br> &nbsp; Berlin er et strålende lyshav, når man ser byen ovenfra om natten, og for den gående er den som et sansebombardement, 
+        </p>
+        `,
+        `
+        <p>
+        der selvbevidst konkurrerer med månen og slukker alle stjerner, og alligevel kan man pludselig komme til steder, der med sin tilbagetrukkethed og ringe belysning virker underligt beklemmende for den lysvante fornuft. 
+        <br> &nbsp; Således kom hun en aften træt og tom i hovedet til et lille stræde, som hun ikke erindrede at have set før, skønt det lå tæt ved universitetet. Med øjnene alt for fyldte af lys fra en stor og livlig gade var hun bøjet ind ad en sidegade og stod øjeblikket efter ved strædet som pludseligt langt væk fra den larmende by. Der var intet særligt ved den lille gade udover netop det, at den var så fuldstændigt dagligdags og upåfaldende. Husene var ens med mørke vinduer, nogle få mindre træer anedes kun som mørke, svagt hviskende konturer, de få gadelygter kastede kun pletvis lidt lys i dunkelheden, og strædet selv lå øde hen uden bevægelse fra hverken mennesker eller dyr.
+        <br> &nbsp; Tøvende stod hun et øjeblik, men dunkelheden og stilheden var mere tiltrækkende for den trætte vandrer end de alt for trafikerede og grelt oplyste gader, så hun bøjede ind i strædet med et lille håb om måske at finde en bænk, hun kunne hvile en smule på, dog var hun næppe gået tredive skridt ned ad det smalle fortov, før en kold og tung regn  begyndte at falde. På én gang sløredes gadelygternes lys næsten bort, og alle individuelle former opløstes nærmest og forsvandt i det silende mørke.
+        <br> &nbsp; Dér stod hun da alene i det strømmende og så sig om efter et ly. På den anden side af den smalle gade var der noget, der lignede en dør med en stor overhængende stenkant i en bygning, hvis kontur hurtigt gik i ét med den dunkle himmel, 
+        </p>
+        `,
+        `
+        <p>
+        men hun trak kraven sammen i halsen, skyggede over brillerne med den anden hånd og skyndte sig allerede halvt gennemblødt at løbe derover for om muligt at finde et læ.
+        <br> &nbsp; Hun trykkede sig op ad en massiv dør, men mærkede med det samme, at der ingen læ var der, da stenkanten foroven sendte lange, tunge dryp ned på flisen, hvor hun stod. Hun trykkede sig længere ind og prøvede at gøre sig så lille som muligt, men lige lidt hjalp det. Til gengæld gled den svære dør bag hende langsomt op, og uden at betænke sig trådte hun ind.
+        <br> &nbsp; Uvilkårligt trak hun vejret dybt. Hun stod i en smal passage og så ind i et  halvmørkt rum. På den modsatte væg stod et par figurer på piedestaler og så alvorlige ud i rummet, og nogle mørkebrune træbænke stod på stengulvet. Der var dejligt varmt, hvor hun stod, men hen over væggen i passagens ene side gled lysskygger over væggen.
+        <br> &nbsp; Hun trådte ind.
+        <br> &nbsp; Rummet var større, end hun havde forestillet sig. Straks til venstre stod en stor lysestage med nogle svagt blafrende lys foran et billede af mor med barn. På bænkene foran sad ubevægelige menneskesilhuetter med ryggene til hende. De sad alle vendt mod bagvæggen, hvor der stod et lille alter.
+        <br> &nbsp; En kirke var det altså … eller nærmere et kapel.
+        <br> &nbsp; Hun satte sig med et suk på den bagerste bænk. Her kunne hun vel sidde for sig selv i fred et stykke tid, måske endda til regnen udenfor stoppede …
+        <br> &nbsp; Alt var tyst omkring hende. Flammerne på lysene stod roligt nu uden bevægelse. Stilheden var næsten stofligt følbar. 
+        </p>
+        `,
+        `
+        <p>
+        Kun hendes eget åndedrag hørtes og det urolige hjerte …
+        <br> &nbsp; Hun så rundt på figurerne på piedestalerne. Nu var det ikke mere, som så de bare ligefrem, men tværtimod mod hende, som trykkede sig lidt på bænken, og dog alligevel ikke, for det var, som så de tværs igennem hende ind i en anden verden, som var hun for uvirkelig til at ses, som var hun kun en flygtig røg, der spredtes for den svageste vind, et ingenting … 
+        <br> &nbsp; Hun kunne ikke bære disse blikke. I dem så hun utilsløret sig selv, så sit hovmod og akademiske selvtilstrækkelighed, så sin betydningsløshed i de uendelige tider … Skærmende lagde hun hånden som en hulning over øjnene og så ned i gulvet …
+        <br> &nbsp; Dog – kun et ganske kort øjeblik sad hun sådan og stirrede ned, så fangede det trætte blik som en sitren i lysenes refleks i det blankslidte stengulv, som var nogen lydløst lige gået forbi. Uvilkårligt så hun op. Det var blevet lysere, mere gråt, og som havde hun ventet det – det gav kun et lille suk i hende, ikke et skrækslagent gisp – var kapellets vægge med ét som opløste og borte, og rundt om hende strakte et endeløst ocean sit ensformige grå mod en horisont, der var forsvundet i en dis, der hyllede både hav og himmel.
+        <br> &nbsp; Hun rettede sig op. Et par dybe hulk brød spontant frem, da de vidt opspærrede øjne skræmte stirrede ud i det tomme intet, der lå så urørligt, som ville intet nogensinde kunne fremkalde den ringeste bevægelse, som var alting stivnet ... 
+        <br> &nbsp; Dog – der var en bevægelse i ødet. En krusning løb pludseligt over det matte hav som en opbrusen fra en undersøisk uro, og langsomt anedes noget mørkt under den brudte overflade, noget stort, noget uhyre var ved at stige op fra dybet, 
+        </p>
+        `,
+        `
+        <p>
+        som var en undersøisk vulkan gået i udbrud, og hun kunne kun se og se, men med mørket i vandet trængte også en dunkel og kold angst dybt nedefra ind i hendes sjæl, som hun hidtil ikke havde troet på, en angst for dette noget uden for fornuftens grænser og forestilling, noget … noget som ville ondt, som ville hende ondt, som ville ødelægge det levende, at tid og rum ikke mere var, at orden ikke mere skulle findes, men kun det formløse kaos og hendes sjæl forgæves række ud efter lys og varme og nærvær … Og mørket rejste sig som en tsunami …
+        <br> &nbsp; Hun sank ned på knæ og peb som en mus, der ser slangen rejse sig til hug over den. Hun lukkede øjnene fast i, og som den sidste tanke i verden før det indre og det ydre mørke slog sammen om hende, hviskede hun: ”Fader Alvaro ...”  
+        <br> &nbsp; Og så var det alligevel ikke det sidste. 
+        <br> &nbsp; Stenen, hun knælede på, gav sig ikke for havets rasen, end ikke en rystelse løb gennem den, da mørket og angsten som en orkan brød mod denne spids af et usynligt grundfjeld, som også bar selve det tøjlesløse hav.
+        <br> &nbsp; Da var det i vindens hylen, som steg en spinkel og lys tone op og svævede over kaosvandene uhørligt for øret, men fornemmet så intenst i sjælens dybeste og mest gemte rod, som var alt andet blot et ekko ved siden af – ja, sådan tonede det gennem alt skabt, at selv storm og hav måtte tie og blev stille, som lyttede også de og fik væsen deraf.
+        <br> &nbsp; Glæde strømmede ud fra den spinkle tone og vældede som en livgivende kilde gennem hendes sjæls kolde krinkelkroge og dybe slugter og bragte en fred med sig, hun først nu forstod, 
+        </p>
+        `,
+        `
+        <p>
+        hun havde higet efter alle steder, men aldrig fundet.
+        <br> &nbsp; Dette var altets hjerte!
+        <br> &nbsp; Det var det centrum, der bandt alle ting sammen til en lys og levende harmoni, der fyldte alt i alle – men det ville aldrig kunne indfanges i begrebernes net, om det var end så finmasket …
+        <br> &nbsp; Hun åbnede roligt øjnene. Ved alteret knælede en hvidklædt præst foran alteret, hvorpå han havde anbragt en gylden sol med et hvidt hjerte. En rytmisk hvisken lød fra de forreste bænke, tilbedelse velsagtens, en tilbedelse hun ordløs bøjede hovedet for. Borte var stormen og mørket, al angst og uro var veget for den opgåede sol. Hele hendes væsen tonede med som et finstemt instrument i resonans, og aldrig ville hun mere forlade den tone, der bragte storm og hav til ro ude og inde. Hun tonede med, og i den tone foldede en uendelig harmoni sig ud, en harmoni, der skænkede væren og bestand til alle ting og alle tider.
+        <br> &nbsp; Hun trak vejret dybt. Taknemmelig. Den store teori? Hun smilede. Hun mærkede styrken til at gøre den færdig. Den ville gøre gavn og være et udmærket instrument, til noget bedre blev fundet. Det egentlige, det hemmelighedsfulde liv i alle ting, ville ikke kunne skrives i ligninger; det åbenbarede sig først, når den nøgne sjæl kendte sig som en ydmyg resonans af den ubegribelige tone, der fin og stille tonede i dybet af alt skabt.
+        <br> &nbsp; Stille rejste hun sig og gik ud.
+        <br> &nbsp; Udenfor var skyerne skiltes, og de første stjerner lyste klart på den dybblå himmel. 
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

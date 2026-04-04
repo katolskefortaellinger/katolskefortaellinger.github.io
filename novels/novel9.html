@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Kains benådning</h2>
+        <p>
+        Et par kilometer nord for Falsled efter noget egekrat står en skæv stang med tallet 112 på et lille blåt skilt, og bag det fører et hjulspor ned mod Helnæs Bugt. Kører man ned ad vejen først to hundrede meter mellem nogle marker, siden gennem noget forblæst strandskov, ender sporet i en sandet lysning, hvor man med nød og næppe kan få vendt bilen. Dér hænger også en postkasse på en solid stolpe med det ikke videre påfaldende navn E. Nielsen, og bag postkassen fører en sti mod nord ned til kysten og lille trappe til et uanseeligt hus med et stort, udhængende tag. 
+        <br> &nbsp; En tilfældig vandrer lægger sjældent mærke til huset, for træder man nogle få skridt hen ad stien, åbner udsigten sig pludselig over den brede Helnæs Bugt med nogle små øer midt ude og Helnæs længst borte. Den udsigt kan tage vejret fra én, især hvis man ser den i solnedgang, og det havde Herbert Vang set nogle gange, når han sad med sin ven og vigtigste medarbejder Erik på den diminutive terrasse på den anden side af det lille fiskerhus og så ud over bugten med et glas rødvin i hånden.
+        <br> &nbsp; Herbert gik ned ad trappen og bankede på.
+        <br> &nbsp; Der skete intet, alt var stille i huset, og da han efter at have banket et par gange stadig stod foran den lukkede dør, tog han et skridt hen til siden og kikkede ind gennem vinduet til stuen, hvorfra man kunne se tværs gennem huset.
+        <br> &nbsp; Erik stod på terrassen med ryggen til, så han gik med vadeskridt gennem dét, der kun med god vilje kunne kaldes en have, og rundt om huset.
+        <br> &nbsp; ”Hej Erik.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp;Erik Nielsen drejede langsomt hovedet og så ham an et par sekunder, som var han så langt borte i tankerne, at han havde svært ved at komme tilbage.
+        <br> &nbsp; ”Herbert ..?” Har du … er der sket noget?”
+        <br> &nbsp; ”Har du glemt det? Jeg ringede for et par dage siden.”
+        <br> &nbsp; Han rynkede panden, som skulle han anstrenge sig for at huske, så glattedes den igen.
+        <br> &nbsp; ”Jah, det er vist faldet ud af tankerne. Der har været så meget …”
+        <br> &nbsp; Pludselig var det Herbert underligt akavet at stå der i det lange græs ved hushjørnet med en mappe fuld af papirer, hvoraf nogle var dybt fortrolige og kommet til veje ad snørklede og til dels lyssky kanaler. Dér stod da ikke den Erik, Herbert kendte så godt, den fotograf, der rejste rundt til verdens brændpunkter og tog det ene mere rystende og oprørende fotografi efter det andet, manden med flere priser og præmier end nogen kunne opregne på stående fod. 
+        <br> &nbsp; Der var noget, der manglede, og da han strøg sig over panden, så han det med ét: hans øjne! De havde helt mistet det årvågne udtryk, der havde givet ham tilnavnet Høgen – den, der vidste at slå til netop i det rette øjeblik og vende hjem med billedet, som medierne ville betale dyrt for at få fat i. Erik havde fået det samme udtryk, som Herbert huskede onklen  havde haft, da han i månedsvis bar på sin dystre hemmelighed om kræftdiagnosen alene, fordi han ikke kunne finde en måde at fortælle det skånsomt til sin psykisk svage kone.
+        <br> &nbsp; ”Undskyld Herbert, jeg er vist noget fraværende. Sæt dig ned, så henter jeg en flaske og et par glas.”
+        <br> &nbsp; Herbert satte sig ved det spinkle havebord, der vippede lidt, fordi flisen under det ene ben var sunket lidt. 
+        </p>
+        `,
+        `
+        <p>
+        Straks efter dukkede Erik op med en flaske god rødvin og et par langstilkede glas.
+        <br> &nbsp; Erik skænkede i glassene og drejede som altid flasken for at undgå at spilde de udsøgte dråber, stillede den på bordet, tog så glasset og lod vinen rotere et par gange i det fine krystal og indåndede den lidt frugtagtige bouquet. Han så kort op på sin ven.
+        <br> &nbsp; ”Skål,” sagde han sagte og nippede en smule, men Herbert, der iagttog ham over kanten af glasset, havde straks bemærket, at det ikke var den sædvanlige opmærksomhed, han ellers altid plejede at vise en god vin. Der var noget fraværende over det hele. Herbert håbede i det stille, at han ikke var blevet forelsket. Den slags var normalt til skade for arbejdet.
+        <br> &nbsp; Forsigtigt startede han med noget neutralt.
+        <br> &nbsp; ”Har du nogensinde været ude på øerne dér midt i bugten?”
+        <br> &nbsp; ”Næ, det har jeg ikke, men jeg har ofte fotograferet dem. Lyset over bugten er meget omskifteligt, så det er en udfordring, der kan give nogle meget smukke billeder og nogle rigtig dårlige.”
+        <br> &nbsp; ”Du kunne ikke tænke dig at sejle derover en dag?”
+        <br> &nbsp; ”Det tror jeg ikke. Tænk, hvis man kom derover i den tro, de var lige så smukke tæt på som her fra huset og så bare fandt en masse affald skyllet op på stranden og bunker af fuglelort mellem buskene.”
+        <br> &nbsp; ”Det kunne jo også være et lille paradis?”
+        <br> &nbsp; ”Der findes ingen paradis for os mennesker mere – men du er ikke kommet for at snakke om nogle ubeboede øer, vel?”
+        <br> &nbsp; ”Uhm … nej, jeg har noget her …” Herbert hentede mappen op på bordet og begyndte at tage nogle papirer ud. ”Det drejer sig om din gamle ven Njugwe. 
+        </p>
+        `,
+        `
+        <p>
+        Han har på mystisk vis pludselig fået fingre i både moderne automatvåben og vist også nogle kampvogne, og nu myrder og plyndrer han rundt om i flere stater i det centrale Afrika. Og som sidst bortfører han snesevis af store børn og udstyrer dem med våben og en ide om, at de er den rette guds soldater på jagt efter dæmoner.”
+        <br> &nbsp; ”Hvordan er han sluppet ud af fængslet?”
+        <br> &nbsp; ”Nogen har vist haft en stor pose penge med, som gavmildt er blevet fordelt de rigtige steder. Den mand er en pest for menneskeheden, men du er den eneste vestlige, der har talt med ham og overlevet, og han skulle have været meget smigret over din fotoreportage om ham, som kom ud i alle de store medier.”
+        <br> &nbsp; Erik rystede svagt på hovedet og så ned.
+        <br> &nbsp; ”Det var den, hvor han manipulerer sine børnesoldater til at myrde deres egne familier …”
+        <br> &nbsp; ”Det siges, at han havde sat nogle af billederne op i sin celle som en glad erindring om de gode dage.
+        <br> &nbsp; Rygterne siger, at franskmændene gerne vil have fat i ham, og amerikanerne er vist også interesserede, før det meste af det centrale Afrika er sat i brand, regeringer styrter og flygtningene vælter rundt.
+        <br> &nbsp; Det er derfor, jeg kommer. Du skal interviewe ham og lave en billedreportage om både ham og hans bande, før fremmedlegionen sætter ind. Den her gang kommer de ikke kun for at fange ham.”
+        <br> &nbsp; Erik strøg sig flere gange over øjnene, før han vendte blikket ud over den rolige bugt. Hånden, der lå på bordet, knyttedes og løsnedes et par gange.
+        <br> &nbsp; ”Jeg må sige nej, Herbert. Lad fremmedlegionen tage ham. De ved, hvad man bør gøre med den slags uhyrer.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Hør nu! Jeg ved, det er farligt. Manden er en fuldstændig utilregnelig psykopat, men er der nogen, der kan, er det dig. Og når du kommer hjem med reportagen, er det i god tid til kåringen af verdens bedste krigsfoto. Der vil ikke være tvivl om, at Høgen er den bedste.”
+        <br> &nbsp; ”Jeg kan ikke! Ikke mere!”
+        <br> &nbsp; Det gik med ét op for Herbert, at hans ven i løbet af den korte tid, papirerne havde ligget på bordet, var blevet meget bleg, og øjnene strejfede nervøst.
+        <br> &nbsp; ”Er du syg? udbrød han og mærkede selv en snært af irritation i stemmen, ”skal jeg køre dig til læge?”
+        <br> &nbsp; Skyggen af et smil hastede et øjeblik over Eriks ansigt.
+        <br> &nbsp; ”Næ, jeg er ikke syg. Ikke på den måde i hvert fald.”
+        <br> &nbsp; Ikke på den måde …? Så forstod han! Hvem skulle have troet det om Erik? Han havde altid været så stærk; selv de skrækkeligste ting, han havde dokumenteret, lod ham uberørt – og han var stolt af det. Men der kunne jo komme et punkt, hvor nok var nok. Det havde man hørt før.
+        <br> &nbsp; ”Erik, måske er det en psykolog, du har brug for. Man ved det ikke altid selv. Jeg kender en god en. Du får selvfølgelig alt betalt. Jeg har virkelig brug for dig … samfundet har …”
+        <br> &nbsp; Igen så Erik et langt minut ud over bugten, hvor en flok ænder netop landede på det solglitrende vand. Så trak han vejret dybt og så ned i bordet, idet han fingererede lidt nervøst ved vinglassets slanke stilk.
+        <br> &nbsp; ”Lad mig fortælle dig en lille historie, Herbert. Vi er gamle venner, så det, jeg siger, kommer ikke uden for terrassen …”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Herbert nikkede, men Eriks øjne var allerede langt borte, og venstre hånd knugede hårdt om den højre.
+        <br> &nbsp; ”Det er svært,” begyndte han tøvende, ”at vide, hvornår det, der sker for mennesker, egentlig tager sin begyndelse … måske er alle menneskers historier flettet ind i hinanden, så man ikke kan sige, hvor den ene begynder og den anden slutter … måske er der slet ingen begyndelse og ende, men kun et eneste rum, og fortid og nutid og fremtid falder sammen, kun ikke i vore hoveder … måske er alle mennesker kun en eneste historie, og hvad vi gør eller ikke gør, har konsekvenser for alle andre … ja, hvad vi gør af ondt mod andre, kan rive vores fællesskab i stykker …
+        <br> &nbsp; Nå ja, undskyld de lommefilosofiske tanker, men jeg har den seneste tid måttet revidere de forestillinger, jeg har bygget min karriere op på … du ved, at jeg altid har holdt mine egne følelser ude for at afbillede den objektive sandhed – ja, sandheden uden konstruktioner eller sentimentalitet …
+        <br> &nbsp; Men nu historien. Det meste kender du jo …
+        <br> &nbsp; Det var i Mahalleh, en af de utallige mellemøstlige byer, der ligner hinanden til forveksling med støvede gader, biler med hornet i bund, råbende mennesker og overbefolkede huse. Jeg var der jo på invitation. En af de mange små militser havde besat byen, udråbt den til befriet område, selvom der stadig blev kæmpet flere steder med konkurrerende bander i forstæderne, og nu havde de brug for lidt international reklame efter nogle kedelige rygter om bestialske massakrer, de havde begået mod sagesløse civile, der bare havde været i vejen.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Ja, jeg kom jo. Jeg øjnede chancen for et par dramatiske billeder i et ellers lukket land for vesterlændinge; at jeg også blev udnyttet af en samling morderiske banditter hører jo med til spillets regler.
+        <br> &nbsp; Det gik fint. Jeg talte med den store leder efter passende ventetid og tog billeder af ham i al hans selvherlighed med maskinpistol i skødet og håndgranater på bordet. Jeg fotograferede tålmodigt hans lastbiler med monterede maskingeværer, stabler af våben og fanatiske mænd, der brændte et amerikansk og mærkeligt nok også et svensk flag. Den tredje dag kunne jeg så gå ud på gaderne for at finde et ordentligt motiv.
+        <br> &nbsp; Det gik til gengæld mere end trægt. Rygtet om en vesterlænding i byen var åbenbart løbet i forvejen, og ingen turde åbne munden til andet end lovprisning af den storslåede leder, for jeg måtte jo finde mig i en sværtbevæbnet ”skygge”, der naturligvis kun var med til min beskyttelse.
+        <br> &nbsp; Herbert løftede hånden og ville sige noget, men Erik viftede ham af.
+        <br> &nbsp; ”Ja, ja, jeg ved godt, du kender historien, men den lægger kun op til det egentlige. Altså, så var det alt eksploderede omkring mig. Mit held var det, at jeg netop da stod i læ af en massiv mur. Min skygge var ikke så heldig. Han var to skridt bagefter og forsvandt i støv, glassplinter, murbrokker og forvredne metalstykker.
+        <br> &nbsp; Jeg fandt mig selv liggende halvt inde i en busk, og før der gik en klar tanke gennem mit hoved, greb jeg efter mit kamera, som ufatteligt nok lå ganske uskadt på jorden ved siden af.
+        <br> &nbsp; Det var på det tidspunkt, skriget kom. Eksplosionen havde ligesom blæst alle lyde bort, men nu rejste sig en bølge af skrig og skyllede ud til alle sider, 
+        </p>
+        `,
+        `
+        <p>
+        den brødes mod de mure, der endnu stod, og blev hørbar som mange slags: angstskrig, hjælpeløse skrig, uforstående skrig og vrede skrig, som ingen havde at rette deres vrede mod.
+        <br> &nbsp; Jeg kom op at sidde og så at stå og kunne konstatere, at den eneste skade, jeg havde lidt, var en flænge i bukserne, der var blevet en smule rød i kanten; en glassplint måtte have skåret mig overfladisk i låret, det smertede ikke synderligt, og ellers var jeg ganske hel og fuldt manøvredygtig.
+        <br> &nbsp; Jeg så mig omkring. Du kender billederne af en bilbombes virkning, og dér stod jeg midt i ødelæggelserne. Huse var styrtet sammen, træer knækket, biler brændte og mennesker rendte rundt og råbte sanseløse på en gade, der ikke mere var en gade, men en bugtet sti kantet af betonblokke i alle størrelser, blottede jernragere samt knust og splintret træ mellem rygende ruiner. Og jeg var den eneste med et kamera. Jeg begyndte at gå rundt.
+        <br> &nbsp; Ja, du kender jo billederne. De var professionelt helt i top. Jeg tror, de er de bedste, jeg har taget.
+        <br> &nbsp; Men så kom jeg til et sted … Et hus var styrtet sammen i et kaos af store og små brokker, og nogle mænd og kvinder, de fleste  med tøjet i laser efter eksplosionen, arbejdede med de bare hænder for at grave nogen derinde fri.
+        <br> &nbsp; Mit instinkt sagde mig, at dette var et godt sted, og måske mere end anede jeg det helt rigtige motiv – et menneske gravet fri fra en grusom død med alle de følelsesudbrud, der ville følge.
+        <br> &nbsp; De lod mig. Angsten for at komme for sent, og samtidig angsten for hvad de fandt, bølgede i en tung dunst fra dem, mens de flåede stenene fri og kastede dem bag sig,
+        </p>
+        `,
+        `
+        <p>
+        og uafbrudt løb deres øjne rundt efter et tegn, blot det mindste, på noget levende i brokkerne om det lille krater, de allerede havde revet op.
+        <br> &nbsp; Da, pludselig, skreg de op og styrtede frem. I et hulrum, lidt fra hvor jeg stod, lå et barn på to-tre år, men det var på en eller anden måde klemt fast og kunne ikke selv komme fri. En af mændene – det var nok faderen – sprang uden tøven til hulningen uden af tænke på nogle store betonstykker, der lå lige ovenover og vippede faretruende …
+        <br> &nbsp; Han rev og skubbede sten væk med blødende hænder og andre hjalp ham, og jeg stod så tæt, at jeg kunne se desperationen i hans øjne … Det kunne ikke blive bedre for en professionel som mig … Jeg tog det ene præmiefoto efter det andet …
+        <br> &nbsp; Der kom en lille lyd, og alle må have vidst, hvad det betød, for de fór tilbage … men det var i det øjeblik, faderen fik barnet fri … Han må have vidst, at et af de store stykker beton var gået i skred, og at han ikke selv ville komme ud, men han kastede barnet til mig, som stod nærmest …
+        <br> &nbsp; Jeg så de små arme strakt mod mig og øjnene, der var vilde af angst … men … men … jeg greb det ikke. Så skulle jeg have sluppet kameraet og ikke fået billedet … Jeg … jeg … Barnet kom ikke ud, det faldt tilbage og ned … og stenen ramte … ramte …
+        <br> &nbsp; Det er det billede, der blev årets pressefoto … både herhjemme og også i resten af verden ...” 
+        <br> &nbsp; ”Og det var et mesterligt skud, uovertruffet, det var som at se den nøgne sjæl,” skyndte Herbert sig at sige, ”Du vandt prisen med rette, selv dine konkurrenter indrømmede det.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Erik så ned i bordet og pillede ved en lille knast i det hårde træ.
+        <br> &nbsp; ”Er det ikke mærkeligt,” begyndte han så sagte, at det næsten var en hvisken, ”det gik først efterhånden op for mig, at i de måneder, der er gået, er der ingen – ikke én – der har spurgt mig, hvordan det gik barnet. Er det ikke forfærdeligt? Hvad nytter det at råbe op om uretfærdighed og umenneskelighed, hvis du ikke selv vil slippe iagttagerens rolle og række din hånd ud og hjælpe?” Han så langsomt op på sin ven, og som Herbert så ind i de trætte øjne, var det med ét, som så han ham nede i et trangt hul med en stor sten truende ovenover, der når som helst kunne falde ned og knuse ham.
+        <br> &nbsp; ”Erik,” skyndte han sig at sige, mens han forsøgte at skubbe det generende billede væk, ”du har posttraumatisk stress. Det burde du selv kunne se. Jeg kender som sagt en dygtig psykolog. Du skal nok komme hurtigt over det. Husk bare på, at du er den bedste. Du viser den nøgne sandhed!
+        <br> &nbsp; Erik pillede igen i den lille irriterende knast.
+        <br> &nbsp; ”Ser du, Herbert … jeg står der igen … hver nat … Jeg ser den lille hånd, som jeg ikke greb, selvom jeg kunne, og øjnene … de ser på mig, de er … så angste, så fulde af rædsel … som så mange andre øjne, jeg har set og vendt mig fra … Jeg ser dem hver nat, og deres rædsel er også min … den er en sten, der langsomt, ganske langsomt falder ned over mig og tager mig med ud i intetheden …”
+        <br> &nbsp; Herbert nikkede energisk.
+        <br> &nbsp; ”Netop, netop, du har fuldstændig ret. Og præcis derfor har du brug for en psykolog. Han skal nok få den sten tryllet væk!”
+        <br> &nbsp; Erik så på sin ven med et prøvende blik, og det forekom Herbert, at der var mere end et stænk medlidenhed i det.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Det er vist for meget for en psykolog, hvor dygtig han så er. Der er kun én ting, der kan vælte stenen bort – det er tilgivelse. Kun tilgivelse er stærkere end min forsyndelse og kan vende det onde til det gode. Men hvem kan tilgive mig min hårdhjertethed og ligegyldighed … ja, mit forræderi mod menneskeligheden? De, der kunne, er alle døde …
+        <br> &nbsp; Jeg forstår, hvorfor troende mennesker kalder deres tro en nådegave. Jeg ville ønske, jeg havde en nådig og tilgivende gud, men vi har for længst slået alle guder ihjel … men så har vi heller ingen, der kan tilgive os vore … vore synder, var jeg fristet til at sige. Vi har kun os selv, for selvom vi alle er forbundet på en eller anden måde, kan vi med vores selvbedrageriske umenneskelighed rive hul på den forbundethed, og bare ét hul gør fællesskabet svagere og fører til revner og sprækker, og den enes fald fører let til den næstes; ja, det er så let at ødelægge det eneste grundlag, vi fornuftigvis kan tro på – og udenfor er der kun tomhed og dæmoner … derfor er jeg nat efter nat i Helvede … og nogle gange også om dagen … Hvem er i dag den uskyldige, der kan tilgive? Der er ingen! Der er kun de døde og de skyldige! Og derfor er der ingen frelse!
+        <br> &nbsp; Jeg er Kain, min broders morder!”
+        <br> &nbsp; Der blev tavshed ved bordet. Herbert følte sig beskæmmet. Erik havde ligesom blottet sig og vist en ubehagelig nøgenhed. Det var en helt uventet udvikling, som også involverede ham, og det brød han sig bestemt ikke om, for det var jo i sidste ende ham, der havde sendt Erik ud, det var ham, der havde udgivet hans reportager, og ham, der havde tjent på de stadig mere nådeløse nærbilleder af nød, fortvivlelse og regulær ondskab –
+        </p>
+        `,
+        `
+        <p>
+        ja, han havde vel på en måde været en bagmand – og nu var Erik ved at bryde sammen og kunne ikke mere levere …
+        <br> &nbsp; Han måtte finde ord – men hvilke. Vennens snak om tro og nåde var foruroligende …
+        <br> &nbsp; Han tøvede nogle lange sekunder. Så lagde han langsomt sin hånd med den gyldne signetring over Eriks sammenknugede hænder.
+        <br> &nbsp; ”Vi er voksne mennesker,” sagde han og rømmede sig en smule, ”men også voksne kan komme ud for følelsesmæssigt uholdbare situationer. Det er kun naturligt, verden er et hårdt sted at leve, og som du selv siger, er der ingen deus ex machina. Det forstår almindelige mennesker ikke. Vi, der arbejder med at dokumentere denne verdens grusomheder er særligt udsatte, og vi får sjældent nogen tak … ja, ofte får vi utak for vores forsøg – vores heltemodige forsøg – på at blotlægge verdens ondskab, så man kan gribe ind og gøre alting bedre.
+        <br> &nbsp; Verden kunne sagtens blive et paradis, hvis folk virkelig fik øjnene op … men vi er jo voksne, Erik …” Han sukkede langstrakt …” og vi bærer tungt for andre, men vi bærer … og du er den bedste, den, vi ser op til, den, der ikke svigter, dokumentationens Einstein … dens Jesus …”
+        <br> &nbsp; Han tav og mærkede velbehaget brede sig i brystet, velbehaget over så velvalgte ord, ord, der ville vende et modvilligt sind og tænde en ny ild. 
+        <br> &nbsp; Erik så længe tavs på ham, så længe, at han pludselig blev bange for, at Erik så ordene for, hvad de var, og vredt ville bede ham undlade sit manipulationsforsøg.
+        <br> &nbsp; På én gang åbnedes Eriks blik som indefra, og han rettede sig op.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Se,” sagde han og nikkede ned mod stranden, hvor en lyshåret dreng på syv-otte år med et forsigtigt blik op til de to på terrassen kom gående langs vandkanten med en lille blå spand, ”det er Christoffer. Han bor hundrede meter nede ad kysten. Han er altid alene, for ingen gider komme helt herud for at lege med en autist …” Han rejste sig og tog et skridt, men vendte sig så til Herbert. ”Jeg går ned og leger med ham. Han kender mig og bliver ikke bange. Bliv du bare siddende og drik ud, men du behøver ikke vente på mig.”
+        <br> &nbsp; Herbert sad lidt og så ned på stranden. Dér legede to børn selvforglemmende i det gyldne lys over den stille bugt. Langsomt rejste han sig, samlede sine papirer og gik bort med en underlig ulmende vrede. Han havde næsten haft ham på krogen – bare et par minutter mere – og så pludselig var han væk, bare rendt ud i det næsten blændende lys for at lege med et barn, og ham havde han ladt tilbage i skyggen …
+        <br> &nbsp; Det var først et kvarters tid senere, da han med møje og besvær havde fået bilen ud på mere civiliserede veje, at en citatstump pludselig dukkede  op i hans hoved og stædigt satte sig fast: ”Hvis ikke I bliver som børn …” Og hele vejen til Storebæltsbroen forsøgte han forgæves at huske, hvor det kom fra, eller hvad resten var, men ligegyldigt hvor meget han anstrengte sig, kom der dog ikke mere frem.
+        <br> &nbsp; En blokering, tænkte han irriteret og slog det så hen. Det var vel også ligegyldigt, verden havde jo vigtigere opgaver.
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

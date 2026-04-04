@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>Kilden</h2>
+        <p>
+        Det begyndte ved bedstefaderens bisættelse.
+        <br> &nbsp; Der var mødt en del mennesker op, for han havde været mangeårigt formand for Den ateistiske Forening og dertil professor ved universitetet.
+        <br> &nbsp; Derfor sad Iris så i kapellet mellem mor og far og strøg træt over et par nye blå mærker, hun havde fået, og kedede sig over den langstrakte ceremoni. Hun så om igen, men der var intet at se. Kapellet var fuldstændigt uden udsmykninger. Koldt. Bedstefar havde ført en lang og stædig kampagne om ligeret for alle, og derfor havde kommunen fjernet alle tegn og symboler bortset fra et ur, der tikkede en tom tid væk. 
+        <br> &nbsp; Bedstefars efterfølger som formand for foreningen havde meget længe og salvelsesfuldt med øjnene stift hæftet på sit manuskript talt om bedstefars forbilledlige liv, hans mange bestyrelsesposter, videnskabelige artikler og den nobelpris, han næsten havde fået. Han havde på det tidspunkt ikke helt tabt pusten og var i gang med at gøre hans sidste år med tiltagende demens og hyppige raserianfald mod alt og alle til en heroisk kamp med en dybt tragisk ende, da døren til kapellet pludseligt blev stille åbnet og sendte et lyst genskin af dagen udenfor hen ad gulvet.
+        <br> &nbsp; Uvilkårligt løftede formanden nærsynet øjnene op over manuskriptets kant og kiggede nysgerrigt ligesom de fleste andre, der hurtigt havde drejet hovedet om ad midtergangen. Det var en Iris ubekendt mand, høj og med et kort brunt fuldskæg, der roligt lukkede den store dør efter sig og satte sig på den bagerste tomme bænk. 
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Formanden fortsatte, men heldigvis kun et minut eller to, så sænkede han papirerne, viftede efter en påtrængende flue, der stædigt blev ved at summe rundt over kisten, og spurgte ud i rummet:
+        <br> &nbsp; ”Er der andre, der ønsker at ære den afdøde?”
+        <br> &nbsp; Iris vidste, det var aftalt, at kun formanden skulle tale, så spørgsmålet var vel et pro forma-spørgsmål, tænkte hun, så manglede bare ”Om lidt så blir her stille …”
+        <br> &nbsp; ”Jeg ønsker ordet.”
+        <br> &nbsp; Alle vendte hovederne som i et fælles ryk, og en hvisken løb gennem rummet. Hendes mor greb faderens arm hen over hende. De kendte ham altså …
+        <br> &nbsp; Den fremmede trådte hen til kisten og så et øjeblik ned i det brune naturtræ. Så lagde han en bred hånd på det glatte låg og fordrev omsider den irriterende flue helt, lukkede et sekund eller to øjnene og talte så med dyb, rolig stemme:
+        <br> &nbsp; ”Hil dig, Maria, fuld af nåde, Herren er med dig …”
+        <br> &nbsp; Der gik et sus gennem de forsamlede, og hun hørte tydeligt forældrenes fælles gisp.
+        <br> &nbsp; Den fremmede bad!
+        <br> &nbsp; Han stod ganske åbenlyst midt i forsamlingen og bad. Det tog hende et par sekunder, så gik det op for hende, hvilken beskæmmelse det var for forældrene, at denne mand stod blandt universitetslærere, politikere og mediefolk og bad.
+        <br> &nbsp; ”Sæt dig ned og hold din mund, Martin!”
+        <br> &nbsp; Hun blev forskrækket over den ellers altid afdæmpede fars raseri, han, som ellers var så reserveret, 
+        </p>
+        `,
+        `
+        <p>
+        at hun aldrig før havde hørt ham råbe. 
+        <br> &nbsp; Den fremmede vedblev uanfægtet med endnu nogle sætninger, så stod han et øjeblik tavs, som fortsatte han kort i tankerne, derefter slog han et kors over kisten, drejede sig langsomt om og gik tilbage til sin plads på den bagerste bænk uden at se på nogen.
+        <br> &nbsp; Dette var noget ganske nyt. Iris mærkede faderen ryste af raseri, og en forarget  mumlen og hvisken fra alle de fremmødte, men før den forbløffede formand kunne give tegn til sidste sang, bøjede hun sig til sin mor og hviskede:
+        <br> &nbsp; ”Hvem var den mand?”
+        <br> &nbsp; Moderen så forlegent ned i gulvet.
+        <br> &nbsp; ”Jah … det var … det er din onkel Martin …”
+        <br> &nbsp; ”Onkel Martin? Har jeg en onkel Martin?”
+        <br> &nbsp; ”Ja, det er din fars storebror.”
+        <br> &nbsp; Under den sidste sang sad Iris med en masse spørgsmål. Hvorfor havde hun aldrig hørt om ham? Hvorfor dukkede han pludseligt op nu? Hvorfor stod han og bad for én, der ikke troede på andet end statistik og i en forsamling, der kun havde foragt til overs for den slags middelalderlige overtro? Hvorfor blev faderen så ude af sig selv, at han sad rød i ansigtet og hev efter vejret ..?
+        <br> &nbsp; Efter ceremonien kunne folk dårligt vente, til kisten var båret ud til kremering, men sneg sig ligesom duknakkede og skamfulde ud uden et ord, men med små, hurtige nik til familien, som havde de lige overværet noget pinligt og ikke ønskede at forlænge ydmygelsen ved at blive. Så var det bedre at liste ud og lade som ingenting.
+        <br> &nbsp; Så sad de da alene tilbage. Faderen åndede stadig tungt. Iris turde dårligt røre sig. 
+        </p>
+        `,
+        `
+        <p>
+        Hun havde aldrig brudt sig om bedstefar, ja, hun havde faktisk været lidt bange for ham og hans sylespidse blik, og hun vidste, at faderen altid havde følt sig mindreværdig i hans nærhed og aldrig helt kunne gøre ham tilfreds. Derfor var hans ophidselse også så meget mere uforståelig for hende. Men onkel Martin sad stadig på bagerste bænk, da de rejste sig og troede dem alene i kapellet. 
+        <br> &nbsp; Faderen fór hen til ham.
+        <br> &nbsp; ”Hvordan vidste du, at far var død?”
+        <br> &nbsp; Onkel Martin rejste sig langsomt. Han var både højere og bredere end faderen og så roligt ned på sin bror, hvad der tydeligvis ophidsede denne endnu mere.
+        <br> &nbsp; ”Jeg har endnu nogle venner på universitetet,” sagde han med den dybe stemme og smilede lidt, mens han forsonligt rakte hånden frem, ”og det var vigtigt for mig, at …”
+        <br> &nbsp; Faderen ignorerede den fremstrakte hånd. ”Jeg mener, du meget tydeligt har fået at vide, at du ikke er ønsket her mere! Far har kun én søn, og det er mig! Mig! Det har han sagt dig helt klart!” Han var blevet ildrød i hovedet, og åndedrættet gik som en blæsebælg.
+        <br> &nbsp; Onkel Martin så trist ud, men nikkede kun lidt, og det kunne betyde både det ene eller det andet. Så gled hans blik hen til Iris, og han tog et skridt hen til hende.
+        <br> &nbsp; ”Du må være Iris? Jeg tror, du …” Men her stoppede han pludseligt, og hans blik fik med ét en foruroligende skarphed, da han så hendes trætte mine og derefter lod blikket glide ned over armenes blå mærker. 
+        <br> &nbsp; Iris’ nysgerrighed blev lynhurtigt til generthed, og rødmende prøvede hun at skjule de bare arme bag ryggen.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Så gjorde den fremmede onkel noget helt uventet. Han lagde sin store hånd på hendes hoved og så hende indtrængende i øjnene.
+        <br> &nbsp; ”Kom og besøg mig, Iris, men kom snart, meget snart …”
+        <br> &nbsp; Moderen trængte sig ind mellem dem.
+        <br> &nbsp; ”Så er det godt, Martin, du skal ikke røre min datter. Og så må du hellere gå ..,” hendes blik strejfede faderen, der støttede sig til ryglænet på en bænk og trak vejret hæst, ”før du anretter flere ulykker.” Hun greb om Iris med begge arme som for at beskytte hende eller holde hende tilbage.
+        <br> &nbsp: Onklen nikkede igen på samme måde, så sagde han lavmælt: ”Ernst Teglgård ved, hvor du finder mig.”
+        <br> &nbsp: Derpå vendte han sig og gik ud og forsvandt bag en høj bøgehæk, hvis blade vippede muntert i solen, men moderen hankede skyndsomst op i faderen og datteren og fik dem begge med til den nye Mercedes …
+        <br> &nbsp; Iris var selvfølgelig frygteligt nysgerrig. Hvad var det for en onkel, hun aldrig havde hørt om? Hvorfor var hans komme blevet et stort drama?
+        <br> &nbsp; Moderen gav hende forklaringen hen på aftenen, da faderen var gået i seng med en slem migræne.
+        <br> &nbsp; ”Ser du, skat,” begyndte hun på de forsigtige spørgsmål, som Iris ikke havde turdet stille sin far, ”det går langt tilbage, til før du blev født … Din far og Martin var begge sønner af en meget kendt professor, din bedstefar altså, som også var meget engageret i at få al religion fjernet fra det offentlige rum. Nå, men både far og Martin havde udsigter til glimrende karrierer … især Martin. Allerede som studerende fik han ry som et geni indenfor teoretisk fysik … 
+        </p>
+        `,
+        `
+        <p>
+        ja, far var også dygtig, men kemiingeniører har jo ikke helt den samme status …”
+        <br> &nbsp; ”Var far jaloux på sin bror?”
+        <br> &nbsp; Moderen bed sig lidt i læben og tænkte sig om et par sekunder.
+        <br> &nbsp; ”Det er … man kan … din far og jeg var kærester allerede dengang, og jeg vidste, at far gjorde alt for at gøre din bedstefar tilfreds. Han sled og slæbte for at få topkarakterer, men han kunne alligevel aldrig rigtigt gøre det godt nok … Martin strålede simpelthen for meget … Det var, som om alting kom så let til ham …
+        <br> &nbsp; Og så gik det pludselig helt galt.
+        <br> &nbsp; Det var det år, Martin tog sin eksamen – selvfølgelig som den bedste. Han og et par venner tog til Østrig for at klatre i bjergene. Dernede kom han galt afsted og lå lidt tid på hospitalet, og da han blev udskrevet, kom han ikke lige hjem, men begyndte vist at vandre alene rundt i Østrig, Schweiz og Italien … ja, vi tænkte jo, han havde brug for noget tid til at finde sig selv igen, men da han kom hjem, var han ganske forandret.
+        <br> &nbsp; Det gik som sagt galt med det samme. Jeg var der. Jeg så det …
+        <br> &nbsp; Det var ved middagsbordet. Din bedstefar var i strålende humør. Han havde brugt sin indflydelse og skaffet Martin en stilling ved universitetet, en af dem, der var meget eftertragtet, en af dem, man normalt skal skrive væsentlige artikler for at kunne gøre sig håb om. Men Martin ville få den som … ja, på forventet senere fortjeneste kan man sige.
+        <br> &nbsp; Og så sagde han nej tak!
+        <br> &nbsp; Din bedstefar blev helt hvid i ansigtet, da det gik op for ham, at han lige havde fået et afslag.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Men … men hvad mener du? Er … er det lønnen ..?”
+        <br> &nbsp; ”Nej, far,” sagde Martin meget roligt og lidt langsomt. Før havde han altid talt lidt for hurtigt, som skulle stemmen haste afsted for at holde trit med tankerne, ”det er ikke lønnen. Det er arbejdet. Det er ikke noget for mig. Ikke mere. Det er ikke den rigtige vej for mig.”
+        <br> &nbsp; ”Jam… jamen, hvad vil du da så? Du kan jo nå så meget … ligesom Bohr ... og Einstein.”
+        <br> &nbsp; ”Hvad nytter det at vinde hele verden, hvis man betaler med sin sjæl?”
+        <br> &nbsp; Din bedstefar blev med ét ildrød i ansigtet, og han kneb øjnene sammen til to tynde sprækker … Det var rigtig uhyggeligt at se på,og jeg havde helst gemt mig under bordet, for jeg kendte ham slet ikke mere.
+        <br> &nbsp; ”Du … du er måske gået hen og blevet religiøs, knægt?” hvislede han.
+        <br> &nbsp; ”Ja, det er jeg.”
+        <br> &nbsp; ”Du … du svigter altså din families ære, den sunde fornuft … og mig?”
+        <br> &nbsp; ”Jeg står ikke mere i en mørk borggård og fornægter. Hanen har galet for mig.”
+        <br> &nbsp; Din bedstefar rejste sig med et ryk, så hans stol væltede. Han skælvede over hele kroppen og pegede på Martin med en rystende finger.
+        <br> &nbsp; ”Du er ikke mere min søn! Jeg kender dig ikke! Forlad mit hus og kom aldrig mere!”
+        <br> &nbsp; Martin sad helt stille et øjeblik, så rejste han sig uden et ord og bare så på bedstefar … hans øjne var så triste … men han kunne jo også bare … 
+        </p>
+        `,
+        `
+        <p>
+        jeg mener, hvorfor skal man absolut skændes om den slags … den slags pjat … ja, og så gik han jo, og vi hørte ikke mere til ham … ikke før i dag ...” 
+        <br> &nbsp; Det var altså onkel Martin. Han trådte ganske uventet ind i Iris’ tilværelse og forsvandt pludseligt igen. Nogle dage tænkte hun af og til på ham, men skød det så væk. 
+        <br> &nbsp; To dage senere styrtede verden så sammen.
+        <br> &nbsp; Iris havde været ved lægen på grund af den tiltagende træthed, og han havde med det samme sendt hende og moderen videre til hospitalet, hvor de tog en masse prøver, deriblandt en særdeles ubehagelig rygmarvsprøve. Dagen efter blev de kaldt ind på hospitalet igen og kom til samtale med en læge, der omhyggeligt undlod at se Iris i øjnene, da han forkyndte dommen.
+        <br> &nbsp; Leukæmi. Af en slem slags.
+        <br> &nbsp; Man ville starte kemoterapi, men – her blev udredningerne noget vage, måske mest fordi Iris med ét hverken kunne sanse eller samle mere, men var ved at gå i panik – man kunne jo ikke garantere et godt resultat og meget kunne jo ske, sååå …
+        <br> &nbsp; Iris vaklede ud af døren, mens hun klamrede sig til sin mors arm – og den rystede lige så meget som datterens.
+        <br> &nbsp; Det var fuldstændig uforståeligt.
+        <br> &nbsp; Hvorfor lige hende? Livet havde været så lyst og ligetil. Hvorfor skulle netop hun rammes af en sygdom, der åd mennesker op indefra? Det var jo så meningsløst, så … så uretfærdigt! Hun var jo ung, hun havde et helt liv foran sig, men nu …
+        <br> &nbsp; Iris låste sig inde på sit værelse og ville ikke snakke med nogen, selvom både far og mor prøvede at berolige hende, 
+        </p>
+        `,
+        `
+        <p>
+        men hvad havde de at berolige med? De havde selv fået trukket tæppet væk under fødderne på sig og gik rundt med den nøgne angst lysende ud af øjnene.
+        <br> &nbsp; Derinde på værelset gik Iris først rastløs omkring, frem og tilbage, frem og tilbage, og i pludselige raserianfald ødelagde hun sin barndoms bamser og dukker, der ellers altid sad pænt på sengen og så på hende med udeltagende plastikøjne, og derefter rev hun plakaterne med ungdomsidealerne ned og trampede på dem. Hun var alene nu, så alene, som hun ikke vidste, man kunne være – og så henfaldt hun i apati og sad bare og stirrede tomt ud af vinduet, der vendte ud mod en legeplads med legende børn.
+        <br> &nbsp; Der sad en sort spyflue udenpå glasset og gned fornøjet sine ben. Det tog lidt tid, før hun opdagede den svage bevægelse, men uvilkårligt gøs hun og trak gardinerne for med et voldsomt ryk.
+        <br> &nbsp; Det var da, da hun kastede sig på sengen med hovedet ned i puden, at et billede ligesom dukkede op i udkanten af bevidstheden og ventede på at komme ind. 
+        <br> &nbsp; Det var onkel Martins hånd. Hans brede hånd. Den, der lå så roligt på kisten og hendes hoved. Billedet stod der stædigt og ville noget, og omsider lod hun det glide helt frem, men det tog en mærkelig stemning med af … ja, tyngde måske ..?
+        <br> &nbsp; Den hånd!. Den lå så roligt, som måtte mørket og den kolde intethed, der ligesom havde sneget sig op fra den dødes kiste og usynligt omsluttet hende og trængt ind i hende, vige tilbage, for her stod én så sikkert og fast og så intetheden i øjnene, som var han én med myndighed …
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Da blev det med ét klart, at onkel Martin kun havde behøvet et enkelt blik på … og så havde han vidst … og han havde inviteret hende …
+        <br> &nbsp; Iris sned puden fra sig og fór op. Hun måtte besøge onkel Martin, hurtigt før kemoterapien. Den hånd og den rolige stemme gav en presserende  uro og samtidig en uklar forventning i hjertet …
+        <br> &nbsp; Det gik nu ikke så let. Faderen pressede læberne hårdt sammen og vendte tavs ryggen til, men ikke før hun havde set i hans øjne, hvor hjælpeløse de var – han kunne trods sin angst bare ikke overvinde sin mangeårige stolthed og gribe det halmstrå, det var så ulogisk at tro på. Moderen græd kun hele tiden, og det var vel hendes tårer, der hurtigt og effektivt nedbrød hans stejle forsvarsværker. 
+        <br> &nbsp; Og to dage senere hentede onkel Martin Iris i Milanos Malpensa lufthavn. 
+        <br> &nbsp; Meget blev der ikke talt, da de kørte væk fra byen og nordpå i en lille Fiat, der vel var lige så gammel som Iris. Onkel Martin havde omfavnet hende ved ankomsten og taget den lille håndkuffert og ellers indskrænket sig til nogle korte sætninger om, hvad de kørte forbi, men Iris var bare træt og ikke særlig interesseret. Til sidst tav han et langt stykke tid, mens de kørte igennem et frugtbart landskab med vinmarker og lange rækker af cypresser, så klappede han hende forsigtigt på hånden og spurgte lavmælt:
+        <br> &nbsp; ”Hvornår begynder du på kemoterapien?”
+        <br> &nbsp; Mod hendes vilje begyndte tårerne at løbe.
+        <br> &nbsp; ”Om en uge,” hviskede hun.
+        <br> &nbsp; ”Har du medicin med?” spurgte han lige så stilfældigt, ”ellers kender jeg …”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Iris nikkede kun og vendte ansigtet væk. Hun ville ikke græde, i hvert fald skulle andre ikke se det. Og pludselig var det, som om det hele brød sammen.
+        <br> &nbsp; Hun skulle ikke være kommet!
+        <br> &nbsp; Hvorfor havde hun kastet sig ud på en sindsforstyrret rejse? Det var jo bare en tåbelig indskydelse. Her var alting så fremmed, men hjemme ventede jo far og mor og et helt hospital … Det var, som om hun var hoppet ud fra en gyngende båd og nu var ved at synke ned i de høje bølger …
+        <br> &nbsp; Onkel tog forsigtigt hendes hånd og strøg den blidt. Han sagde ikke noget, men den store hånd gav en mærkværdig tryghed, og tårerne stoppede som af sig selv.
+        <br> &nbsp; Noget efter kørte de ind i landsbyen Fonte Minore et stykke oppe i bjergene. Her boede onkel Martin.
+        <br> &nbsp; Iris stod ud af bilen, da de stoppede, og så sig om. Den smalle gade mellem bastante, tætliggende huse af grofttilhugne natursten var brolagt med store sten, der glinsede svagt, som havde en nylig byge blæst ned fra bjergtoppene, der ragede op over den lille by, lige vædet de flade sten. Luften var køligere end nede i lavlandet, men også friskere, renere, men nogen mennesker så hun ikke i den begyndende aften. Et øjeblik var det, som var hun og onkel helt alene i verden – eller også – og det var en pludselig strøtanke – sad de inde bag de små, mørke vinduer og stirrede nysgerrigt ud på hende …
+        <br> &nbsp; Hun vendte sig hurtigt til onkel, der havde manøvreret bilen til to centimeter fra en husmur og nu kom med hendes lille kuffert.
+        <br> &nbsp; ”Lader du den stå dér?”
+        <br> &nbsp; ”Ja.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Men hvis der nu kommer nogen, der skal forbi?”
+        <br> &nbsp; ”Det gør der ikke. Gaden ender lige om hjørnet dér ved mit hus.” Han nikkede fremefter til et hjørne ikke fem meter borte.
+        <br> &nbsp; Bygen fra før havde åbenbart besluttet sig for at vende tilbage, for med ét begyndte en stille regn at falde med en susen som vind i trækroner, og det blev pludseligt meget mørkere. Onkel tog hurtigt Iris i hånden, drejede om hjørnet og stod foran en slidt trædør, som han uden videre åbnede med albuen.
+        <br> &nbsp; ”Har du ikke låst din dør?” spurgte hun forbavset.
+        <br> &nbsp; ”Min dør er aldrig låst,” svarede han med en mine, som kunne det ikke være anderledes.
+        <br> &nbsp; Det var ikke noget stort rum, de trådte ind i, og det var spartansk indrettet. Mellem væggenes upudsede natursten af samme slags, som hele landsbyen åbenbart var bygget af, stod et massivt træbord og nogle enkle stole, i hjørnet stod et køleskab og summede lavmælt, og ved siden af var et gammeldags komfur af den slags, der brugte brænde, som lå i en stor kurv op ad væggen. På en lille hylde stod en stor, gammel telefon, over den hang et krucifiks og endelig var der i den fjerneste ende en smal dør og en trappe, der førte ovenpå.
+        <br> &nbsp; Iris så sig om.
+        <br> &nbsp; ”Bor du virkelig her? Er der ikke mere?”
+        <br> &nbsp; ”Joda, døren dér fører til mit arbejds- og soveværelse og ovenpå er der et gæsteværelse. Det er mit luksuriøse hjem. Her er alt, man behøver - ”
+        han smilede med et fornøjet glimt i øjet, ”ja, her er endda elektrisk lys, som du ser,” han slog ud med hånden, som en millionær, der viser sit palads frem for en fattig slægtning, ”men lad os sætte os og spise. 
+        </p>
+        `,
+        `
+        <p>
+        Jeg kan dufte, at Lucia har sat mad i ovnen til os.” 
+        <br> &nbsp; Og sandelig, nu mærkede Iris det også. Duften havde vel været der hele tiden, men hun havde været for optaget af de mere iøjnefaldende ting til virkelig at lægge mærke til det, men det var en god duft, der lå fint, men ikke påtrængende, i luften, varm og fuld af muntre små bidufte, hun ikke kunne identificere.
+        <br> &nbsp; Hurtigt fik onkel bordet dækket, og ud af den endnu varme ovn fremdrog han, hvad der lignede en lasagne, dertil kom en stor skål salat fra et tykt skærebræt ovenpå og endelig et stort, gyldent brød, der lå ved siden af, alene dét en lyst for øje og sjæl. Endelig fremtryllede onkel en uanseelig flaske uden etikette, som han forsikrede var en fortræffelig lokal rødvin, og to glas.
+        <br> &nbsp; Hun ville gerne have kastet sig over maden med det samme, for hun mærkede med ét en sult, som havde hun aldrig været sulten før, men onkel smilede kun, sagde nogle få ord, der vist var en takkebøn, og slog så et lille kors over den velduftende mad med en hånd, hun et øjeblik syntes lignede en dirigents, der løfter sin taktstok til første anslag af en symfoni – og så kunne hun endelig spise – og spise og spise, onkel behøvede ikke at nøde hende, men der kom et fornøjet smil, når han af og til sendte hende et hurtigt øjekast.
+        <br> &nbsp; Endelig var hun mæt, mæt som hun ikke syntes, hun nogensinde havde været før, men stadig kunne hun ikke få øjnene fra det vidunderlige brød, der lå så uimodståeligt på det tykke skærebræt, men et lille spørgsmål, en lille nysgerrighed, dukkede drillende op nederst i bevidstheden.
+        <br> &nbsp; ”Øh, onkel, den der Lucia … er det din kone?”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Nej da, min ven, det er en storhjertet ældre dame, der hjælper mig med lidt af hvert. En katolsk præst er ikke gift.”
+        <br> &nbsp; Dét tog vejret fra hende, og hun stirrede vantro på onkel, der sad så roligt og drak en slurk vin, som var det sagte den selvfølgeligste ting af verden.
+        <br> &nbsp; ”Katolsk … katolsk præst ..? Er du præst?”
+        <br> &nbsp; Onkel tog sig tid. Han ryddede sindigt af bordet først, men lod resten af brødet blive stående ligesom den halvtomme flaske.
+        <br> &nbsp; ”Katolsk præst, ja, det er jeg, og det her er min embedsbolig. Lidt overdådig måske for en franciskanerpræst.” Han smilede igen, et glad smil.
+        <br> &nbsp; Iris var forbløffet. Det her var uforståeligt.
+        <br> &nbsp; ”Men du havde jo sådan en stor fremtid inden for videnskaben. Mor sagde, du kunne blive en ny Einstein.”
+        <br> &nbsp; Onkel Martin hældte lidt vin i glasset til hende og sig selv, før han svarede.
+        <br> &nbsp; ”Det var nu nok mest din bedstefars honnette ambition. Einstein var, så vidt jeg ved, et godt menneske, som ikke gjorde nogen noget ondt, men jeg tror ikke, hans relativitetsteori kunne hjælpe et døende menneske eller nogen, som har mistet sit fodfæste i verden. Det ville jeg gerne gøre. Derfor er jeg præst.”
+        <br> &nbsp; ”Men hvordan … hvordan fik du den … den ide?”
+        <br> &nbsp; Onkel nippede lidt til vinen og så så lige på Iris.
+        <br> &nbsp; ”Jeg skal gerne fortælle dig historien, men er du ikke træt? Var det ikke bedre at vente til i morgen?”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Jo, hun var træt, men her var nysgerrigheden for stor, det uforståelige trak og hev i hende. Hun rystede på hovedet og så på onkel med store, spørgende øjne. Han trak vejret dybt og begyndte så:
+        <br> &nbsp; ”Vi var tre unge fyre, der lige var færdige med eksamen og fulde af overmod og tillid til egne evner. Vi havde i ferierne klatret rundt i bjergene i Norge og Sverige, men nu ville vi stort ud og rejse til Alperne nogle måneder, i hvert fald til vinteren kom.
+        <br> &nbsp; Vi var ikke bare unge og overmodige, men også dumme!
+        <br> &nbsp; På et tidspunkt boede vi i en landsby på grænsen mellem Østrig og Italien. Det var et smukt sted med flere interessante toppe omkring. Vi havde besteget flere af dem, og tilliden til os selv kendte ingen grænser, men som det sidste, før vi tog videre, ville vi bestige et vanskeligt sted med flere lodrette vægge. De lokale advarede os mod at gå ud på en gletsjer, der strålende hvid i solskinnet pressede sig fra højderne ned mod dalen, for overfladen var upålidelig, sagde de.
+        <br> &nbsp; Nå, men vi begyndte opstigningen, humøret var højt, solen strålede, luften var klar som glas, så fjerne toppe syntes ganske nære, og næppe en vind rørte sig, det var en lyst at leve og alting ville tilsyneladende lykkes for os. 
+        <br> &nbsp; Dog, på et tidspunkt endte vi ved en væg af rådden klippe, det vil sige, at klippen er gennemskåret at revner og sprækker, der gør, at overfladen let skaller af og er løs, ligesom der tit falder store eller små stykker ned. Vi kunne ikke klatre op dér, det var for farligt, så vi måtte hele vejen tilbage for at finde en anden vej – hvis ikke vi tog en genvej over gletsjeren; det ville spare os nogle timer, og overfladen så fin og jævn ud. 
+        </p>
+        `,
+        `
+        <p>
+        Det ville være så let og dejligt efter at have gået på den ujævne klippe med masser af løst nedfald. Og så gik vi ud …
+        <br> &nbsp; Ganske vist bandt vi os sammen for en sikkerheds skyld, selvom det var på en ren og overskuelig flade. Jeg gik bagerst, da jeg var tungest, men da vi var kommet et stykke ud, kunne jeg mærke, at min oppakning på en eller anden måde sad forkert, så jeg råbte til de andre at stoppe. Hurtigt bandt jeg rebet op og satte ryksækken ned, men i det øjeblik den ramte overfladen, brød den sammen under mig, og jeg styrtede ned …
+        <br> &nbsp; Jeg havde stået lige på en snebro, der skjulte en dyb gletsjerspalte, men det lille bump fra oppakningen plus min vægt var nok til, at den med ét styrtede ned og jeg med.
+        <br> &nbsp; Min oppakning forsvandt i dybet, men jeg blev tyve til femogtyve meter nede hængdende fast, klemt inde mellem to iskolde vægge, der netop dér var særlig tæt ved hinanden. Det gav et ryk, da jeg brat blev stoppet, og der løb som ild fra hoften, hvor jeg sad fast, helt op i nakken, og panden hamrede mod væggen, så det et øjeblik sortnede for mine øjne.
+        <br> &nbsp; Dér hang jeg så med smerten pulsende rundt i kroppen, men efter nogle øjeblikke begyndte jeg at kunne skelne igen. Der er nemlig ret mørkt så langt nede i en snæver spalte, men det jeg så – eller vel nærmere hørte – var mere skrækindjagende end isvæggene lige foran mig. Mine ben hang nemlig frit i mørket under mig, og dernede fra kunne jeg høre en flod bruse og gurgle. Det var en af de mange smeltevandsfloder, der løber under gletsjeren og munder ud et sted længere nede i dalen.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Ja, dér hang jeg så. Jeg kunne svagt høre mine venner råbe deroppe, men da jeg prøvede at svare, kunne jeg næsten ikke få vejret, så hårdt var jeg klemt, og det gik op for mig, at de ikke ville kunne trække mig fri og op af egen kraft. Jeg sad uhjælpeligt fast.
+        <br> &nbsp; Rundt omkring mig knagede og knirkede det, for en gletsjer er altid i bevægelse. Spalten kunne når som helst lukke sig og knuse mig langsomt, den kunne udvide sig og lade mig falde ned i det sorte gab, hvor den gurglende strøm ville rive mig væk fra alting og drukne mig dernede i det absolutte mørke, eller der skete ingenting, og så ville jeg fryse ihjel …
+        <br> &nbsp; Jeg hang der længe, uendeligt længe, men det var ikke kun kulden, der langsomt lammede mig og lod tankerne blive tunge og næsten gå i stå, det var angsten, angsten for at falde ned i det sorte dyb, at blive skyllet ind i kulden og mørket, at falde bort fra alt levende, at være alene …
+        <br> &nbsp; Kun én lyd var tilbage: den sorte flods i dybet – det var, som om kun den var tilbage i mit sind i denne isverden, og langsomt, ganske langsomt blev den højere og højere; det var, som ville den sorte flod svulme op og hente mig ned i sin afgrund, men netop som jeg syntes at kunne mærke dens første iskolde berøring af mine fødder, skete der noget over mig. 
+        <br> &nbsp; Det var lyden af en helikopters rotorblade.
+        <br> &nbsp; Det var lykkedes Ernst på telefonen at komme igennem til en redningshelikopter, og nu hang den over spalten.
+        <br> &nbsp; Øjeblikket efter mørknede det over mig, og en mand blev hejst nedad mod mig. Med ét løb tankerne helt løbsk. Jeg ville komme op af dødens gab, op i solen, op til mennesker, 
+        </p>
+        `,
+        `
+        <p>
+        og jeg forsøgte at råbe, men det blev kun til en hvisken.
+        <br> &nbsp; ”Vær stille,” kom det fra manden, der nu var næsten nede ved mig, ”vær helt stille og bevæg dig ikke.” 
+        <br> &nbsp; Det var svært, for isen omkring os knagede og bragede, og det var vanskeligt for ham at få anbragt en sele rundt om mig. Jeg hørte ham hele tiden hviske nogle ord, men jeg forstod dem ikke – og med ét brød et stykke af isvæggen sammen, og jeg faldt.
+        <br> &nbsp; Han kastede sig rundt i samme sekund og greb min ene hånd og holdt mig fast. Selv kunne jeg ikke holde, for min frosne hånd havde ingen kraft mere.
+        <br> &nbsp; Jeg husker, at jeg borede øjnene ind i hans, som kunne de hage sig fast i ham, mens vi i evigheder svingede sammen over mørket dernede, og mens helikopteren langsomt, meget langsomt trak os op igen, talte han hele tiden med en rolig og sikker stemme: ”Vær ikke bange, jeg holder dig fast, jeg slipper dig ikke, du kommer op til solen igen.”
+        <br> &nbsp; Ja, vi kom op igen, og jeg husker det første sollys, som var jeg blevet født igen, og tyve minutter senere landede vi så på plænen ved det lokale hospital. Mine venner hoppede selv ud af helikopteren, men de hjalp bekymrede og lettere chokerede med at få min båre kørt ind.
+        <br> &nbsp; Ja … ja, jeg kom op af dødens gab. Lægerne på hospitalet rystede på hovederne og sagde, at det var et lille mirakel, at jeg kun havde fået mindre skader og forfrysninger, og at jeg snart ville have overstået det hele og være mig selv igen, men det var nu ikke helt rigtigt, for jeg var ikke mere den samme.
+        <br> &nbsp; Jeg bad mine venner tage videre, for jeg havde brug for tid … tid til at samle mig, tror jeg, jeg sagde. 
+        </p>
+        `,
+        `
+        <p>
+        I virkeligheden havde jeg brug for at finde et ståsted igen, for inde i mig – i den sjæl, jeg pludselig opdagede, jeg havde – var noget gået i skred. Mine tanker og min logik var blevet som en lille ø i et oprørt hav, og jeg vidste pludselig ikke mere, hvem jeg i virkeligheden var, for alle mine meninger og sikre viden viste sig pludselig at være baseret på en illusion om mig selv som et autonomt tænkevæsen, for når du når tilværelsens grænse, lader dine tankekonstruktioner dig i stikken, for du er ikke dine tanker, du er noget andet, noget mere …
+        <br> &nbsp; To dage senere besøgte Michael mig så. Michael var den, der greb mig, da jeg styrtede og fik mig med op.
+        <br> &nbsp; Jeg takkede ham selvfølgelig overstrømmende, men han smilede kun lidt genert og sagde, han bare havde gjort sin pligt, og så så han mig tavs i øjnene, før han spurgte, om jeg ikke ville besøge ham, når jeg blev udskrevet.
+        <br> &nbsp; Det gjorde jeg. Det var det første, jeg gjorde.
+        <br> &nbsp; Michael boede med sin kone Anna og deres lille datter Maria på fire i et lille hus i byens udkant med en stor have og udsigt til bjergene. Det var for mig et meget mærkeligt hus at træde ind i, for jeg var vant til mennesker, der hele tiden kom og gik i din bedstefars store hus og førte dybsindige samtaler om videnskabens store spørgsmål, men her var der meget stille, en stilhed, der var fuld af glæde og kærlighed til hinanden. Man behøver nemlig ikke at snakke eller høre musik hele tiden, for en kærlig stilhed mellem mennesker er mere fyldt med liv og glæde end den alt for ofte ligegyldige støj, vi oversvømmer vore liv med – og i den ser vi også bedre næstens nød i deres blik.
+        <br> &nbsp; Det var hen på eftermiddagen, da Michael og jeg sad på en bænk ved husvæggen, og Anna og Maria legede i haven, 
+        </p>
+        `,
+        `
+        <p>
+        at jeg stillede Michael det spørgsmål, der i dagene på hospitalet vedholdende var dukket op i min ellers sparsomme erindring om min redning.
+        <br> &nbsp; ”Michael, der er noget, jeg gerne vil spørge dig om, noget, der mere og mere har trængt sig i forgrunden i min sj.. min bevidsthed de sidste dage.”
+        <br> &nbsp; ”Ja, spørg bare.”
+        <br> &nbsp; ”Da du kom ned til mig i spalten, hviskede du noget … Hvad var det?”
+        <br> &nbsp; Michael sagde ikke noget med det samme, men så over mod de nære bjerge, hvor skyerne kastede løbende skygger på siderne og de højeste toppe stod blændende hvide.
+        <br> &nbsp; ”Den slags spalter,” begyndte han en smule tøvende, idet han flyttede blikket til Anna og Maria, der stod helt stille og så på en smuk sommerfugl på en lille blomst, ”de er meget ustabile. Jeg var ikke sikker på, jeg fik dig med op … eller selv kom op. Derfor bad jeg til Den hellige Jomfru om forbøn.”
+        <br> &nbsp; ”Den hellige Jomfru? Jomfru Maria?” Jeg var forbløffet. ”Jamen, hun er jo død, det er længe siden?”
+        <br> &nbsp; ”Der er ikke noget dødt hos Gud. Hvis Maria beder sin søn, vil han aldrig afslå, og når Maria beder, beder hele kirken, de levende på Jorden og de levende i Himlen. Vi lever ikke for os selv, vi lever for hinanden.”
+        <br> &nbsp; ”Og det tror du virkelig på?”
+        <br> &nbsp; ”Det sætter jeg mit liv ind på hver dag!”
+        <br> &nbsp; Da jeg gik fra Michael og Anna den dag, fortsatte jeg med at gå. 
+        </p>
+        `,
+        `
+        <p>
+        Det blev til en del kilometer gennem byen og nogle små landsbyer udenfor, alt imens der blev flyttet rundt dybt nede i min sjæl. At sætte sit liv ind på hvad der ikke kunne bevises, kun troes. Det var en form for nøgle til en ukendt dør til en ukendt verden. Jeg prøvede så vidt muligt at følge med, men opdagede hurtigt, at her slog selv den klareste tanke ikke til. Hvad der skete i min sjæl, lå helt uden for min forståelseshorisont, kun mærkede jeg som det sovende barn at kærlige hænder handlede med mig.
+        <br> &nbsp; Da jeg den næste dag kom til Michael og Anna, var Michael ikke hjemme, men Anna var i haven. Vi satte os på bænken, hvor jeg sad med Michael dagen i forvejen, og jeg prøvede at fortælle, at Michaels ord havde åbnet mig for en anden verden, at jeg var blevet en anden, et nyt menneske på en måde, og at jeg ville gøre som Michael.
+        <br> &nbsp; Hun sagde ikke så meget, men smilede kun lidt og tog den lille Maria på skødet.
+        <br> &nbsp; ”Michaels ord var kun en udløser, Martino,” sagde hun stilfærdigt og strøg Maria over det lidt viltre hår, ”det er Guds nåde, der har gjort en Saulus til en Paulus. Du er endeligt kommet op fra sprækken.”
+        <br> &nbsp; Det var ligesom den sidste øjenåbner. Jeg forstod skamfuld med ét, at kun en ubegribelig kærlighed ville gøre sig umagen med at omdanne mit gamle indbildske jeg til et … ja, et ydmygt medmenneske …
+        <br> &nbsp; Jeg kan se, hvor træt du er nu, min ven, så skal vi ikke vente med resten til i morgen?”
+        <br> &nbsp; Iris var træt, meget træt, men onkel Martins fortælling havde virkeligt åbnet en dør på klem, hun ikke vidste eksisterede, og som virkede uforståeligt tiltrækkende, så hun rystede på hovedet.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Godt altså, vi gør det kort …
+        <br> &nbsp; Da jeg gik fra Michael og Anna, vandrede jeg lidt rundt, men efter et hurtigt og ikke særlig rart besøg hjemme i Danmark tog jeg arbejde på et hospital i Milano, som blev drevet af franciskaner-ordenen. Jeg blev fuld af beundring over deres altid glade og ydmyge væsen, så det varede ikke længe, før jeg bad om optagelse hos dem. Jeg blev nu ikke så længe i klosteret dér, for de sendte mig til Rom for at blive præst, selvom jeg hellere havde levet i en glad og ydmyg tjeneste for de mange syge på hospitalet, men lydighed mod ordenen er et løfte man aflægger.
+        <br> &nbsp; Senere sendte de mig her til Fonte Minore – og de gjorde selvfølgelig ret – jeg elsker min menighed …
+        <br> &nbsp; Og så er det i seng, unge dame, ellers falder du bare i søvn her ved bordet.”
+        <br> &nbsp; Onkel Martin tog hende under armen og førte hende op ad den smalle trappe til førstesalen. Dér var et lille værelse med lukkede skodder for vinduet, en enkel seng var allerede klar med nyt sengetøj lagt på, og et lille bord med et vaskestel samt en stol stod ved en væg, et lille krucifiks hang over sengen og en lille figur af Jomfru Maria så til fra en niche overfor, mere var der ikke, men det var jo også nok. Onkel slog et kors for hendes pande og sagde godnat, og et minut senere lå hun allerede i sengen. Det sidste hun mærkede, før hun faldt i søvn, var den friske duft af nyvasket sengetøj …
+        <br> &nbsp; Da hun vågnede den næste morgen, var hun forunderligt udhvilet, meget mere end længe, for hun huskede egentlig kun morgener, hvor hun vågnede træt efter en urolig og alt for flygtig søvn. 
+        </p>
+        `,
+        `
+        <p>
+        Et lysegråt lys sivede gennem skoddernes tremmeværk og lå i diffuse striber over gulv og sengeforligger.
+        <br> &nbsp; Gulver var ikke koldt, mærkede hun, da hun stod ud af sengen og tog de få skridt hen til vaskestellet, og det var vandet heller ikke, da hun vaskede sig og børstede tænder. Der var ikke kommet flere blå mærker, så hun med tilfredshed og vendte sig så til skodderne, åbnede slåen og slog dem op.
+        <br> &nbsp; En helt uventet frisk luft åndede hende i møde og uvilkårligt sugede hun den grådigt ind, som en længe tørstende drikker de første mundfulde koldt, klart vand ved en piplende kilde.
+        <br> &nbsp; Udsigten var overvældende, da hun løftede blikket hen over de nærmeste hustage, der endnu dryppede en smule efter en natlig regn. Vinduet åbnede ud mod en frodig dal langt nede med rækker af oliven, vin og figentræer med små gårde som legetøjshuse spredt ud gennem den brede sænkning med en svagt sølvglinsende småflod, der mæandrerede sig ud mod den fjerne, mægtige Po, men rundt om, som favnede de dalen, stod bjergenes grå, takkede massiver som en uigennemtrængelig mur. Dog – med ét begyndte bjergsiden overfor hende at lyse, som havde den stigende sol fundet en snæver åbning at skinne igennem, ja, det var, som om luften selv begyndte at gløde i et intenst lys, der bredte sig og voksede til et æterisk, gyldent hav, der hyllede alle ting og åbenbarede dem som glitrende juveler, men kun et alt for kort øjeblik, så falmede lyset og blev igen hverdagsagtigt, så Iris måtte spørge sig selv, om det virkelig var sket, eller det måske var en vågendrøm? Hvordan det nu end var, så havde det givet den nye morgen en ligesom skjult dimension, en højtidsdimension ...  
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; I det samme mærkede hun duften igen - duften af friskbagt brød, og hun mærkede sult i stedet for den morgenkvalme, hun så ofte var vågnet med den sidste tid. Hurtigt kom hun i tøjet, åbnede døren og gik ned ad trappen.
+        <br> &nbsp; Nede i stuen ved bordet sad en høj, ældre kvinde i en sort kjole med et kraftigt gråt hår i midterskilning og bundet stramt op bagtil. Hun sad lettere foroverbøjet med en perlekrans som langsomt, perle for perle, gled gennem de arbejdsvante hænder – men onkel var der ikke.
+        <br> &nbsp; Iris stod et øjeblik usikker på det nederste trin og så på den fremmede, men så sagde hun forsigtigt:
+        <br> &nbsp; ”Lucia?”
+        <br> &nbsp; Kvinden løftede omgående blikket, og perlekransen stoppede sin bevægelse. Iris så ind i de mørkeste øjne, hun nogensinde havde set, men de var ikke ængstende, tværtimod, de lyste med en varme, der mærkedes i hjertet mere end sås med øjet. Hun rejste sig med forbavsende lethed og et pludseligt smil, der ligesom lyste hende helt op, og trådte hen til Iris.
+        <br> &nbsp; ”Bella bambina, cara,” sagde hun med en blød alt og omfavnede Iris, der ikke rigtig vidste hvad at gøre, for aldrig var hun før blevet omfavnet af en fremmed. Så holdt Lucia hende ud fra sig og fortsatte med noget på italiensk, der lød smukt nok, men som Iris ikke forstod.
+        <br> &nbsp; ”Øh … english?” spurgte hun forsigtigt.
+        <br> &nbsp; Lucia rystede på hovedet og slog uden videre over i tysk, som Iris dog kun delvist forstod, for hun tilhørte jo generationen, der var opdraget med, at blot man kunne engelsk, så …, men meningen fattede hun nogenlunde takket være en ihærdig lærer i grundskolen.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Hun kunne forstå, at onkel Martin var gået til kirken, og at de skulle gå også, men at hun først skulle spise – og spise, det gjorde hun, for Lucia havde bagt igen, det fantastiske brød, man bare ikke kunne få nok af med den gyldne, sprøde skorpe og en konsistens, der både var fast, men alligevel hurtigt opløstes i munden med en ubestemmelig og alligevel himmelsk smag og trang til mere, ja, det var næsten sådan, at hvad der ellers stod på bordet af gode ting blev glemt.
+        <br> &nbsp; Lucia havde set smilende på, mens den unge pige spiste, men da hun var færdig, stillede hun hurtigt brød, smør, pølse og et par tiloversblevne figner ind i et skab og rakte hånden ud til Iris. Hun greb den tøvende, for hun var jo ikke nogen lille pige mere, men skønt atten år gammel føltes det alligevel så trygt at gå arm i arm med den ældre kvinde det lille stykke til kirkens indgang.
+        <br> &nbsp; Iris kiggede nysgerrigt ind. Hun havde aldrig betrådt et kirkerum. I hendes familie havde man kun hån tilovers for ”overtroens ekspeditionslokaler”, som bedstefar yndede at kalde dem, mens hendes far mest skød efter præsterne med ironiske eufemismer.
+        <br> &nbsp; Kirkerummet var ret mørkt og en svag, krydret duft lå i luften, kun på alteret i den anden ende var der store levende lys samt foran et billede af Maria med barnet, men det var et velgørende halvmørke for sind, der var plaget af gnavende tanker og tunge følelser. Til hendes overraskelse sad der allerede mange, mest kvinder, og de fleste med en perlekæde ligesom hun havde set, Lucia havde.
+        <br> &nbsp; Iris sad på den bagerste række ved siden af Lucia, da onkel trådte ind fra en lille dør ved siden af alteret ledsaget af to smådrenge, af hvilke den ene slog på en lille klokke, så alle rejste sig, og så fulgte ellers et ritual, hun kun delvis kunne forstå, 
+        </p>
+        `,
+        `
+        <p>
+        og selvom hun følte sig som en kamel i balletsko, gjorde hun, hvad Lucia gjorde. Der blev kigget lidt og smilet, men ikke uvenligt, så Iris forstod, at landsbyen vist havde set og accepteret hende.
+        <br> &nbsp; Da var det, der blev helt stille i kirken, alle knælede, og onkel stod bag alteret og løftede et lille hvidt stykke brød over en gylden skål, mens en af drengene langsomt slog nogle slag på sin klokke. Iris skævede over til Lucia, der knælede med ret ryg og blikket intenst over de foldede hænder på det, onkel holdt i hænderne. 
+        <br> &nbsp; Det var det blik! 
+        <br> &nbsp; I Lucias helt mørke øjne strålede et ganske lille spejlbillede af det hvide brød som en lille sol, og et øjeblik var det for Iris, som voksede solen overmåde, og Lucia blev som strålende af et indre lys så blidt, så stærkt og så kærligt, at tårerne begyndte at løbe uhæmmet ned over Iris’ kinder, og hun uden tanke for andet kun kunne stamme et hviskende: ”Tak, åh tak for … for …” 
+        <br> &nbsp; Og så var øjeblikket forbi – eller var det et øjeblik? En evighed? Hun vidste det ikke, men Lucia vendte sig til hende og så tårerne og forstod. Hun brød ud i et smil, der var som et lille genskin af det store lys, og hun trak Iris ind til sig og kyssede hende blidt på panden.
+        <br> &nbsp; Senere, da menigheden havde modtaget brødet og Iris velsignelsen, vaklede hun ud, stadig opfyldt af den lysende kærlighed, der havde ramt hende i det inderste hjerte, støttet af Lucia, der holdt hende tæt ind til sig og hurtigt fik hende tilbage i onkels hus.  
+        <br> &nbsp; Der sad hun i sit lille værelse og så gennem vinduet ud over dalen. Hun forstod ikke sig selv og ikke, hvad der var sket, hendes indre var i stormvejr, og hvad hun tænkte og troede blev kastet rundt, som flyttede en anden vilje rundt på alt, hvad hun troede, hun var.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Til sidst opgav hun at gøre modstand, og mærkeligt nok stoppede samtidigt den indre orkan, og et strejf af den varme og blidhed, hun havde oplevet i kirken, bredte sig med en tillidsfuldhed, hun nu mærkede, hun aldrig før havde kendt.
+        <br> &nbsp; I det samme kom onkel Martin hjem, kunne hun høre, og han og Lucia, der var blevet nede i køkkenet, begyndte straks en samtale på italiensk. Om hende velsagtens. Bare de ikke sendte hende hjem, men noget i hende dybt nede under hverdagens overflade lo kun. Hun rejste sig langsomt, åbnede døren og gik ned ad trappen.
+        <br> &nbsp; Onkel stod midt i rummet, og Lucia rejste sig straks fra bordet og gik hen til komfuret. Onkel nikkede straks til hende.
+        <br> &nbsp; ”Kom, Iris, og sæt dig her ved mig.” Han pegede på bordet. Hun hørte straks, at tonen var alvorlig, men bestemt ikke vred, nærmere med en glad undertone.
+        <br> &nbsp; Iris satte sig lydigt ved den korte ende af bordet, og onkel satte sig ved hende ved den ene langside. Lucia stillede et stort glas varm mælk foran hende, strøg hende over den ene kind og gik lydløs ud af døren.
+        <br> &nbsp; ”Lucia fortæller mig, du har haft en oplevelse?”
+        <br> &nbsp; Iris sad et øjeblik og så ud i luften. Pludselig skammede hun sig. Hvad havde hun egentlig at sige? Det var jo bare noget uro i nervesystemet, sikkert en følge af sygdommen, nok en ubevidst reaktion … Hun skyndte sig at tage glasset med den varme mælk og drikke et par mundfulde. Så tørrede hun langsomt en dråbe væk fra den ene mundvig.
+        <br> &nbsp; ”Det var vist ikke noget, onkel, bare en ubevidst reaktion på den sidste tid, tror jeg … jeg er så forvirret …”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Tja, min ven, en ubevidst reaktion er ofte den moderne tids forklaring på det, man ikke forstår – eller det, man ikke ønsker at forstå …”
+        <br> &nbsp; Iris så forbløffet på onkel Martin, der sad så roligt og undsagde en rationel forklaring.
+        <br> &nbsp; ”… og det, der vist skete for dig i kirken, var din egen underbevidsthed nu nok ikke i stand til selv at frembringe. Ja, du er helt sikkert meget forvirret lige nu. Det er kun forståeligt, men tro mig – forvirringen vil vige bort, og i stedet vil noget andet bryde frem, noget godt og smukt, noget vidunderligt.”
+        <br> &nbsp; Han lagde sin store hånd over hendes og nikkede roligt til hende.
+        <br> &nbsp; ”Men … hvordan ved du ..?”
+        <br> &nbsp; ”Lucia har nogle gange den virkning på mennesker. Hun er … en slags katalysator.” Han smilede bredt.
+        <br> &nbsp; Iris greb fat i hans hånd og knugede den. Hun søgte efter de rette ord for det, der var hændt i kirken, og lidt efter lidt fortalte hun, stammende og tøvende, men onkel nikkede kun, holdt om hendes hånd og lod hende tale, kun en gang imellem, når hun var gået i stå, kom han med en lille opmuntrende lyd – så gik det langsomt videre, men omsider måtte hun slutte med det spørgsmål, der nu trængte sig på:
+        <br> &nbsp; ”Hvorfor skete det, onkel, er jeg også ved at blive psykisk syg?”
+        <br> &nbsp; Onkel rystede på hovedet.
+        <br> &nbsp; ”Har du været bange hele tiden, eller mærker du dybere nede stadig den kærlighed og glæde?”
+        <br> &nbsp; ”Ja, men … det … der er ligesom en mørk sky af angst, der prøver at lukke mig inde og forhindre mig i at … 
+        </p>
+        `,
+        `
+        <p>
+        at lukke skodderne op og … se …”
+        <br> &nbsp; ”Det vil den ikke kunne gøre!” Onkels stemme blev med ét både blid og bestemt. ”Gud har gennem et andet menneske på én gang åbnet dig for hans kærlighed og for et øjeblik skubbet alle de snævre og abstrakte forestillinger væk, som den moderne verden ynder at fortælle er sandheden og den virkelige frihed. Nej, min ven, du er ikke psykisk syg, du har oplevet den virkelige verden, som er Guds blide og brændende kærlighed til sin skabning; det er kun dit overfladiske jeg, der er bange og vil isolere sig i sin egen verden. Vær ikke bange for det nye. Du er i de allerbedste hænder.”  
+        <br> &nbsp; Det var en svær tale at begribe. Iris’ øjne vandrede rundt for ligesom at holde fast i noget, mens ordene sank ned og erkendtes som sande jo dybere de sank. 
+        <br> &nbsp; ”Hvad skal jeg gøre?” hviskede hun.
+        <br> &nbsp; ”Kæmp ikke imod, sig ja,” svarede onkel og klappede hende på hånden, ”lad Gud gøre arbejdet, for Han ved bedst. I mellemtiden kan du ikke gøre noget bedre end holde dig til Lucia. Jeg kan ikke være hjemme hele tiden.”
+        <br> &nbsp; Og sådan blev det. I Lucias nærhed faldt hun til ro, og Lucia syntes at ane hver rørelse i den unge piges sjæl. Iris fulgte Lucia på det lille marked, så alle kom til at kende hende, på besøg hos ældre og syge, hvor hun så, at selv små ting gjorde livet smukt for dem, der havde lidt, og især når Lucia sad ganske stille i kirken og bad rosenkransen med lukkede øjne, og Iris kun lænede sig op af hende og så op på de små, stille brændende  lys ved den lille madonna.
+        <br> &nbsp; En del af dagen tilbragte Lucia på det lille jordstykke, hun ejede ovenfor landsbyen, 
+        </p>
+        `,
+        `
+        <p>
+        og Iris fulgte med, ikke fordi hun som bybarn havde noget tilovers for jordbrug, men fordi hun ikke ville være alene, og udsigten deroppefra var endnu bedre end fra hendes vindue hos onkel Martin, og så var der det vigtigste ...
+        <br> &nbsp; Det første, Lucia gjorde, var nemlig at vise Iris den lille kilde, der gav landsbyen navn, og som vandede hendes jord og gjorde den frugtbar. Den sprang lige ud fra en revne i klippen og havde gennem utallige tider hulet et lille rundt bækken i den hårde klippe, hvorfra en smal, slynget  kanal ledte vandet videre ned til landsbyen, og da Iris forsigtigt prøvede at smage på vandet, var det som en åbenbaring. Køligt, stærkt, friskt. Aldrig havde Iris vidst, at vand kunne smage så vidunderligt; det var noget ganske andet end det, der kom ud af vandhanen derhjemme. Hvordan kunne man drikke andet, når man havde smagt det? Lucia stod ved siden af, mens hun drak og drak, og da hun endelig var færdig, nikkede hun kun og sagde: ”Lebendiges Wasser”, og så gik hun ellers i gang med at passe sine grøntsager, krydderurter og figentræer – og til hendes overraskelse fandt Iris en tilfredshed ved det enkle liv, mens hendes indre faldt til ro i en ny verden, hun ikke kunne sætte ord på, men som hver dag blev større og mere lysfyldt ...
+        <br> &nbsp; Kun kort tid kunne Iris blive hos onkel Martin, Lucia og landsbyen Fonte Minore, men da dagen kom, hvor hun skulle hjem for at starte kemoterapien, var det med ét så skræmmende at vende tilbage til en verden, der nu føltes så grå og tør. Lucia holdt længe den snøftende pige ind til sig og strøg hende over håret, og da onkel Martin og Iris endelig sad i bilen og kørte mod lufthavnen i Milano var de længe tavse.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Omsider, da de nærmede sig den store by, spurgte Iris:
+        <br> &nbsp; ”Onkel, da du inviterede mig til at komme, var det ikke kun for at besøge dig, vel?”
+        <br> &nbsp; ”Nej, min ven.”
+        <br> &nbsp; ”Det var for at møde Lucia, ikke?”
+        <br> &nbsp; Onkel nikkede.
+        <br> &nbsp; ”Da jeg så mærkerne på dine arme, anede jeg, hvad der var galt, og jeg vidste, at hverken din far, din mor eller deres sammenflikkede verdenssystem i sidste ende ville redde dig. Derfor håbede jeg, du ville komme, så du kunne møde Lucia.”
+        <br> &nbsp; ”Vidste du, hvad der ville ske?”
+        <br> &nbsp; ”Den slags kan man aldrig vide, men jeg har set, hvor meget Lucias forbøn har bevirket hos mange. Hun har virkelig Gud i sit hjerte. Jeg håbede, Iris, og jeg troede.”
+        <br> &nbsp; ”Så har hun bedt for mig?”
+        <br> &nbsp; ”Selvfølgelig, Iris.”
+        <br> &nbsp; ”Ligesom du bad for bedstefar?”
+        <br> &nbsp; ”Ja, selvom jeg er en ussel synder. Mennesker – og især de stolte i egne tanker – har brug for bøn. Det er det mest grundliggende i vores eksistens. Og kan eller vil vi ikke selv, kan andre bede for os. Vi lever ikke for os selv, men for hinanden, og gør vi det, har vi Guds fred i hjertet og kan bringe den til andre.”
+        <br> &nbsp; Onkel Martin kørte ind på parkeringspladsen, stoppede og tog Iris’ lille håndkuffert, da de steg ud. Da de lidt efter stod i den travle afgangshal, og Iris skulle gå gennem sikkerhedskontrollen, sagde onkel Martin:
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Jeg vil gerne give dig en velsignelse med, Iris,” og han lagde langsomt sin hånd på hendes bøjede hoved. 
+        <br> &nbsp; ”Herren Jesus Kristus være i dit hjerte. Han vise dig vejen til den levende kilde og give dig sin kærlighed og fred.
+        <br> &nbsp; I Faderens, Sønnens og Helligåndens navn.”
+        <br> &nbsp; ”Amen,” svarede Iris og efter et øjebliks tøven: ”Når kemoen er færdig, onkel, kommer jeg tilbage. Jeg … jeg vil aldrig mere være alene.”
+        <br> &nbsp; Onkel nikkede, og så måtte hun gå …
+        <br> &nbsp; Dagen efter kørte far og mor med Iris til hospitalet. Der var tavst i bilen, så længe de kørte, men da de trådte ind ad hospitalets indgang, begyndte mor og far pludselig at snakke meget hurtigt med lidt rystende stemmer om den moderne medicins store fremskridt, som helt sikkert ville hjælpe Iris og sikre hende et langt liv, og da de stod i venteværelset efter at have meldt deres ankomst, greb mor Iris om armen og sluttede med et suk: ”Vi må jo håbe på et mirakel, min skat, vi må jo håbe …”
+        <br> &nbsp; Iris smilede et lille smil: ”Det har jeg fået, mor, det har jeg allerede fået. Jeg har fundet kilden.” 
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

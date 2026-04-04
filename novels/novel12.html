@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Katolsk fortælling</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #e6e4e1;
+        font-family: "Georgia", "Times New Roman", serif;
+        user-select: none;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* Old Edge */
+      }
+
+      .reader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        box-sizing: border-box;
+      }
+
+      .book {
+        display: flex;
+        background: #cfcac4;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        width: 460px;
+        height: 662px;
+        background: #fdfcf9;
+        padding: 28px 32px;
+        margin: 0 10px;
+        box-shadow: inset 0 0 0 1px #bbb;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        color: #888;
+      }
+
+      .page h2 {
+        margin-top: 0;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .page p {
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: justify;
+      }
+
+      .controls {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .controls button {
+        padding: 8px 16px;
+        margin: 0 10px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .back-container {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .back-button {
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        background: #444;
+        color: white;
+        border-radius: 4px;
+      }
+
+      .back-button:hover {
+        background: #222;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reader">
+      <div>
+        <div class="back-container">
+          <a href="../index.html" class="back-button">← Tilbage</a>
+        </div>
+        <div class="book">
+          <div class="page" id="leftPage"></div>
+          <div class="page" id="rightPage"></div>
+        </div>
+
+        <div class="controls">
+          <button onclick="prevPage()">◀ Forrige</button>
+          <button onclick="nextPage()">Næste ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const pages = [
+        `
+        <h2>De røde sko</h2>
+        <p>
+        Lyset var overvældende, da hun steg ud af bilen, og hun måtte skygge med hånden nogle sekunder, før øjnene vænnede sig til overfloden. Da hun startede hjemmefra, havde himlen været skjult af lave, grå skyer, men de havde hurtigt opløst sig på turen, og nu vældede lyset ned fra en krystalblå himmel med enkelte spindelvævsfine fjerskyer som henrykkede himmeldansere fastholdt i en brøkdel af et sekund af deres hvirvlende dans.
+        <br> &nbsp; Hun så sig om på parkeringspladsen, der var godt fyldt op. Der var ikke nogen lige i nærheden, så hun fik hurtigt de behagelige kondisko skubbet af og taget de nye, røde højhælede på, men idet hun bøjede sig lidt forover faldt det stadig gyldne hår, der ellers i mange år havde været klippet kort af praktiske grunde, men nu op til det længe imødesete jubilæum igen havde fået lov at vokse til skulderlængde, ned omkring kinderne. Hurtigt og uden at tænke over det skubbede hun som dengang de forreste lokker om bag ørerne for at holde det på plads. Et lille glædesstrejf løb hurtigt gennem brystet, for en svag luftning kærtegnede et øjeblik det løse hår og efterlod skælmsk en lille lok på næsen. Med et forventningsfuldt smil fik hun også den på plads og glattede så ned over den hvide kjole og tog de første forsigtige skridt i de uvante sko hen til stien op til gymnasiet.
+        <br> &nbsp; Nej, det var ikke skoene, der var problemet, mærkede hun med ét. Det var hjertet. Det bankede, så hun kunne høre hvert slag i ørerne, og stakåndet stoppede hun midt på stien og lagde hånden på brystet.
+        <br> &nbsp; Så, rolig, tænkte hun, vær lidt professionel, det er ikke et dødsleje, det er kun et jubilæum, en selskabelig sammenkomst, gensyn med gamle kammerater … 
+        </p>
+        `,
+        `
+        <p>
+        Det hjalp ikke rigtigt, snarere tværtimod, nu begyndte hun også at svede i den varme luft. Uvilkårligt vendte hun om og gik langs parkeringspladsen rundt om en børnehave og satte sig på en bænk med udsigt over nogle enge med blomstrende farveøer ned til åen, der lå skjult for hende, men ledsaget i sit løb af to rækker slanke popler.
+        <br> &nbsp; Et held, jeg kom i så god tid, tænkte hun og så ud over det lysegrønne græs, der stod og blinkede så fornøjet i solen. I en busk til venstre for hende havde en edderkop spundet et fint hjulspind og i kanten sad et mælkebøttefnok fast i en enkelt tråd og svingede florlet for en næsten umærkelig luftning. Forsigtigt fik hun fat i det lille fnok og trak det yderst varsomt fri fra den fine tråd. Et øjeblik holdt hun den spinkle skærm med dens dyrebare last i sin hånd, så satte hun det fri med et svagt pust og så det svæve stille ud i den varme dag og forsvinde et sted i engen.
+        <br> &nbsp; Da opdagede hun i det samme, at tiden var hastet af sted, så hun rejste sig hurtigt. Det lille hvil måtte have hjulpet, for denne gang gik det uden hjertebanken, men dog stadig med lidt usikre fødder i de smukke højhælede tilbage til stien og lige op til gymnasiets indgang.
+        <br> &nbsp; Dér stod allerede nogle snakkende grupper, men det var bygningen, der faldt hende i øjnene.
+        <br> &nbsp; Åh, så forandret … En lille skuffelse løb ind over hende, som øjnene flakkede hen over det pompøse indgangsparti i beton og glas. Borte var de røde sten, hun kendte så godt, og våbenskjoldet med fuldriggeren og de ni makreller.
+        <br> &nbsp; ”Det er vel 25?”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; En høj mand i lys jakke og et lidt for kort slips var trådt hen til hende med en ipad i hånden.
+        <br> &nbsp; ”Øh … hvad?”
+        <br> &nbsp; Han smilede et mikroskopisk smil.
+        <br> &nbsp; ”Du er sikkert til 25-års jubilæet, ikke sandt?”
+        <br> &nbsp; ”Jae … til 25 … jo, ja …”
+        <br> &nbsp; ”Og hvad er dit navn?”
+        <br> &nbsp; ”Asta … Asta Dybdahl. Jeg gik i c-klassen …”
+        <br> &nbsp; Manden fandt den rigtige liste, nikkede og krydsede af.
+        <br> &nbsp; ”Ja, det er bare lige ind og til venstre til aulaen. Der står skilte på bordene.”
+        <br> &nbsp; Hun gik hurtigt ind, men blev stående et skridt inde i forhallen.
+        <br> &nbsp; ”Åh …” Hun kunne ikke holde udbruddet tilbage. Alt var forandret. Borte var den mørke garderobe, bænkene til taskerne og opslagstavlen, og i stedet var der bare store vinduer og plakater for politiske foreninger og yogakurser, og over det hele var der en svag duft som … som, ja, hun kunne ikke identificere den.
+        <br> &nbsp; Et latterbrøl og højrøstede stemmer lidt borte forskrækkede hende. Gennem de åbne døre ind til aulaen kunne man se og ikke mindst høre en forfærdelig masse mennesker, og nogle af dem stod netop og slog hinanden jovialt på skuldrene. Instinktivt trak hun hen ad en tom gang og så til sin overraskelse række på række af klassebilleder hele vejen ned til enden.
+        <br> &nbsp; De har flyttet dem, tænkte hun, de hang da før op ad trappen … men hvor er nu vores? Der er jo så mange …
+        <br> &nbsp; Hun måtte gå ret langt ned ad gangen for at finde det. Billedet med de unge fra dengang for 25 år siden. 
+        </p>
+        `,
+        `
+        <p>
+        Glade, energiske og med en tro på egen store fremtid i de lyse øjne … Og dér sad hun, lille Asta i hvid kjole og røde sko midt for på forreste række … og Carsten, den lyshårede viking, stod bredt smilende lige bag hende med den ene hånd så selvfølgeligt på hendes skulder … Uvilkårligt løftede hun den højre hånd en anelse, som ville hun lige mærke efter – det var, som lå den hånd der igen, som havde den ligget der umærkeligt i alle årene …
+        <br> &nbsp; ”Astaaa! Lille Blomst!”
+        <br> &nbsp; Forskrækket så hun tilbage ad gangen. Der stod to kvinder og vinkede, så de svajede af det.
+        <br> &nbsp; ”Asta! Kom op! Vi begynder nu.”
+        <br> &nbsp; Hun genkendte dem på stemmerne og den måde, de holdt om hinanden. Camilla og Victoria, klassens to højttalere og nyhedsformidlere for at sige det pænt. Og Lille Blomst – ja, det var de jo begyndt at kalde hende dengang … Men der var ingen vej udenom. Lydigt gik hun hen til dem med et lille undertrykt suk.
+        <br> &nbsp; ”Der er du jo, Asta – Lille Blomst. Altså det sagde jeg også til Camilla. Vi skulle lige ud at tisse, og så så vi dig helt alene nede i den anden ende. Ja, vi kunne jo kende dig med det samme, så lidt har du forandret dig, men kom nu med, søde. Showet begynder lige om lidt, og vi skal da have pladser sammen.”
+        <br> &nbsp; De tog hende uden videre under hver en arm og gik snakkende i munden på hinanden tilbage til aulaen.
+        <br> &nbsp; Asta skævede op til dem. Så de kunne genkende hende med det samme? Ja, havde hun mødt dem tilfældigt på gaden, havde hun næppe genkendt dem. Tiden havde ikke været nådig mod dem. Det var ikke bare rynkerne og de lidt for iøjnefaldende deller,
+        </p>
+        `,
+        `
+        <p>
+        men det var måden, de søgte at skjule det bag lag af sminke og løstsiddende tøj …
+        <br> &nbsp; Larmen i aulaen var ikke blevet mindre, og da de kom hen til tredje bord til venstre, blev Asta højlydt vist frem for den næsten fuldtallige skare, der muntert hilste på, og hun måtte hele vejen rundt med hånden. Hun slap dog for de kindkys Camilla og Victoria gavmildt delte ud til alle sider, men hun slap ikke for at sidde mellem de to midt for på den ene langside.
+        <br> &nbsp; Men han var der ikke! I den store vrimmel af siddende og gående var han der ikke. Naturligvis vidste hun, at han også var blevet ældre, men hun ville dog – det var hun helt sikker på – kunne genkende Carsten, om ikke på den overdådige manke, så på den nonchalante gang, den selvfølgelige måde han anbragte sig i centrum på og de altid muntre, lyseblå øjne.
+        <br> &nbsp; Camilla og Victoria bestrøg det halve bord med byger af snak uden at lade sig afbryde, hvad der gav Asta en smule frirum til at se sig om. Tolv borde var der i den ene side og tolv i den anden med en bred midtergang imellem. Ovre på den anden side sad parallelklassen fra dengang, hun genkendte et par stykker, men vendte sig hurtigt mod døren, at ikke hun skulle overse nogen indkommende.
+        <br> &nbsp; Og så kom han da. Carsten.
+        <br> &nbsp; Håret var falmet og tyndt, men hun kendte ham alligevel med det samme … og dog … Han gik så underligt søgende og blev længe stående og så til den anden side, som kunne han ikke læse skiltene på bordene eller kende nogen i den snakkende og grinende mængde.
+        <br> &nbsp; Så vendte han sig brat, og det gav som et stød gennem hendes anspændte sanser,
+        </p>
+        `,
+        `
+        <p>
+        for et sekund eller mindre havde de lyseblå øjne det samme udslukte blik, hun kendte fra de patienter, der helt havde opgivet håbet, men øjeblikket senere – og så hurtigt, at det kunne have været en illusion – var enhver tomhed borte, han smilede igen det kendte brede smil, og øjnene strålede, idet han bredte begge arme ud, hilste på dem alle på én gang med et ungdommeligt brøl, greb en stol fra en stabel lidt borte, smed den hen for bordenden, svingede benet over ryglænet og trak øjeblikkeligt højrøstet al snak til sig som det naturlige centrum, men Asta følte sig ikke – som dengang – sikker på, om det var oprigtigt eller ironisk. Hun sad kun tavs og stirrede ned i bordet.
+        <br> &nbsp; Det varede ikke så længe, så tyssedes der rundt i forsamlingen. De næste tre kvarter gik med velkomsttaler, hilsner og langsommelige beretninger om vigtige hændelser det sidste år på gymnasiet, men da rektor til sidst forkyndte, at der var anrettet frokostbuffet flere steder i de tilstødende lokaler og gange, strøg et lettelsens suk gennem jubilarerne. Naturligvis blev der en gevaldig skramlen med stole, en vrimlen og puffen, og enhver orden forsvandt straks i en langsom bevægelse mod udgangen, hvor Asta hurtigt mistede Carsten af syne ligesom de andre kammerater, der forsvandt i mængden.
+        <br> &nbsp; Hun lod sig modvilligt skubbe udenfor og søgte straks hen i mere roligere områder til den fjerneste og mindst søgte buffet. Til sin glæde fandt hun hele seks forskellige salater samt lækre frugtstykker i egen saft. Det var ikke så let at vælge, så efter nogen vaklen lod hun sig give en porre- og sellerisalat og dertil en lille skål med tranebær og appelsin plus en kildevand.
+        <br> &nbsp; Pludselig mærkede hun en hånd på sin skulder.
+        <br> &nbsp; ”Nånå, Asta, stadig vegetar?”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Carsten!”
+        <br> &nbsp; Hun havde råbt det så højt, at folk rundt om stoppede op og stirrede på hende, som næsten havde tabt sin mad ved berøringen og stemmen, der var trængt ind i den inderste sjæl.
+        <br> &nbsp; Ja, det var ham. Han stod storsmilende, da hun rødmende og rystende på hænderne vendte sig.
+        <br> &nbsp; ”Ja, såmænd i egen person. Har du savnet mig?”
+        <br> &nbsp; ”Det … jeg … jeg mener …”
+        <br> &nbsp; Han løftede spørgende øjenbrynene som en pædagog, der stiller et selvindlysende spørgsmål, men hun nåede ikke at sige mere. To-tre personer løste sig ud fra de omkringstående grupper.
+        <br> &nbsp; ”Carsten, hyggeligt at se dig igen.”
+        <br> &nbsp; Der blev givet hånd og højlydt kikket hinanden an. Asta stod stadig på samme sted med sine skåle og var den tavse oversete, som hurtigt stod alene udenfor den voksende flok om festaben Carsten, hvis stemme hurtigt svang sig op på de høje koturner og galoperede forceret afsted med et beundrende følge.
+        <br> &nbsp; Duknakket gik hun ikke tilbage til aulaen, men fandt en krog i bunden af en af de nye gange. Dér stod et rundt cafébord med en lille halvvissen plante og nogle stole på glinsende stålben. Mekanisk begyndte hun at spise og forsøgte at udelukke alle tanker, men et par små beske smuttede alligevel ind i bevidsthedens alt for lyse felt. 
+        <br> &nbsp; … Så havde hun gjort det igen … ladet sig skubbe ud … som altid … som altid … Hvad var hun også kommet for? Hvad havde hun forventet? Hun kunne lige så godt tage hjem igen …
+        <br> &nbsp; Hun så opgivende op fra den smagsløse salat og opdagede til højre for sig på væggen en række billeder af ældre mennesker, 
+        </p>
+        `,
+        `
+        <p>
+        der tavse stirrede på hende.
+        <br> &nbsp; Var det ..? Kunne det være ..? Åh jo, det var billeder af lærerne. Hurtigt fandt hun det rigtige årstal. Dér stod Linnegård, den strenge latinlærer, og dér Engsig, den koleriske matematiklærer, og dér … der stod gamle Beck med det velmenende smil, hendes yndlingslærer …
+        <br> &nbsp; Pludselig huskede hun den gang, de afsluttede En landsbydegns dagbog og citatet, som han stående ved siden af katederet fremsagde, som gav han klassen en skrøbelig gave: ”Anlangendes et menneske, hans dage er som græs, som en blomst på marken, så skal han blomstre. Når vejret farer hen over det, da er det ikke mere, og dets sted kender det ikke mere. Men Herrens miskundhed er fra evighed og indtil evighed …” 
+        <br> &nbsp; Ja, hun huskede det så nøje nu, som var det i går, men især huskede hun hans blik, for han så lige på hende, som var det for hende kun det var skrevet. Det var jo dengang, de fandt på drillenavnet ”Lille Blomst”, men hun huskede ikke, hvem der fandt på det, men hun huskede det overrumplende, da Beck efter en kort stilhed spurgte:
+        <br> &nbsp; ”Og så, unge mennesker, er der kun ét spørgsmål tilbage, som I ikke kan læse noget sted, men selv må tænke jer til: Efter Morten Vinges store kærlighed blev til intet, hans fremtidshåb gang på gang opløstes og forsvandt, og hans omtumlede tilværelse endte melankolsk, hvor han begyndte – Hvad står da tilbage som essensen af Morten Vinges liv?”
+        <br> &nbsp; Hun huskede den forbløffede tavshed efter spørgsmålet. Havde han ment det alvorligt? Var det ikke indlysende? De var da ikke børn. Ingenting! Han opnåede jo ingenting. De forvirrede øjekast fra den ene til den anden. 
+        </p>
+        `,
+        `
+        <p>
+        Selv Camilla, der altid prøvede at lure, hvilket svar læreren ønskede, sad for én gangs skyld rådvild, men prøvede alligevel at score nogle billige point med sit pseudo-intellektuelle sprog: ”I betragtning af tekstens hele melankolske grundstemning og protagonistens gentagne udsagn om altings forgængelighed omkring ham og sluttelige fremmedhed fra alle mennesker har forfatteren indirekte sagt, at protagonistens liv er blevet til ingenting og fremmedgørelse. Fremmedgørelsen er essensen af Morten Vinges meningsløse liv.”
+        <br> &nbsp; Beck rystede lidt irriteret på hovedet.
+        <br> &nbsp; ”Det var sandelig et fint sprog, Camilla, det skal nok gøre sig til eksamen, men du glemmer den sidste del af citatet. Det er ikke medtaget af forfatteren uden grund, tværtimod.”
+        <br> &nbsp; Han så spørgende ud over klassen, der dukkede sig, men hans blik stoppede ved hende.
+        <br> &nbsp; ”Hvad siger du, Asta?”
+        <br> &nbsp; De så alle på hende og tænkte vel, at nu sad hun i saksen, for det kunne lille Asta selvfølgelig ikke svare på, men gamle Beck nikkede opmuntrende, og hun ville jo så gerne leve op til hans tillid.
+        <br> &nbsp; ”Øh … jeg mener … jeg tror … det sidste citat, det … det betyder vist, at mennesker er ligesom blomster; de vokser op, men så bliver det uvejr – altså de får det hårdt – og så dør de … men Gud passer på dem, og det tror Morten Vinge på … og så er det vel endt godt … tror jeg …”
+        <br> &nbsp; Hun så forlegen op og famlede ubevidst hen over blusen, der skjulte det lille Dagmarkors, hun fik til sin 1. kommunion. Åh, hvorfor havde han også spurgt hende? Det lød jo så dumt og barnligt efter Camillas svar, 
+        </p>
+        `,
+        `
+        <p>
+        og hun mere end anede, at de andre rystede på hovedet rundt om hende.
+        <br> &nbsp; Men Beck nikkede og smilede lidt.
+        <br> &nbsp; ”Du er på vej, Asta, du er på vej. Mennesket – og her Morten Vinge – består af mange lag, og det er svært for mennesket, der lever i overfladen, hvor omverdnens forventninger og succes er målestokken for alle ting, at forstå sit eget skrøbelige væsen, som lever kummerligt under de bunker af affald som tidens ideologier, vores trang til at besidde og de selvskabte illusioner dynger op over os.
+        <br> &nbsp; Men hænder det nådefulde for os, at alt affaldet bliver blæst væk, og vi ser os selv, som vi er skabt – til at besvare et eneste spørgsmål, nemlig:
+        Om vi har tilliden til vores skaber – og vi da kan svare ja – da er livet lykkedes … Morten Vinge er trods nederlag og tab et menneske, der aldrig har fortvivlet over sine medmennesker, men har holdt fast i sin tillid til sin skaber – og da har han nået sit mål som skabning.”
+        <br> &nbsp; Hun huskede den forlegne stilhed i frikvarteret efter, hvor snakken havde svært ved at komme i gang, for hvad skulle man sige efter det sagte, der ligesom rystede den anerkendte verdensorden og efterlod noget uforståeligt, noget … uønsket.
+        <br> &nbsp; Det var Carsten, der forløste stemningen.
+        <br> &nbsp; ”Altså Beck, han er simpelthen bare gammel. Han kan ikke få det til at hænge sammen og har glemt, at man skal være lykkelig, og så er han gået hen og blevet religiøs!”
+        <br> &nbsp; Der gik et befriende grin rundt, og så kunne man glemme det og beskæftige sig med væsentlige ting.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Men Asta havde skammet sig over de andre dengang, for hun holdt jo af gamle Beck, selvom hun heller ikke rigtigt forstod. Han havde hjulpet og støttet hende hele vejen igennem, men havde hun egentlig nogensinde sagt tak? Hun rødmede over hele ansigtet, som hun sad der, for hun var jo ikke bedre end de andre, snarere tværtimod, og nu var det for længst for sent. Gamle Beck døde året efter, hun med nød og næppe var sluppet igennem eksamen, og hun erfarede det først langt senere ... 
+        <br> &nbsp; ”Som en blomst …” Ordene klingede så sært videre. Han havde arbejdet så meget med hende, stilfærdigt samlet hende op, hver gang hun troede, hun ikke kunne, men hun havde aldrig blomstret. Han ville have været skuffet …
+        <br> &nbsp; Hun pillede lidt ved den lille potteplante på bordet og uden at tænke over det, hældte hun forsigtigt det resterende vand i skålen under potten og pustede med fjerne øjne støvet af dens blade.
+        <br> &nbsp; Men – måske var det ikke for sent?
+        <br> &nbsp; Hun rejste sig med et sæt fra bordet, så den lille plante rykkede faretruende ud mod kanten, og var selv forundret over voldsomheden. Nej, hun ville ikke lade sig skubbe til side, ikke mere, det var vel sent, men hun kunne stadig nå at blomstre …
+        <br> &nbsp; Tilbage i aulaen var der imidlertid opbrudsstemning. De gamle klasser stod gruppevis sammen og ved hver stod et purungt menneske i postkasserød T-shirt med skolens navn på ryggen. Man skulle rundt på den ombyggede skole på sight-seeing. Kun Asta manglede og Carsten naturligvis. Han kom som den sidste højt snakkende med nogle, hun ikke kendte, men i øjeblikket, de skiltes, og de gik hver til sin gruppe, gik ansigtet ligesom i stå,  
+        </p>
+        `,
+        `
+        <p>
+        men blikket blev sendt af sted i et langt sugende træk mod parallelklassen, der allerede var på vej ned ad en af de lange gange.
+        <br> &nbsp; Da de først kom af sted, var der ikke meget af det nye, der vakte interesse hos de midaldrende jubilarer, og direkte misfornøjelse var der over, at det store lindetræ midt i gården, i hvis skygge og milde duft de alle havde siddet, var blevet fældet for at give plads til en amfiteatralsk hyggeplads i beton for eleverne.
+        <br> &nbsp; Humøret steg dog nogle grader, da man efter rundvisningen skulle fotograferes, og altid foretagsomme Camilla forkyndte, at hun havde reserveret plads til dem hos Svendsen, som – sagde Camilla – stadig lå i smøgen mellem gymnasiet og hovedgaden og ikke havde ændret sig en tøddel siden de glade gymnasiedage ...
+        <br> &nbsp; Så sad de da – efter noget ligegyldigt og larmende underholdning samt velmente farvel-og-på-gensyn-taler – igen hos Svendsen, som ganske rigtigt stadig havde de dunkle kroge med rødlige lampetter, gullige søjler med krakeleret maling, brune træpaneler med falmede fotografier af byen i 50-erne og solide træborde med ølringe som dengang, selv tjeneren var den samme, men Lassen var blevet gammel og grå, og trinene slæbede.
+        <br> &nbsp; Asta sad ved det midterste bord af de tre, der var skubbet sammen. Hun havde fået sig anbragt ved samme bord som Carsten, men skråt over for ham, og hun følte en lille triumf over at have fået sig anbragt netop dér, lige før Karen kunne nå at smide sin lille taske over ryglænet og kræve stolen optaget.
+        <br> &nbsp; Kun én gang havde hun været med dér i gymnasietiden, og det var på dimissionsdagen, hvor hun var listet ud efter de første heftige glas, syg i maven og sløret i hovedet af alt for mange ting. 
+        </p>
+        `,
+        `
+        <p>
+        Hun kom ikke ind igen, og ingen kom ud til hende. Længe havde hun stået udenfor, men til sidst var hun bare gået hjem og havde fortrudt det lige siden.   
+        <br> &nbsp; Man blev hurtigt enige om bestillingen, det vil sige Carsten – hvis talegaver bestemt ikke var blevet mindre, omend de syntes Asta mærkeligt forcerede efter de forlod gymnasiet – blev enig for dem og beordrede med et hårdt og afgjort slag i bordet en flaske champagne af de store på hvert bord. Lassen stod ved siden af en smule foroverbøjet og nikkede forekommende med en træt mine, og blikket stift hæftet på et for alle andre usynligt punkt på væggen, som han altid kunne finde, når ungdommen larmende hærgede i hans domæne.
+        <br> &nbsp; Da var det efter det første glas, at Camilla rejste sig i sine fulde 162 centimeter, slog på glasset og så sig velnådigt omkring.
+        <br> &nbsp; ”Ja, så er vi da samlet her igen efter 25 år, ja, næsten alle … Åse er jo død, og Peter bor vist et sted i den australske ørken, ingen ved hvor, men … ja, altså … jeg synes, det ville være godt, hvis vi startede med at fortælle lidt om os selv, hvordan det er gået i årene … og jeg skal gerne starte med at fortælle lidt om mig selv …”
+        <br> &nbsp; Det blev nu til mere end lidt, en hel del mere faktisk, af Camillas overmåde interessante liv, som – hvad hun ikke undlod at bemærke flere gange – i øvrigt ofte kunne følges i adskillige populære ugeblade. Det tog sin tid og fremkaldte hurtigt tomme blikke hos nogle, mens andre prøvede at finde interesse i de gamle bybilleder rundt omkring, men pludselig råbte Carsten: ”Skål” midt i en udredning af Camillas anden skilsmisse, og alle skyndte sig at følge trop. Camilla blev så forbløffet, at hun satte sig, 
+        </p>
+        `,
+        `
+        <p>
+        og Carsten fik sig rejst lige så hurtigt.
+        <br> &nbsp; Selvfølgelig ham, tænkte Asta, og hun blev ikke skuffet.
+        <br> &nbsp; Carsten havde fået det liv, som mange havde spået ham allerede i gymnasietiden. Lange rejser overalt på kloden var det blevet til, spændende eventyr forunderlige steder og møder med usædvanlige mennesker og folk, og samtidig var han klatret hurtigt op ad en stejl karrierestige og stod nu som direktør for et større eksportfirma. Den levende fortælling slog ind, og lod de midaldrende kammerater sidde bomstille med lys i øjnene over at kende så begejstrende et menneske, kun Camilla sad mærkværdigvis tilbage med et fortrædeligt udtryk i det omhyggeligt malede ansigt og hviskede et eller andet til Victoria til højre for sig.
+        <br> &nbsp; Carsten sluttede dog på en underlig måde. Midt i en sætning gik han i stå og virrede i tavse sekunder med hovedet, som havde han glemt, hvad det hele drejede sig om. Så sagde han en lyd nærmest som et host, fik et øjeblik igen det udslukte blik og satte sig brat ned, idet han viftede med den ene hånd og nærmest hviskede: ”Den næste, den næste ...” 
+        <br> &nbsp; Man skævede ud af øjenkrogen til Carsten, der stirrede ned i bordet foran sig, så så man på det tomme glas foran ham og nikkede indforstået – et så aktivt liv krævede sin tribut på anden vis, og det første glas var vist lidt ubemærket blevet til flere. 
+        <br> &nbsp; Den næste rejste sig hurtigt, og det var Victoria, som havde giftet sig til en karriere i fødevarebranchen, men hun kom ikke ret langt, før Carsten stille rejste sig og listede ud. Atter løb et lille indforstået nik rundt, og så glemte man det.
+        <br> &nbsp; Dog ikke Asta. 
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Hun havde straks set den ludende gang, da han forsvandt ud i gangen udenfor, og hun ventede med stigende uro på, at han skulle komme ind igen, for hun mærkede instinktivt, at det ikke var alkoholen, der havde trængt ham ud. Han kom ikke, og til sidst fik ængstelsen overtaget over genertheden, hun hviskede til de nærmeste, at hun måtte for små piger og gik ud.
+        <br> &nbsp; Carsten sad lidt henne ad den smalle gang på den tæppebelagte trappe op til privaten. På tredje trin. Næsten skjult af det tykstavede gelænder og lænet op ad væggen.
+        <br> &nbsp; Forsigtigt lagde hun hånden på knoppen, der afsluttede gelænderet og strøg en forvildet lok om bag øret. Han sad med benene trukket op, albuerne på knæene og ansigtet begravet i hænderne. Hun ventede længe, men han rørte sig ikke, det var, som om selv åndedrættet var gået i stå. 
+        <br> &nbsp; Dette var ikke let! Det rev og sled i hende for bare at liste væk, men nej! De mange år stod for hende; de mange år, hun havde ønsket, at han dengang havde … havde set … og rakt ud, men nu var det hende, der måtte række ud, og ham … der var fanget i angst og ikke kunne komme ud af sig selv … Hun tvang sig.
+        <br> &nbsp; Stilfærdigt satte hun sig ved siden af ham og lagde varsomt sin hånd på hans arm, og i samme øjeblik var styrken der, den hun kaldte sin uhåndgribelige hjælper, den som pludselig var der og virkede gennem hende, hver gang nogen i hendes nærhed led og havde brug for et menneske, men som var borte, når den havde virket det nødvendige for andre.
+        <br> &nbsp; ”Carsten.”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Hun sagde det så blidt og dog fast, som når hun talte til en af de yderste terminale, men hun blev alligevel lidt forskrækket, da han opskræmt løftede hovedet og så på hende.
+        <br> &nbsp; På de få minutter var han blevet år ældre. Huden var blevet grålig og slap, øjnene var rødsprængte som på én, der næppe kan få vejret, og læberne var blege og tørre.
+        <br> &nbsp; ”Asta ..?” hviskede han hæst, ”hvad … vidste du ..?” Stemmen svandt bort.
+        <br> &nbsp; ”Jeg var nervøs, Carsten … Jeg kunne se, der var noget i vejen … ikke?”
+        <br> &nbsp; Han stirrede på hende så længe med de trætte øjne, at hun sænkede blikket. Her byggedes noget op, mærkede hun, som ved en dæmning, der nærmer sig bristepunktet.
+        <br> &nbsp; Han flyttede blikket hen ad gangen. Uden for vinduet for enden sad en solsort på en kvist og forsøgte at få fat på et lille mørkt bær. Så trak han vejret dybt, som én, der er i færd med at springe ud på dybt vand.
+        <br> &nbsp; ”Jeg er en bedrager,” sagde han så tonløst.
+        <br> &nbsp; ”En bedrager? Hvad mener du?”
+        <br> &nbsp; ”Jeg droppede hurtigt ud af studierne,” stemmen var langsom og presset, men blev snart hurtigere, ”det blev ikke rigtigt til noget, for jeg kunne ikke charme mig igennem mere, den var der ligesom bare ikke mere, det faldt hele tiden skævt ud … og rejser har jeg ikke været på, kun nogle drukture til Spanien … og karrieren? Ja, haha, karrieren, jeg bor i en et-værelses, er ikke direktør for noget som helst, kun en lille kontormand i kommunens afdeling for hjælpemidler til handicappede …
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Jeg har glædet mig i mange måneder, ja, talt dagene til jubilæet, for så kunne jeg igen være som dengang, men når jeg så hører, hvordan de andre har gjort det godt, så … ja, så er det ligesom, jeg bare ingenting er og … ja …”
+        <br> &nbsp; Han så ned i tæppet og lagde hagen på knæene.
+        <br> &nbsp; ”Det er da ikke noget at skamme sig over, Carsten …” Hun lukkede hånden om hans arm, og han lod det ske uden at bemærke det.
+        <br> &nbsp; Han rystede opgivende med hovedet.
+        <br> &nbsp; ”Jo, Asta, jeg troede, det hele gik så let, at jeg havde store evner, men jeg var ikke den, jeg troede, jeg var … og så var det ligesom meningen med det hele blev væk et sted …”
+        <br> &nbsp; ”Det er ikke nogen skam at sidde et sted, hvor man hjælper andre. Det har jeg ikke hørt nogen af de andre gøre, og desuden smører de alle sammen tykt på; det er ligesom i gymnasietiden – ingen vil være den ringeste, om de så skal lyve og prale og gøre påfugle ud af gråspurve.
+        <br> &nbsp; Du skulle vide, hvor lidt der skal til for at glæde svage mennesker, at bringe et smil ind i en svær tilværelse – det gør du, men sig ikke, at det ingenting betyder – for dem er det lidt måske lykke …”
+        <br> &nbsp; Han skævede til hende ud af øjenkrogen.
+        <br> &nbsp; ”Men hvad så med dig, Asta? Hvad blev du selv? Ville du ikke være lærer eller sådan noget?”
+        <br> &nbsp; Hun rystede på hovedet.
+        <br> &nbsp; ”Jeg blev sygeplejerske. Med næstdårligste gennemsnit. Jeg … jeg har heller ikke gjort nogen strålende karriere, men jeg er tilfreds. Jeg er nattevagt på et hospits … Det er normalt dem uden familie …”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Hun så hurtigt op på ham, men flyttede straks blikket væk til solsorten bag vinduet, der stadig ikke havde fået fat på bærret.
+        <br> &nbsp; ”Et hospits? Er det ikke der, hvor folk dør?”
+        <br> &nbsp; ”Det … det er et sted for terminalt syge … jo, de allerfleste dør der.”
+        <br> &nbsp; ”Det har de vel ikke brug for en sygeplejerske til?”
+        <br> &nbsp; ”Nej, de fleste har bare brug for et menneske?”
+        <br> &nbsp; ”Et menneske?”
+        <br> &nbsp; ”Ja, til at tale med, til at holde i hånden; mange mennesker dør meget ensomme.”
+        <br> &nbsp; ”Hvad snakker I så om?”
+        <br> &nbsp; ”Det, der ligger dem på hjerte. Nogle gange synger vi lidt, nogle gange beder vi sammen. Jeg prøver altid at finde noget positivt i deres liv, de kan holde fast i.”
+        <br> &nbsp; ”Så skulle du jo have været psykolog eller sådan noget.”
+        <br> &nbsp; Hun glippede et par gange med øjnene og uvilkårligt søgte hendes  hånd det lille Dagmarkors, som hun altid havde haft omhyggeligt skjult under blusen.
+        <br> &nbsp; ”Den slags er dygtige på deres område, men de er lige så magtesløse som alle andre mennesker. Når døden nærmer sig, har man ikke brug for undskyldninger, bortforklaringer eller en taktik for at klare livet, for det er forbi, og for alle er det gået alt for hurtigt med ting, der alligevel var ligegyldige. Nu er det ligesom ens rigtige selv dukker frem af tågerne, og mange ser med skræk et liv, der var fyldt med egoisme, tidsfordriv og ligegyldighed over for dem, man burde have elsket.
+        <br> &nbsp; Gamle Beck sagde engang noget lignende, men dengang forstod jeg det ikke … 
+        </p>
+        `,
+        `
+        <p>
+        der manglede altid noget, jeg var jo så ung dengang … Jeg tror faktisk, han i sidste ende var lidt skuffet over mig, selvom han kaldte mig en lille bellis blandt stride gevækster …”
+        <br> &nbsp; Carsten smilede et øjeblik, men smilet falmede, og de trætte øjne blev fjerne i en lang tavshed.
+        <br> &nbsp; ”Det er rigtigt,” sagde han endelig stilfærdigt, som så han stadig noget langt borte, men han flyttede hendes hånd ind mellem begge sine, ”vi burde glæde os over hver dag og gribe chancerne, når de er der … Kan du huske Sofie?” Det sidste blev sagt med en hvisken, og forlegen knugede han hendes hånd.
+        <br> &nbsp; ”Sofie?”
+        <br> &nbsp; ”Sofie Skov. Fra parallelklassen.”
+        <br> &nbsp; ”Hvad er der med hende?”
+        <br> &nbsp; Han trak vejret dybt og flyttede lidt undseligt på sig, men hendes hånd beholdt han.
+        <br> &nbsp; ”Det … det er en lang historie …” Øjnene, der havde flakket rundt, blev igen fjerne. ”Jeg så hende første gang ligesom rigtigt noget tid efter, vi startede i 1.g. Hun kom gående over gården i solskin og let vind … Hun var en åbenbaring, en levende engel … hendes smil, det gyldne hår som en glorie, ja, hendes lette gang som en dans … Jeg var fuldstændig væk ved synet … Hun var så smuk, så overjordisk smuk, at alting ligesom gik i stå for mig, når hun var i nærheden … Alle andre steder var jeg charmetrolden Carsten, og alt gik let for mig, men når hun var nær, var jeg bare en klodset lille dreng …
+        <br> &nbsp; Jeg fulgte hende på afstand, altid på afstand, for jeg turde ikke se hende i øjnene, ja, jeg førte omhyggeligt dagbog over, hvor og hvornår jeg havde set hende; 
+        </p>
+        `,
+        `
+        <p>
+        men der kom en dag … en dag, ja … jeg gik op ad trappen fra spisekælderen alene, og pludselig gik hun ved siden af mig … Alting i mig skreg … efter hende, at række ud, at sige … men jeg kunne ikke sige noget, jeg gik bare stum og dum mekanisk videre, ved siden af hende – og lige ud på toilettet, hvor jeg sad stivnet en time eller sådan uden at turde åbne for tankerne, der skreg udenfor …
+        <br> &nbsp; Jeg var fuldstændig ved siden af de følgende dage og tænkte endda på at springe ud fra motorvejsbroen, for jeg vidste, at der var andre, der så efter hende, men så fik jeg den ide, at jeg måtte gå direkte til hende og sige, at hun … at hun var livet selv for mig … åh, hvor lyder det plat og dumt at sige det, men det var bare sådan, det var for mig … Hun var solen og glæden, men også mørket og fortvivlelsen …
+        <br> &nbsp; Men nej, jeg fik ikke sagt noget, feje Carsten fik aldrig sagt noget, selvom der var andre lejligheder og tid nok, jeg vidste jo ikke sikkert om – ja, det siger vel noget om, hvem jeg inderst inde er – og så kom eksamen pludselig, og væk var hun … hun var vel træt af at vente …
+        <br> &nbsp; Det var måske derfor, alting gik skævt for mig bagefter … forstår du, nogle gange når jeg går på gaden, falder det mig pludselig ind: Her har hun gået for et øjeblik siden, og jeg haster rundt om det næste hjørne og ser – ingenting, og hvis ser ser et åbent vindue, kan jeg tænke: Hun kommer frem om et øjeblik, og jeg bliver stående og glor, så folk, der går forbi, ryster på hovedet …”
+        <br> &nbsp; Han skjulte ansigtet i hænderne i lange sekunder, og da han tog hænderne væk og talte videre, var stemmen blevet sprukken.
+        <br> &nbsp; ”Jeg havde håbet, jeg havde sådan håbet, at hun kom i dag … at hun måske også … så vi … så vi måske …”
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Han tav, og det var, som forsvandt al varme og farve fra det udslukte blik, og ansigtet stivnede som en maske.
+        <br> &nbsp; Næsten lammet havde hun hørt på ham. Det var det altså. Derfor havde han aldrig set til den side … og det halve liv havde han … og hun havde … men så dukkede noget andet overraskende op, en fornemmelse snarere end en tanke, og hun kendte den igen, sansen eller styrken, der pludseligt åbnede sig som et tredje øje, når hun sad ved et dødsleje med et menneske, der bag facader og forsvarsværker mest rummede animalske drifter, selvhævdelse og dårlige vaner i et kaotisk virvar, og hun skulle finde de ofte få lysglimt af ægte medmenneskelig kærlighed, der nogle gange var gemt alt for dybt nede i sjælens irgange. Den sans, der gav hende både at se, men også at finde ordene, de rigtige ord til at befri netop dette menneske på dødens rand fra dets lukkethed om sig selv, men – dette menneske her skulle leve videre.
+        <br> &nbsp; ”Jeg kendte godt Sofie,” hørte hun sig selv sige med en varme i stemmen, der overraskede hende selv, for hun havde aldrig brudt sig om den omsværmede skønhed, men stadig stærkere mærkede hun hans svaghed og håbløse længsel. Jeg kan fortælle ham sandheden, tænkte hun, at hun var en vandrepokal for den bedst betalende, men da skønheden hurtigt falmede, og kæresterne blev mere primitive, begyndte hun på stofferne og blev narkoluder, og så vil han måske begynde at lede efter hende uden at kunne kende hende, hvis han da finder hende i live, for han kender jo kun sin ønskeforestilling – eller jeg kunne lade han beholde illusionen og alligevel sætte ham fri … ”ja, jeg kendte hende, for vi kom på sygeplejeskolen lige efter eksamen. 
+        </p>
+        `,
+        `
+        <p>
+        Hun var meget dygtig og afholdt, men hun kom ikke så langt. Hun blev syg et halvt års tid senere og indlagt, men det var allerede for sent for behandling … Jeg besøgte hende en af de sidste dage, men jeg gik hurtigt igen – for hendes kæreste sad der …”
+        <br> &nbsp; ”Hendes kæreste?”
+        <br> &nbsp; ”Ja, Jens. Han gik to årgange over os.”
+        <br> &nbsp; ”Jaså …”
+        <br> &nbsp; Carsten stirrede længe ubevægelig ud i den tomme gang foran dem. Dette ville tage tid, tænkte hun, slagets fulde styrke ville måske være lang tid undervejs, eller måske ville det bare lige så stille svinde bort; og måske … måske …
+        <br> &nbsp; ”Talte hun … spurgte hun nogen sinde til mig?”
+        <br> &nbsp; Hun rystede langsomt på hovedet.
+        <br> &nbsp; ”Javel, jaså …”
+        <br> &nbsp; Han sad ganske stille, men over hans ansigt løb pludselig trækninger som dønninger fra et fjernt uvejr.
+        <br> &nbsp; ”Det var altså … meningsløst, fra begyndelsen af meningsløst … Det er som at få revet et gammelt plaster af – og så opdage, der aldrig har været et sår nedenunder, man har bare troet …”
+        <br> &nbsp; ”Måske skulle vi gå, Carsten, jeg mener …”
+        <br> &nbsp; Han rejste sig lydigt, men svejede et øjeblik en smule.
+        <br> &nbsp; ”Du har ret. Det er ikke godt at være ene, når det, du står på, pludselig er … puff …”
+        <br> &nbsp; ”Men et menneske må have noget at stå på,” svarede hun sagte med sænket blik, ”nogen at stå sammen med …”
+        <br> &nbsp; Han nikkede og tog de par skridt ned ad trappen og et par mere hen mod lokalet, hvorfra der lød højrøstede skål-råb og klappen.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; ”Du, Asta …”
+        <br> &nbsp; ”Ja, Carsten,” hun rejste sig hurtigt.
+        <br> &nbsp; ”Det slår mig lige … gamle Beck havde ret. Du er en blomst – du blomstrer op for andre, men du ser det ikke selv, du er virkelig en lykke for andre, men du skal ikke have den selv. Jo, jeg tror, Beck ville have været stolt af det, du gør.
+        <br> &nbsp; Nå, nu vi alligevel er her, skal vi så ikke gå tilbage og få lidt sjov ud af det?”
+        <br> &nbsp; ”Men … Carsten, jeg håbede … jeg … vi …,” men så sænkede hun hovedet og forstod. ”Jeg skal lige …,” sagde hun med svag stemme, ”jeg venter lidt … jeg skal …” Hendes hænder flagrede hen over kjolen som vildfarne fugle, og hun vaklede et øjeblik på de høje hæle.
+        <br> &nbsp; Han stod et par sekunder og så spørgende på hende, så trak han på skulderen, rettede ryggen som den gamle Carsten, glattede kort på håret og skred så ind til de opstemte jubilarer med et højt pift og gemytligt udbredte arme.
+        <br> &nbsp; Hun blev stående. Længe
+        <br> &nbsp; Det var så det, tænkte hun, er jeg … er jeg … bare ingenting?
+        <br> &nbsp; Hun var af sted, før hun rigtig selv var klar over det. Hen ad gangen, ud ad døren og ud på gaden i en hed og lummer luft. Hun gik og gik, til de højlydte klik hver gang hælene på de nye sko ramte fortovet begyndte at trænge sig generende på.
+        <br> &nbsp; Hun så sig omkring. Hun var kommet næsten tilbage til gymnasiet igen. Et øjeblik tøvede hun, så bøjede hun resolut af, gik forbi parkeringspladsen rundt om børnehaven og fandt den bænk, hun havde siddet på tidligere på dagen.
+        </p>
+        `,
+        `
+        <p>
+        &nbsp; Der var meget stille der på bænken. Luften var ubevægelig og hed, men på himlen havde en stor, mørkegrå skyplamage med et vældigt fladt hoved tårnet sig op. Græsset, der før havde blinket så muntert i morgenens solskin og lette brise, stod mat og ventende, og ikke et blad rørte sig på buske og træer, selv fuglene sad stille rundt om på kvistene og åndede tungt med åbent næb. Snart ville et uvejr bryde løs og feje hen over græs og eng og måske knække de blomster, der endnu stod så strunke rundt om.
+        <br> &nbsp; Men hun, den lille blomst, blev siddende og stirrede ud i den ventende verden. Hun var ikke nogen succes i andres øjne, hun var kun en lille blomst, der blomstrede for andre, men – hun ville dog blomstre, blomstre til gavn og glæde for alle, når de mere farvestrålende og knejsende ville knække for uvejret, for det var jo det, hun kunne.
+        <br> &nbsp; Det gik op for hende, at skoene trykkede slemt om fødderne, der var hævede i den hede luft, og hun bøjede sig frem for at løsne remmen over anklerne, men før hun nåede ned til skoene, gled det lille Dagmarkors ud fra kjolens hals og hang muntert glimtende i den varme luft. Hun rettede sig op og greb det lille kors, som en angst griber fat i den hånd, der rækkes frem.
+        <br> &nbsp; I det samme hamrede det første tordenbrag ned over den ventende jord, og et voldsomt vindstød brød gennem de svejende træer langs åen og fejede ud over engen, hvor græs og buske og blomstrende planter piskedes fra side til side for uvejrets første tøjlesløse udløber.
+        <br> &nbsp; Asta stod stadig opret, da kastevinden ramte hende og blæste håret ud af den orden, det havde haft hele dagen, og i et flagr om hovedet.
+        </p>
+        `,
+        `
+        <p>
+        <br> &nbsp; Da var det Becks sidste ord stod så klart for hende, og hun forstod endelig fuldt ud. Et uvejr var gået hen over hende og havde blæst illusionerne bort.
+        <br> &nbsp; Jeg er fri, tænkte hun, jeg ved, hvem jeg er. Jeg er den, jeg er, når jeg er der for de andre. Dét er mit liv. Jeg er ikke en illusion. Jeg er ikke ingenting – og jeg er taknemmelig.
+        <br> &nbsp; Roligt bøjede hun sig ned, løste remmen på skoene og trådte ud af dem. Fliserne var allerede begyndt at blive lidt køligere, men hun gik barfodet videre. Dagmarkorset skinnede på brystet, men de røde sko blev stående ved bænken. 
+        </p>
+        `,
+      ];
+
+      let current = 0;
+
+      function render() {
+        const left = document.getElementById("leftPage");
+        const right = document.getElementById("rightPage");
+
+        left.innerHTML = pages[current] || "";
+        right.innerHTML = pages[current + 1] || "";
+
+        // Remove old numbers if they exist
+        const oldNumbers = document.querySelectorAll(".page-number");
+        oldNumbers.forEach((n) => n.remove());
+
+        // Left page number
+        if (pages[current]) {
+          const leftNumber = document.createElement("div");
+          leftNumber.className = "page-number";
+          leftNumber.textContent = current + 1;
+          left.appendChild(leftNumber);
+        }
+
+        // Right page number
+        if (pages[current + 1]) {
+          const rightNumber = document.createElement("div");
+          rightNumber.className = "page-number";
+          rightNumber.textContent = current + 2;
+          right.appendChild(rightNumber);
+        }
+      }
+
+      function nextPage() {
+        if (current + 2 < pages.length) {
+          current += 2;
+          render();
+        }
+      }
+
+      function prevPage() {
+        if (current - 2 >= 0) {
+          current -= 2;
+          render();
+        }
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
